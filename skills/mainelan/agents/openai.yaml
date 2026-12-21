@@ -1,0 +1,4 @@
+interface:
+  display_name: "MaineLAN"
+  short_description: "Publish and monitor MaineLAN’s public Hugo website"
+  default_prompt: "Use $mainelan to check the MaineLAN site and its service status."

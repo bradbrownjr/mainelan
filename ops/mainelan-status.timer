@@ -1,0 +1,10 @@
+[Unit]
+Description=Check MaineLAN services every five minutes
+
+[Timer]
+OnStartupSec=1min
+OnUnitActiveSec=5min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

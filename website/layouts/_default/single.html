@@ -3,6 +3,7 @@
   <small>{{ .Params.kicker }}</small>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
+  {{ if eq .File.BaseFileName "status" }}{{ partial "status.html" . }}{{ end }}
   {{ if eq .File.BaseFileName "about" }}
   <figure>
     <img src="/bridgton.jpg" width="1440" height="1017" alt="Roads between wooded hills and ponds converge on the houses and steeples of Bridgton, Maine.">

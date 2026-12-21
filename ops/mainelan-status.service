@@ -1,0 +1,10 @@
+[Unit]
+Description=Check MaineLAN HTTPS and NomadNet and refresh the public status page
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/mainelan/config
+ExecStart=/usr/bin/python3 -B %h/.local/lib/mainelan/monitor.py
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=true

@@ -77,3 +77,14 @@ footer a { display: inline-block; padding: 6px 0 }
   article { margin: 28px 0 }
   .row { gap: 8px }
 }
+.checks { margin: 2em 0; display: grid; grid-template-columns: 1fr auto; border-bottom: var(--rule) }
+.checks > * { margin: 0; border-top: 1px solid #092f4355; padding: 14px 0 }
+.checks dt { font-weight: bold }
+.checks dd { color: var(--accent); padding-left: 10px }
+.checks .ok { color: #206147 }
+@media (max-width: 490px) {
+  nav { display: grid; grid-template-columns: repeat(3, auto) }
+  .checks { display: block }
+  .checks dt { padding-bottom: 0 }
+  .checks dd { border: none; padding: 0 0 12px }
+}
