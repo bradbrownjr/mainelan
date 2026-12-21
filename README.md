@@ -14,7 +14,7 @@ MaineLAN already runs a Reticulum gateway at `gateway.mainelan.net` and a NomadN
 
 ## What we're building
 
-- **[mainelan.net](https://mainelan.net)** will offer client setup guides, connection tests, public bulletins, and directions to MaineLAN's own services.
+- **[mainelan.net](https://mainelan.net)** offers connection guides and [service status](https://mainelan.net/status/).
 - **MaineLAN BBS** will use Synchronet for discussions, file libraries, chat, and door games. A web forum and traditional terminal access will give people different ways to join the same conversations.
 - **The MaineLAN eepsite** will help people explore I2P from inside I2P.
 - **Gopher and Gemini** will offer lightweight ways to read public guides and announcements.
@@ -41,3 +41,7 @@ The site serves local copies of two US public-domain works. The [Naples Village 
 The public website will explain how to join each network and reach MaineLAN's directory there. Individual NomadNet pages stay in the NomadNet directory. Eepsite listings stay on I2P. This also applies to search indexes, feeds, and other public editions of the site.
 
 We welcome improvements to the guides. Please use fictional examples in submissions and leave destination lists, private addresses, identities, and connection logs out of public issues and pull requests.
+
+## Operations
+
+See the [operations guide](docs/operations.md) for deployment, rollback, monitoring, DNS and certificate checks.

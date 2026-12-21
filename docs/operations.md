@@ -1,0 +1,72 @@
+# Operating MaineLAN
+
+## Where things run
+
+Public DNS points the apex to the home WAN address. The www CNAME follows the apex. On the LAN, Unbound sends both names to the firewall. OPNsense Caddy handles HTTPS and forwards the original host header to Unraid Caddy over HTTP. Unraid serves the static build and redirects www to the apex, preserving path and query. Hugo runs once per build. The old Hugo development container can stay stopped.
+
+On Unraid the Caddy mount at `/var/www` contains the original `mainelan` directory, `.mainelan-releases/<commit>/` and a relative link named `mainelan-live`. The apex document root is `/var/www/mainelan-live`. Only a release’s public directory belongs under that link. Keep source, locks, status templates and snapshots outside the served tree. Retain the whole mount when backing up. Private paths, configuration backups and DNS recovery notes live on the development LXC in `~/mainelan-ops/deployment.md`.
+
+## Publish
+
+Use a trusted checkout on the development LXC with Git, Bash, Python 3 and SSH. The Unraid target needs Python 3.11, tar, Docker, a locally cached klakegg/hugo image (tested with Hugo 0.111.3), and the mount and Caddy setup above. The publisher can run commands on the server. Review changes to scripts before using them.
+
+Set the two SSH destinations in `~/.config/mainelan/config` with permissions 0600. Use plain assignments compatible with both Bash and systemd. The probe is a separate external machine with curl. Both hosts need noninteractive key access and verified host keys.
+
+```sh
+MAINELAN_HOST=unraid-ssh-alias
+MAINELAN_PROBE=external-ssh-alias
+```
+
+Preview as described in the [README](../README.md). Check the page on a phone and desktop. Commit the intended changes, then run from the repository root.
+
+```sh
+python3 -m unittest discover -s tests
+./deploy.sh --list
+./deploy.sh --check
+./deploy.sh
+```
+
+Record the previous release before publishing. The check builds HEAD on Unraid without switching. Publishing builds again from the committed website subtree. Both use a network-isolated container and fail on Hugo warnings, missing required output or malformed status placeholders. Publication and monitoring share a lock. The publisher atomically replaces the live link, compares Caddy responses with the release files and restores the prior link on a mismatch.
+
+From an external host verify the homepage, status timestamp and www redirect. Inspect any page you changed as well.
+
+```sh
+curl -fsS https://mainelan.net/ | grep '<title>'
+curl -fsS https://mainelan.net/status/ | grep 'Last check'
+curl -fsSI 'https://www.mainelan.net/reticulum/?check=1'
+```
+
+The redirect should point to the same path and query at https://mainelan.net. A content deployment does not modify DNS, certificates or firewall rules. Releases are retained for rollback. Review disk usage periodically.
+
+## Roll back
+
+Run `./deploy.sh --list` after a failure or an interrupted SSH session. Select the full commit printed by that command and run `./deploy.sh --rollback COMMIT`. This also reactivates a previously built version without rebuilding it. Recheck the public endpoints. The special target `legacy` restores the original website from before monitoring, so /status/ will be absent until you switch forward. If the live link itself is missing, restore it on Unraid to the original sibling directory or a known good release’s public directory before running the script.
+
+## Monitoring
+
+The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
+
+Only the most recent timestamp and two states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
+
+```sh
+systemctl --user list-timers 'mainelan*'
+systemctl --user start mainelan-status.service
+journalctl --user -u mainelan-status.service -n 10
+```
+
+To install or update the monitor, run `./ops/install-monitor.sh` after reviewing the scripts. It copies runtime files and the sibling rns-apps fetch utility outside the checkout, installs the units and starts a check immediately. Set RNS_FETCH to override the utility path. The client uses the NomadNet pipx environment. Keep the user manager running across logout with lingering. Repeat installation after updating the monitor or its remote release code. Stop the schedule with `systemctl --user disable --now mainelan-status.timer`.
+
+## DNS and certificates
+
+The independent mainelan-dns user timer checks the existing dynamic address every five minutes. It stops writing if the managed address differs from its saved state. Keep the FTP and mail addresses independent of the web address. For discrepancies, compare both authoritative nameservers from outside the LAN, then check internal A, MX and TXT answers separately. Preserve the domain-specific typetransparent Unbound configuration during recovery.
+
+OPNsense ACME renews the two-name certificate through cPanel DNS validation and reloads Caddy. Check DNS propagation and the ACME log before retrying a failed renewal. Verify the served certificate externally.
+
+```sh
+openssl s_client -connect mainelan.net:443 -servername mainelan.net </dev/null 2>/dev/null |
+  openssl x509 -noout -issuer -dates -ext subjectAltName
+```
+
+## Assistant skill
+
+The shared source is [skills/mainelan/SKILL.md](../skills/mainelan/SKILL.md). After edits, validate the skill and refresh the local copies in ~/.agents/skills/mainelan, ~/.claude/skills/mainelan and ~/.hermes/skills/mainelan. Include agents/openai.yaml in the Codex copy. Restart clients that cache the skill list.

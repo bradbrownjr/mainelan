@@ -42,16 +42,17 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 - [x] Establish the public repository, purpose, and directory privacy rules.
 - [ ] Adapt the Lakeside Maine pine, house, and water mark for ASCII, ANSI, RIP, and Micron.
-- [ ] Document build and deployment procedures for maintainers and shared assistant skills. Keep machine-specific settings local.
+- [x] Document build and deployment procedures for maintainers and shared assistant skills. Keep machine-specific settings local.
+- [x] Automate validated releases and rollback. Monitor the public website and MaineLAN’s own NomadNet home page every five minutes.
 
 ### 2. Website and connection guides
 
 - [x] Build a local Hugo preview with the Lakeside Maine palette and credited public-domain artwork.
-- [ ] Stage Hugo on Unraid. Organize the site around Connect, Explore, Community, Learn, Network, and About.
+- [x] Publish the responsive Hugo site on Unraid with connection guides, community information and a public status page.
 - [x] Write a Reticulum quick start and test the TCP configuration against MaineLAN Gateway.
 - [ ] Walk through the published steps in both MeshChat and NomadNet from outside the LAN.
-- [ ] Review cPanel DNS, dynamic addressing, mail dependencies including SPF, and certificate coverage before changing the apex. Preserve the existing gateway route.
-- [ ] Verify HTTPS, the www redirect, and the guide from outside the LAN before announcing the site.
+- [x] Review cPanel DNS, dynamic addressing, mail dependencies including SPF, and certificate coverage before changing the apex. Preserve the existing gateway route.
+- [x] Verify HTTPS, the www redirect, and the guide from outside the LAN before announcing the site.
 
 ### 3. Reticulum connectivity and discovery
 
