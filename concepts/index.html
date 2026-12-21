@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaineLAN · Your local gateway to the independent Internet</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body id="top">
+  <header>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" fill="currentColor">
+        <path d="M24 0l1 4 8 6H15l8-6zM16 12h16v8h3v3H13v-3h3zm4 2v6h8v-6zM17 25h14l3 14-6-1-4-2-5 2-5 1zm5 2v5h4v-5z" fill-rule="evenodd"/>
+        <path d="M1 10l12 5v2L1 19zm46 0-12 5v2l12 2z" fill="var(--accent)"/>
+        <path d="M1 42q5-4 10 0t10 0 10 0 10 0l6-1" stroke="currentColor" stroke-width="3" fill="none"/>
+      </svg>MaineLAN
+    </a>
+    <nav><a href="#connect">Connect</a><a href="#about">About</a></nav>
+    <select hidden aria-label="Preview design">
+      <option value="maritime">Maritime Heritage</option>
+      <option value="retro">Retro Computing</option>
+      <option value="northwoods">Modern Northwoods</option>
+    </select>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <small>From the coast of Maine</small>
+        <h1>Your local gateway to the <em>independent</em> Internet.</h1>
+        <p>Connect to Reticulum, explore I2P eepsites, and find a community beyond the Web.</p>
+        <a class="button" href="#connect">Explore the networks <span>↓</span></a>
+      </div>
+      <div class="coast" role="img" aria-label="A lighthouse above the rocky Maine coast"></div>
+    </section>
+    <section id="connect">
+      <h2>Where to begin</h2>
+      <details>
+        <summary><b>01</b>Reticulum &amp; NomadNet<small>Start here</small></summary>
+        <p>Use <code>gateway.mainelan.net</code> as the host in your Reticulum client’s MaineLAN connection. Once connected, open MaineLAN Gateway in NomadNet or MeshChat and choose <strong>NODES</strong> to explore the community directory.</p>
+        <p>Seeing an announcement means you heard about a node. Try loading the gateway home page to check that you can reach it. <a href="https://github.com/bradbrownjr/rns-apps#visit-mainelan-gateway">Get the gateway page address ↗</a></p>
+      </details>
+      <details>
+        <summary><b>02</b>I2P &amp; eepsites<small>Planned</small></summary>
+        <p>Eepsites are websites you visit through I2P. Our directory will live on the MaineLAN eepsite, accessible from inside the network. <a href="https://geti2p.net/en/download">Get I2P ↗</a></p>
+      </details>
+      <details>
+        <summary><b>03</b>MaineLAN BBS<small>Planned</small></summary>
+        <p>Join a discussion from a web browser or a terminal, trade files, and play door games. We’re planning a Synchronet bulletin board with both classic text menus and ANSI art.</p>
+      </details>
+      <details>
+        <summary><b>04</b>Gopher &amp; Gemini<small>Planned</small></summary>
+        <p>Prefer a simple text menu or a quiet place to read? We’re preparing lightweight editions of our public guides and bulletins for Gopherspace and Geminispace.</p>
+      </details>
+    </section>
+    <section id="about">
+      <h2>About MaineLAN</h2>
+      <p>MaineLAN is a community gateway based in Maine. We help people find their way into independent networks. To respect the people who publish there, we keep NomadNet listings on NomadNet and eepsite listings inside I2P.</p>
+      <a href="#top">Back to top ↑</a>
+    </section>
+  </main>
+  <script>
+    const design = document.querySelector('select');
+    const url = new URL(location.href);
+    design.value = url.searchParams.get('design') || 'maritime';
+    if (!design.value) design.value = 'maritime';
+    document.body.dataset.design = design.value;
+    design.hidden = false;
+    design.onchange = () => {
+      document.body.dataset.design = design.value;
+      if (location.protocol !== 'file:') {
+        const current = new URL(location.href);
+        current.searchParams.set('design', design.value);
+        history.replaceState(null, '', current);
+      }
+    };
+  </script>
+</body>
+</html>

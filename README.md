@@ -19,7 +19,7 @@ MaineLAN already runs a Reticulum gateway at `gateway.mainelan.net` and a NomadN
 - **The MaineLAN eepsite** will help people explore I2P from inside I2P.
 - **Gopher and Gemini** will offer lightweight ways to read public guides and announcements.
 
-This repository starts with the [project plan](PLAN.md). The website and new services are still in planning.
+Compare the [desktop and mobile homepage concepts](concepts/) or read the [project plan](PLAN.md). The website and new services are still in planning.
 
 ## Where discovery happens
 
