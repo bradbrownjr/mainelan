@@ -1,0 +1,79 @@
+* { box-sizing: border-box }
+body {
+  --paper: #fff7e5;
+  --ink: #092f43;
+  --accent: #a13c1c;
+  --head: Georgia, 'Times New Roman', serif;
+  --rule: double 4px;
+  margin: auto;
+  width: min(90%, 1320px);
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.55 Arial, sans-serif;
+}
+header, nav, .brand, .row, .button { display: flex; align-items: center }
+header { gap: 3vw; padding: 22px 0; border-bottom: var(--rule) }
+a { color: inherit; text-underline-offset: .22em }
+a:hover, .row:hover, b, em, small { color: var(--accent) }
+header a, .button { text-decoration: none; font-weight: bold }
+.brand { margin-right: auto; gap: 9px; font: bold 34px var(--head); letter-spacing: -.06em }
+nav { gap: 3vw }
+.hero { display: grid; grid-template-columns: 42fr 54fr; gap: 4%; padding: 3.5vw 0; align-items: center }
+small, b { font: bold 13px/1.4 monospace; text-transform: uppercase; letter-spacing: .1em }
+.hero small::before { content: ''; display: inline-block; width: 34px; border-top: 2px solid; vertical-align: middle; margin-right: 12px }
+h1, h2 { font: bold clamp(44px, 5vw, 76px)/1.02 var(--head); letter-spacing: -.05em; margin: .32em 0 }
+p { max-width: 65ch; margin: 1em 0; overflow-wrap: anywhere }
+.hero p { font-size: clamp(18px, 1.5vw, 22px); max-width: 37ch }
+.button { width: fit-content; gap: 20px; padding: 10px 20px; color: var(--paper); background: var(--ink); font-weight: bold; margin-top: 26px }
+.button:hover { color: var(--paper); background: var(--accent) }
+.button span { font-size: 22px }
+#connect { border-top: var(--rule); padding: 30px 0 44px }
+h2 { font-size: clamp(32px, 3vw, 46px); margin: 0 0 .6em }
+@media (max-width: 820px) {
+  header { flex-wrap: wrap; gap: 10px; padding: 12px 0 }
+  nav { order: 3; width: 100%; gap: 24px }
+  nav a { padding: 5px 0 }
+  .brand { font-size: 25px; gap: 4px }
+  .hero { grid-template-columns: 1fr; gap: 24px; padding: 26px 0 }
+  h1 { font-size: clamp(36px, 10vw, 60px); max-width: 15ch }
+  .button { margin-top: 18px; font-size: 16px }
+  .row small { font-size: 10px; letter-spacing: .03em }
+  b { display: none }
+}
+
+/* The full postcard stays visible at its original proportions. */
+figure { margin: 0; min-width: 0 }
+figure img { display: block; width: 100%; height: auto; border: 1px solid; padding: 5px }
+figcaption { text-wrap: balance; margin-top: 12px; font-size: 14px; line-height: 1.5 }
+h1 { text-wrap: balance }
+@media (min-width: 821px) {
+  .hero { grid-template-columns: 45fr 51fr }
+  h1 { font-size: min(4.65vw, 68px) }
+}
+.skip:not(:focus) { position: absolute; left: -100vw }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px }
+[aria-current] { color: var(--accent); text-decoration: underline }
+.row {
+  gap: 2vw;
+  text-decoration: none;
+  border-top: 1px solid #092f4355;
+  padding: 20px 0;
+  font: bold clamp(18px, 2vw, 30px) var(--head);
+  letter-spacing: -.03em;
+}
+.row small { margin-left: auto; white-space: nowrap }
+article { max-width: 720px; margin: 4vw auto; overflow-wrap: anywhere }
+article h1 { font-size: clamp(36px, 5vw, 60px) }
+article h2 { margin: 1.2em 0 .45em; font-size: clamp(26px, 3vw, 34px) }
+article a, .return { font-weight: bold }
+article figure, .return { display: block; margin-top: 32px }
+li { margin-bottom: .7em }
+pre { background: var(--ink); color: var(--paper); padding: 16px; white-space: pre-wrap; font-size: clamp(13px, 3.5vw, 16px); user-select: all }
+footer { padding: 22px 0; border-top: var(--rule); font-size: 15px }
+footer a { display: inline-block; padding: 6px 0 }
+@media (max-width: 820px) {
+  nav { gap: 0 10px; flex-wrap: wrap; font-size: 15px; justify-content: space-between }
+  .brand img { width: 36px; height: 36px }
+  article { margin: 28px 0 }
+  .row { gap: 8px }
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}MaineLAN · {{ .Title }}{{ else }}{{ .Title }} · MaineLAN{{ end }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="/"><img src="/mark.svg" width="46" height="46" alt="">MaineLAN</a>
+    <nav aria-label="Main">
+      {{ range site.RegularPages.ByWeight }}
+      <a href="{{ .RelPermalink }}"{{ if eq . $ }} aria-current="page"{{ end }}>{{ .LinkTitle }}</a>
+      {{ end }}
+    </nav>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer><a href="/">MaineLAN</a> · <a href="/about/#privacy">Privacy</a> · <a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

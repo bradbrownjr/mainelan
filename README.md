@@ -1,6 +1,6 @@
 # MaineLAN
 
-**Your local gateway to the independent Internet.**
+**Connecting communities with the independent Web.**
 
 MaineLAN is a community gateway based in Maine, connecting people to decentralized networks, independent publishers, bulletin board systems, and alternative ways of communicating.
 
@@ -19,7 +19,22 @@ MaineLAN already runs a Reticulum gateway at `gateway.mainelan.net` and a NomadN
 - **The MaineLAN eepsite** will help people explore I2P from inside I2P.
 - **Gopher and Gemini** will offer lightweight ways to read public guides and announcements.
 
-Compare the [desktop and mobile homepage concepts](concepts/) or read the [project plan](PLAN.md). The website and new services are still in planning.
+## Preview the website
+
+The [Hugo site](website/) uses the Lakeside Maine design. See the [desktop](previews/home1440.jpg) and [mobile](previews/home390.jpg) previews, [earlier design studies](concepts/), or [project plan](PLAN.md).
+
+With Hugo installed (tested with 0.131.0), run these commands from the repository root.
+
+```sh
+cd website
+hugo server --bind 127.0.0.1 --port 1313 --disableLiveReload
+```
+
+Open [the local preview](http://127.0.0.1:1313/). When working remotely, forward port 1313 over SSH to the development machine. Stop the preview before building in the same output directory.
+
+Edit pages in `website/content/`. From `website/`, run `hugo --panicOnWarning` to build the static site into `public/`. Use a fresh output directory for release and publish only the generated site. The preview does not update DNS or Caddy.
+
+The site serves local copies of two US public-domain works. The [Naples Village and Long Lake postcard](https://commons.wikimedia.org/wiki/File:Naples_Village_%26_Long_Lake,_Naples,_ME.jpg) is an unchanged scan from around 1920 by an unknown artist. The [1888 view of Bridgton](https://commons.wikimedia.org/wiki/File:BridgtonMaineBirdsEye1888.jpg) by Lucien P. Burleigh is resized for the Web.
 
 ## Where discovery happens
 

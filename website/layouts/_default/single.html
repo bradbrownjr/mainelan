@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article>
+  <small>{{ .Params.kicker }}</small>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{ if eq .File.BaseFileName "about" }}
+  <figure>
+    <img src="/bridgton.jpg" width="1440" height="1017" alt="Roads between wooded hills and ponds converge on the houses and steeples of Bridgton, Maine.">
+    <figcaption><cite>Bridgton, Maine</cite> · Lucien P. Burleigh, 1888<br>
+      Public domain · <a href="https://commons.wikimedia.org/wiki/File:BridgtonMaineBirdsEye1888.jpg">Wikimedia Commons</a>
+    </figcaption>
+  </figure>
+  {{ end }}
+  <a class="return" href="/#connect">← Explore the networks</a>
+</article>
+{{ end }}

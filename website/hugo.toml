@@ -1,0 +1,4 @@
+baseURL = "https://mainelan.net/"
+title = "MaineLAN"
+languageCode = "en-US"
+disableKinds = ["taxonomy", "term", "RSS"]

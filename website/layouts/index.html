@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="hero">
+  <div>
+    <small>Based in Maine</small>
+    <h1>Connecting communities with the <em>independent Web.</em></h1>
+    {{ .Content }}
+    <a class="button" href="#connect">Explore the networks <span>↓</span></a>
+  </div>
+      <figure>
+        <img width="758" height="470" src="/naples.jpg" alt="A tree-lined road curves past homes along the shore of Long Lake in Naples, Maine.">
+        <figcaption><cite>Naples Village and Long Lake, Maine</cite> · c. 1920<br>
+          Artist unknown · US public domain · <a href="https://commons.wikimedia.org/wiki/File:Naples_Village_%26_Long_Lake,_Naples,_ME.jpg">Wikimedia Commons</a>
+        </figcaption>
+      </figure>
+</section>
+<section id="connect">
+  <h2>Where to begin</h2>
+  {{ range $i, $page := where site.RegularPages.ByWeight "Params.status" "ne" nil }}
+  <a class="row" href="{{ .RelPermalink }}">
+    <b>{{ printf "%02d" (add $i 1) }}</b>{{ .Title }}<small>{{ .Params.status }}</small><span aria-hidden="true">→</span>
+  </a>
+  {{ end }}
+</section>
+{{ end }}
