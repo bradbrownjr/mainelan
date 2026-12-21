@@ -1,0 +1,87 @@
+# MaineLAN project plan
+
+[Project overview](README.md)
+
+## What should work for a first-time visitor?
+
+A visitor starting at mainelan.net should be able to choose a network, set up a client, open a MaineLAN destination, and find somewhere else to go. If a page fails to load, the guide should help them tell which step failed.
+
+Reticulum comes first. A useful test is whether someone starting with a fresh client can load the MaineLAN Gateway home page, open NODES, and follow a working link to another operator's site.
+
+## Public and network-specific content
+
+| Publish on the public Web, Gopher, and Gemini | Keep within the relevant network |
+| --- | --- |
+| Setup instructions and MaineLAN's own entry points | Individual NomadNet and eepsite listings |
+| How to use the directories | Directory submissions, ratings, and subscriptions |
+| General troubleshooting and service availability | Destination announcements and reachability history |
+
+Keep private peer arrangements, network topology, account details, and visitor activity out of public reporting. Keep runtime data, keys, credentials, and operational configuration outside this repository.
+
+Build public editions from an explicit set of public source files. A public announcement can be republished inside either network. The public build should have no access to either directory database. Check generated pages, feeds, sitemaps, search indexes, and downloads with fictional directory entries before launch.
+
+## Service layout
+
+These are proposed routes. Verify each service before advertising it.
+
+| Entry point | Purpose | Implementation |
+| --- | --- | --- |
+| `mainelan.net` and `www.mainelan.net` | Guides, bulletins, and service information | Hugo on Unraid, served by Caddy behind OPNsense Caddy, with www redirecting to the apex |
+| `gateway.mainelan.net` | Existing Reticulum connection | Reticulum transport and a separate NomadNet node running rns-apps |
+| `bbs.mainelan.net` | Web forums, terminal sessions, files, and games | Synchronet in a dedicated VM on Unraid |
+| `gopher.mainelan.net` | Gopher menu, public boards, and files | Synchronet after a trial alongside Gophernicus |
+| `news.mainelan.net`, `irc.mainelan.net`, `hotline.mainelan.net` | Newsreader, chat, and Hotline access | Optional Synchronet services on the same VM |
+| MaineLAN eepsite | I2P directory and guides | Existing I2P router and a dedicated site root. Verify the Base32 address before announcing a friendly name |
+| `gemini.mainelan.net` | Text editions of public articles and guides | Standalone Gemini server on Unraid |
+
+Keep the website, Reticulum gateway, NomadNet node, and eepsite available during BBS maintenance. Use the web proxy for HTTP traffic and plan each additional protocol's listener separately.
+
+## Roadmap
+
+### 1. Foundation
+
+- [x] Establish the public repository, purpose, and directory privacy rules.
+- [ ] Create a Maine lighthouse and evergreen design that works in color and plain text. Start with a web mark and ASCII version, then adapt it for ANSI, RIP, and Micron.
+- [ ] Document build and deployment procedures for maintainers and shared assistant skills. Keep machine-specific settings local.
+
+### 2. Website and connection guides
+
+- [ ] Stage Hugo on Unraid. Organize the site around Connect, Explore, Community, Learn, Network, and About.
+- [ ] Write a Reticulum quick start with tested client settings, the MaineLAN entry point, and troubleshooting for missing paths and failed page loads.
+- [ ] Review cPanel DNS, dynamic addressing, mail dependencies including SPF, and certificate coverage before changing the apex. Preserve the existing gateway route.
+- [ ] Verify HTTPS, the www redirect, and the guide from outside the LAN before announcing the site.
+
+### 3. Reticulum connectivity and discovery
+
+- [ ] Evaluate willing transport peers for reliability and diversity. Test from an independent client beyond the local network.
+- [ ] In [rns-apps](https://github.com/bradbrownjr/rns-apps), distinguish **last heard** from **last successful page fetch** in NODES. Label results as observations from MaineLAN.
+- [ ] Trial infrequent checks on consenting destinations with timeouts and backoff. Keep results inside NomadNet. Test the directory in NomadNet and MeshChat.
+
+### 4. Synchronet community hub
+
+- [ ] Trial a Debian VM. Test representative door games, concurrent sessions, disconnect recovery, and backup restoration before settling on the guest OS.
+- [ ] Set up SSH and WebV4 forums, then test a post and reply across both interfaces. Offer browser terminal access and evaluate legacy Telnet separately.
+- [ ] Provide readable ASCII menus, ANSI artwork, and optional RIP graphics for compatible clients. Start with local boards, files, and games.
+- [ ] Define which areas guests may read. Explain where public posts will appear before members contribute.
+
+### 5. Gopher and other BBS services
+
+- [ ] Test [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js) alongside Gophernicus on a separate test port. Try welcome text, guides, bulletins, public messages, and downloads in a Gopher client and the rns-apps browser.
+- [ ] Check direct requests as well as menu links. Exclude caller history, live user lists, private boards, and unnecessary system details from guest access.
+- [ ] Prefer Synchronet if it covers the menu and privacy requirements with maintainable changes. Keep Gophernicus if a curated document hierarchy needs it. Save the existing menu and verify rollback before moving port 70.
+- [ ] Evaluate [NNTP, IRC, and Hotline](https://github.com/SynchronetBBS/sbbs/blob/master/ctrl/services.ini) individually. Verify reading, posting, and file permissions with real clients before enabling each service publicly.
+
+### 6. I2P
+
+- [ ] Build a self-contained eepsite with local assets, relative links, and an I2P-only directory.
+- [ ] Test from a fresh I2P profile using the Base32 address. Document friendly-name resolution and offer an optional address book subscription inside I2P.
+
+### 7. Gemini
+
+- [ ] Publish a small capsule from the shared public guides and bulletins. Verify links, formatting, and navigation in a Gemini client.
+
+### 8. Shared publishing and maintenance
+
+- [ ] Publish one public bulletin across the website, Gemini, Gopher, NomadNet, the eepsite, and Synchronet. Check each edition in its native client.
+- [ ] Report availability of MaineLAN's own services without exposing individual activity. Test that taking the BBS offline leaves the independent services usable.
+- [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.
