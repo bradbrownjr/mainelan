@@ -1,8 +1,16 @@
 # MaineLAN homepage studies
 
-Open [index.html](index.html) from a local copy of this folder in a browser. Use the design selector in the header to switch themes. No server or build step is required. Without JavaScript, the Maritime Heritage design and network menus still work.
+Open [index.html](index.html) from a local copy of this folder in a browser. Use the design selector in the header to switch themes. No server or build step is required. Without JavaScript, the Lakeside Maine design and network menus still work.
 
-These are static prototypes with sample guide copy. The lighthouse scenes are generated artwork depicting an imagined stretch of the Maine coast.
+These are static prototypes with sample guide copy. The earlier lighthouse scenes are generated artwork depicting an imagined stretch of the Maine coast.
+
+## Lakeside Maine
+
+![Lakeside homepage](lakeside-1440.jpg)
+
+[Phone preview](lakeside-390.jpg)
+
+The original [Naples Village and Long Lake postcard](https://commons.wikimedia.org/wiki/File:Naples_Village_%26_Long_Lake,_Naples,_ME.jpg) dates to about 1920. The artist is unknown. Wikimedia Commons marks it as public domain in the United States. The scan is reproduced unchanged.
 
 ## Desktop
 

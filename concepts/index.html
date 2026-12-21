@@ -3,20 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MaineLAN · Your local gateway to the independent Internet</title>
+  <title>MaineLAN · Connecting communities with the independent Web</title>
   <link rel="stylesheet" href="home.css">
 </head>
 <body id="top">
   <header>
     <a class="brand" href="#top">
       <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true" fill="currentColor">
-        <path d="M24 0l1 4 8 6H15l8-6zM16 12h16v8h3v3H13v-3h3zm4 2v6h8v-6zM17 25h14l3 14-6-1-4-2-5 2-5 1zm5 2v5h4v-5z" fill-rule="evenodd"/>
-        <path d="M1 10l12 5v2L1 19zm46 0-12 5v2l12 2z" fill="var(--accent)"/>
-        <path d="M1 42q5-4 10 0t10 0 10 0 10 0l6-1" stroke="currentColor" stroke-width="3" fill="none"/>
+        <path d="M15 1 5 15h5L2 26h10v7h6v-7h10l-8-11h5z"/>
+        <path d="M27 22 37 13l10 9h-3v10h-6v-7h-4v7h-5V22z" fill="var(--accent)"/>
+        <path d="M1 38q6-3 12 0t12 0 12 0 10 0M6 44q6-3 12 0t12 0 12 0" stroke="currentColor" stroke-width="2.5" fill="none"/>
       </svg>MaineLAN
     </a>
     <nav><a href="#connect">Connect</a><a href="#about">About</a></nav>
     <select hidden aria-label="Preview design">
+      <option value="lakeside">Lakeside Maine</option>
       <option value="maritime">Maritime Heritage</option>
       <option value="retro">Retro Computing</option>
       <option value="northwoods">Modern Northwoods</option>
@@ -25,11 +26,17 @@
   <main>
     <section class="hero">
       <div>
-        <small>From the coast of Maine</small>
-        <h1>Your local gateway to the <em>independent</em> Internet.</h1>
-        <p>Connect to Reticulum, explore I2P eepsites, and find a community beyond the Web.</p>
+        <small>Based in Maine</small>
+        <h1>Connecting communities with the <em>independent Web.</em></h1>
+        <p>Meet neighbors near and far. Start with MaineLAN’s Reticulum gateway and follow the links people share in our NomadNet directory.</p>
         <a class="button" href="#connect">Explore the networks <span>↓</span></a>
       </div>
+      <figure>
+        <img width="758" height="470" src="naples.jpg" alt="A tree-lined road curves past homes along the shore of Long Lake in Naples, Maine.">
+        <figcaption><cite>Naples Village and Long Lake, Maine</cite> · Postcard, c. 1920<br>
+          Artist unknown · Public domain in the US · <a href="https://commons.wikimedia.org/wiki/File:Naples_Village_%26_Long_Lake,_Naples,_ME.jpg">Wikimedia Commons</a>
+        </figcaption>
+      </figure>
       <div class="coast" role="img" aria-label="A lighthouse above the rocky Maine coast"></div>
     </section>
     <section id="connect">
@@ -61,8 +68,8 @@
   <script>
     const design = document.querySelector('select');
     const url = new URL(location.href);
-    design.value = url.searchParams.get('design') || 'maritime';
-    if (!design.value) design.value = 'maritime';
+    design.value = url.searchParams.get('design') || 'lakeside';
+    if (!design.value) design.value = 'lakeside';
     document.body.dataset.design = design.value;
     design.hidden = false;
     design.onchange = () => {

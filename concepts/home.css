@@ -77,3 +77,15 @@ details p { margin: 0 auto 1.5em }
   summary small { font-size: 10px; letter-spacing: .03em }
   b { display: none }
 }
+
+/* The full postcard stays visible at its original proportions. */
+figure { margin: 0; min-width: 0 }
+figure img { display: block; width: 100%; height: auto; border: 1px solid; padding: 5px }
+figcaption { margin-top: 12px; font-size: 14px; line-height: 1.5 }
+body:not([data-design]) .coast, [data-design=lakeside] .coast,
+body[data-design]:not([data-design=lakeside]) figure { display: none }
+h1 { text-wrap: balance }
+@media (min-width: 821px) {
+  .hero { grid-template-columns: 45fr 51fr }
+  h1 { font-size: min(4.65vw, 68px) }
+}
