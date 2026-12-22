@@ -1,27 +1,3 @@
-# About MaineLAN
-
-MaineLAN is a community gateway based in Maine. We help people take the step between installing a client and finding someone to talk to.
-
-## How it works
-
-You’re reading our Gemini capsule. We publish the same public guides on Gemini, I2P and the Web. You can read them here, check service status and explore our Maine collection without leaving Gemini.
-
-=> status.gmi Service status
-
-MaineLAN Gateway runs a collection of small Python programs called rns-apps. When someone opens a page in NomadNet, the gateway runs the program and sends back a lightweight page. That’s how neighbors can exchange messages, check the weather and recommend other nodes.
-
-=> reticulum.gmi How to reach MaineLAN Gateway
-
-## Share an idea
-
-Have a suggestion for a guide or an app? If you use NomadNet, you can start a conversation on the gateway’s public message boards. The guide below explains how to join in.
-
-=> community.gmi Using the message boards
-
-## Privacy
-
-Individual NomadNet and eepsite listings stay inside their respective networks. Please keep private addresses, identities and connection logs out of public posts.
-
 ## Maine in pictures
 
 A tree-lined road follows the shore of Long Lake in Naples. In nearby Bridgton, roads between ponds and wooded hills meet in the village center.

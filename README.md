@@ -2,19 +2,12 @@
 
 **Connecting communities with the independent Web.**
 
-MaineLAN is a community gateway based in Maine, connecting people to decentralized networks, independent publishers, bulletin board systems, and alternative ways of communicating.
-
-Discover Reticulum, explore I2P eepsites, dial into a traditional BBS, or wander through Gopherspace and Geminispace. Some of these networks predate the modern Web. Others are building what comes next.
-
-## Start with Reticulum
-
-Getting a client connected is only the first step. You can see a NomadNet node announce itself and still have trouble loading its pages. MaineLAN aims to give newcomers a reliable starting connection, a way to test it, and a community that can help them find their way around.
-
-MaineLAN already runs a Reticulum gateway at `gateway.mainelan.net` and a NomadNet service powered by [rns-apps](https://github.com/bradbrownjr/rns-apps). Once you're on the MaineLAN Gateway home page in NomadNet, open **NODES** to browse the community directory.
+Our first online communities were dial-up bulletin boards, including The Dog House BBS in the late 1990s. I2P was our first decentralized network. Today MaineLAN helps people find one another across independent networks.
 
 ## What we're building
 
 - **[mainelan.net](https://mainelan.net)** offers connection guides and [service status](https://mainelan.net/status/).
+- **MaineLAN Gateway** connects Reticulum clients to NomadNet pages and message boards.
 - **MaineLAN BBS** will use Synchronet for discussions, file libraries, chat, and door games. A web forum and traditional terminal access will give people different ways to join the same conversations.
 - **The [MaineLAN eepsite](eepsite/)** is live. [Open it with an I2P browser](https://mainelan.net/i2p/). See the [desktop](previews/eep1440.jpg) and [mobile](previews/eep390.jpg) designs.
 - The [Gemini edition](gemini/) is live at `gemini://gemini.mainelan.net/` with public guides and bulletins.

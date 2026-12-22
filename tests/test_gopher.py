@@ -4,11 +4,15 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from gopher.build import HOST, build
+from gopher.build import HOST, build, document
 from ops import release
 
 
 class GopherTests(unittest.TestCase):
+    def test_client_wraps_paragraphs(self):
+        paragraph = "One paragraph for any screen width. " * 5
+        self.assertEqual(document(paragraph), paragraph.rstrip() + "\n")
+
     def test_menu_and_mirror(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)
@@ -26,9 +30,12 @@ class GopherTests(unittest.TestCase):
                 targets.add(path)
                 text = (site / path[1:]).read_text("ascii")
                 self.assertEqual(text, items["0" + path])
-                self.assertLessEqual(max(map(len, text.splitlines())), 70)
                 self.assertNotIn("=> ", text)
             self.assertEqual(len(targets), 6)
+            self.assertIn("more than 15 minutes old", items["0/status.txt"])
+            self.assertIn("A local Reticulum client loads", items["0/status.txt"])
+            self.assertIn("The Dog House", items["0/about.txt"])
+            self.assertIn("I2P was our first decentralized network.", items["0/about.txt"])
             self.assertIn("  target_port = 4242", items["0/reticulum.txt"])
             self.assertIn(".b32.i2p/", items["0/i2p.txt"])
             with patch.multiple(release, I2P=root, GOPHER=site, RNS_DATA=root):

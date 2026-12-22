@@ -2,7 +2,6 @@
 import argparse
 import json
 import sys
-import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -10,7 +9,6 @@ sys.path.insert(0, str(ROOT))
 from gemini.build import GUIDES, render, source
 
 HOST = "gopher.mainelan.net"
-WIDTH = 68
 
 
 def plain(text):
@@ -35,18 +33,17 @@ def document(text):
             lines.append(f"See {source(name)[0]} on the main menu.")
         elif line.startswith("#"):
             title = line.lstrip("# ")
-            lines.extend([title, ("=" if line.startswith("# ") else "-") * len(title)])
+            lines.append(title)
         else:
-            lines.extend(textwrap.wrap(line, WIDTH, break_long_words=False,
-                                       break_on_hyphens=False) or [""])
+            lines.append(line)
     return "\n".join(lines).rstrip() + "\n"
 
 
 def build(out):
     if out.resolve().is_relative_to(ROOT):
         raise ValueError("Build outside the checkout")
-    motto, intro = source("_index")
-    menu = ["MaineLAN", plain(motto) + ".", "", *textwrap.wrap(plain(intro.strip()), WIDTH),
+    motto, _ = source("_index")
+    menu = ["MaineLAN", plain(motto) + ".", "", "Built in Maine, open to everyone.",
             "", "Guides and bulletins"]
     pages = {}
     for name in GUIDES:

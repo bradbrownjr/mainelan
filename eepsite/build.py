@@ -17,7 +17,7 @@ HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+i2p")
 WEB = ROOT / "website"
 SHARED = ("reticulum", "i2p", "community", "gopher-gemini", "about", "status")
 PAGES = {"index": "Home", "directory": "Directory", "i2p": "I2P", "help": "Help",
-         "reticulum": "Connect", "community": "Community", "gopher-gemini": "Small Web",
+         "reticulum": "Reticulum", "community": "Community", "gopher-gemini": "Small Web",
          "about": "About", "status": "Status"}
 
 

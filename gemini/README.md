@@ -8,7 +8,7 @@ python3 gemini/build.py "$out/capsule"
 python3 -m unittest discover -s tests
 ```
 
-The output directory must be new and outside the checkout. The builder reads the introduction and guides, including the bulletin in `gopher-gemini.md`. It works offline. About and service status use local Gemtext. Every link stays in the capsule. Third-party software addresses appear as plain text. Readers can choose to load the two credited JPEGs on About.
+The output directory must be new and outside the checkout. The builder reads the introduction and guides, including the bulletin in `gopher-gemini.md`. It works offline. About shares the public history and adds local image links. Service status uses a Gemtext template. Every link stays in the capsule. Third-party software addresses appear as plain text. Readers can choose to load the two credited JPEGs on About.
 
 ## Review and publish
 

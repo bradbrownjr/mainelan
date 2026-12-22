@@ -3,7 +3,7 @@ title: I2P & eepsites
 linkTitle: I2P
 weight: 2
 kicker: Getting started
-status: Connect
+status: Guide
 description: Set up I2P and learn how to find eepsites through your local address book.
 ---
 An eepsite is a website hosted inside I2P. MaineLAN’s eepsite includes a community directory and help with your address book.

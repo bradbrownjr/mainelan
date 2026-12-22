@@ -6,7 +6,7 @@
 
 A visitor starting at mainelan.net should be able to choose a network, set up a client, open a MaineLAN destination, and find somewhere else to go. If a page fails to load, the guide should help them tell which step failed.
 
-Reticulum comes first. A useful test is whether someone starting with a fresh client can load the MaineLAN Gateway home page, open NODES, and follow a working link to another operator's site.
+Let people choose where to begin. Each edition should help readers find a community on their own network and explain how to explore others if they want to.
 
 ## Public and network-specific content
 

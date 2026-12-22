@@ -8,7 +8,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-GUIDES = ("reticulum", "i2p", "community", "gopher-gemini", "about")
+GUIDES = ("community", "i2p", "reticulum", "gopher-gemini", "about")
 
 
 def render(body):
@@ -78,9 +78,10 @@ def build(out):
     for name in GUIDES:
         title, body = source(name)
         if name == "about":
-            page = (HERE / "about.gmi").read_text(encoding="utf-8")
-        else:
-            page = f"# {title}\n\n{render(body)}"
+            body = body.split("## Maine in pictures")[0]
+        page = f"# {title}\n\n{render(body)}"
+        if name == "about":
+            page += "\n" + (HERE / "about.gmi").read_text(encoding="utf-8")
         home.append(f"=> {name}.gmi {title}")
         pages[name] = page
     pages["status"] = (HERE / "status.gmi").read_text(encoding="utf-8")

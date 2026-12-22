@@ -1,17 +1,23 @@
 ---
-title: MaineLAN BBS
+title: Community & BBS
 linkTitle: Community
-weight: 3
-kicker: Community
-status: Planned
-description: Visit MaineLAN’s current NomadNet boards and learn about the planned Synchronet BBS.
+weight: 1
+kicker: Get involved
+status: Explore
+description: Find community sites, read a bulletin, join a conversation or learn about plans for a new MaineLAN BBS.
 ---
-## Join a conversation today
+## Find a page someone made
 
-[Open MaineLAN Gateway](/reticulum/) and choose **MSG** to browse the NomadNet message boards. Read a thread or two. If you’d like to reply, identify to the node and choose **Register** to pick a public handle. You can leave the callsign blank.
+On [I2P](/i2p/), open MaineLAN’s eepsite and choose **Directory**. On [NomadNet](/reticulum/), open MaineLAN Gateway and choose **NODES**. Each directory stays on its own network.
 
-## A place to meet by web or terminal
+## Read the latest bulletin
 
-We’re planning a Synchronet bulletin board where a neighbor using a web browser can reply to someone reading the same conversation in an ANSI terminal.
+Our [Gopher and Gemini editions](/gopher-gemini/) carry the same public guides and news. You can read them in your favorite text client.
 
-We’ll start with local discussions, shared files and door games you can play during a BBS session. We also want to try newsreaders, IRC and Hotline clients. Connection details will appear here as each service opens.
+## Join a conversation
+
+If you use NomadNet, choose **MSG** on MaineLAN Gateway to browse the message boards. To reply, identify to the node and choose **Register** to pick a public handle. You can leave the callsign blank.
+
+## A new bulletin board
+
+We’re planning a Synchronet BBS where someone using a web browser can reply to a neighbor reading the same thread in an ANSI terminal. We’ll start with local discussions, shared files and door games. We’ll post connection details here when the board opens.

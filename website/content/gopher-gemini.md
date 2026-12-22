@@ -28,4 +28,4 @@ You can also read the menu in NomadNet. Open [MaineLAN Gateway](/reticulum/), ch
 
 ## Bulletin · December 2026
 
-MaineLAN’s guides are now available over Gopher and Gemini. If you’re new here, try the [Reticulum guide](/reticulum/) and open **NODES** on MaineLAN Gateway. Pick a category that interests you and follow a neighbor’s recommendation.
+You can now read MaineLAN’s guides on both Gopher and Gemini. This month we’re sharing [our story](/about/), from the days of The Dog House dial-up BBS to our first steps on I2P. What was the first online community you called home?

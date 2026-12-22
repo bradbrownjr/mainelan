@@ -2,22 +2,22 @@
 title: About MaineLAN
 linkTitle: About
 weight: 5
-kicker: Based in Maine
-description: Why MaineLAN helps people join independent networks and keeps community directories inside each network.
+kicker: Our story
+description: From The Dog House dial-up BBS in the late 1990s to I2P and beyond, MaineLAN helps people find one another online.
 ---
-MaineLAN is a community gateway based in Maine. We help people take the step between installing a client and finding someone to talk to.
+Our first online communities were bulletin boards. Our roots go back to **The Dog House**, a dial-up BBS in the late 1990s. You could leave a message, hang up, and call back later to see who had replied.
 
-The first place we built is [MaineLAN Gateway](/reticulum/). Visitors can swap messages, check the weather, share files and recommend other NomadNet pages.
+I2P was our first decentralized network. Instead of dialing a single board, we could explore sites that people ran for themselves. It still helped to have someone point you toward a good place to start.
 
-The gateway runs a collection of small Python programs called rns-apps. When you open a page in NomadNet, the gateway runs the program and sends back a lightweight page.
+## What we do today
 
-Have an idea for a guide or an app? Our [community guide](/community/) explains how to join the conversation on the gateway’s message boards.
+MaineLAN helps people find one another across independent networks. You might be looking for a conversation, a personal page to read, or a place to share something of your own.
+
+Our [community guide](/community/) shows where to meet people and how to get involved. Choose the network that works for you.
 
 ## Privacy
 
-We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. Please leave private addresses, identities and connection logs out of public posts.
-
-The website uses local artwork and system fonts. We use no analytics scripts or tracking cookies.
+We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. We use no analytics scripts or tracking cookies. Please leave private addresses, identities and connection logs out of public posts.
 
 ## Maine in pictures
 
