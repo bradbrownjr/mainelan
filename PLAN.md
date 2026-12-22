@@ -86,7 +86,7 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 ### 7. Gemini
 
 - [x] Build the text edition from the shared public guides and bulletin. Check navigation and formatting locally in Amfora.
-- [ ] Publish the capsule and verify it from the LAN and the public Internet.
+- [x] Publish `gemini://gemini.mainelan.net/` with Agate and verify it from the LAN and the public Internet.
 
 ### 8. Shared publishing and maintenance
 

@@ -17,7 +17,7 @@ MaineLAN already runs a Reticulum gateway at `gateway.mainelan.net` and a NomadN
 - **[mainelan.net](https://mainelan.net)** offers connection guides and [service status](https://mainelan.net/status/).
 - **MaineLAN BBS** will use Synchronet for discussions, file libraries, chat, and door games. A web forum and traditional terminal access will give people different ways to join the same conversations.
 - **The [MaineLAN eepsite](eepsite/)** is live. [Open it with an I2P browser](https://mainelan.net/i2p/). See the [desktop](previews/eep1440.jpg) and [mobile](previews/eep390.jpg) designs.
-- The [Gemini edition](gemini/) shares the public guides and bulletins. A Gopher edition is planned.
+- The [Gemini edition](gemini/) is live at `gemini://gemini.mainelan.net/` with public guides and bulletins. A Gopher edition is planned.
 
 ## Preview the website
 
