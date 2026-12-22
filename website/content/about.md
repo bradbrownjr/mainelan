@@ -13,7 +13,7 @@ The first place we built is [MaineLAN Gateway](/reticulum/). Visitors can swap m
 
 We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. Please leave private addresses, identities and connection logs out of public issue reports.
 
-These pages use local artwork and system fonts. We use no analytics scripts or tracking cookies.
+The website uses local artwork and system fonts. We use no analytics scripts or tracking cookies.
 
 ## Maine in pictures
 
