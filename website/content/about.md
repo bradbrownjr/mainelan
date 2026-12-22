@@ -7,7 +7,11 @@ description: Why MaineLAN helps people join independent networks and keeps commu
 ---
 MaineLAN is a community gateway based in Maine. We help people take the step between installing a client and finding someone to talk to.
 
-The first place we built is [MaineLAN Gateway](/reticulum/). Visitors can swap messages, check the weather, share files and recommend other NomadNet pages. You can explore the [software behind the gateway](https://github.com/bradbrownjr/rns-apps) or [suggest a change to this site](https://github.com/bradbrownjr/mainelan).
+The first place we built is [MaineLAN Gateway](/reticulum/). Visitors can swap messages, check the weather, share files and recommend other NomadNet pages.
+
+The gateway runs a collection of small Python programs called rns-apps. When you open a page in NomadNet, the gateway runs the program and sends back a lightweight page.
+
+Have an idea for a guide or an app? Our [community guide](/community/) explains how to join the conversation on the gateway’s message boards.
 
 ## Privacy
 

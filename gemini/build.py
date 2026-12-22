@@ -1,11 +1,13 @@
 """Turn a fixed selection of MaineLAN's public Markdown into Gemtext."""
 import argparse
+import shutil
 from pathlib import Path
 
 from markdown_it import MarkdownIt
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+HERE = Path(__file__).resolve().parent
 GUIDES = ("reticulum", "i2p", "community", "gopher-gemini", "about")
 
 
@@ -40,7 +42,7 @@ def render(body):
                     if href in {f"/{name}/" for name in GUIDES}:
                         links.append(f"=> {href.strip('/')}.gmi {label}")
                     elif href.startswith("https://"):
-                        links.append(f"=> {href} {label} (Web)")
+                        links.append(f"{label} (Web reference) — {href}")
                     elif href == "http://127.0.0.1:7657/":
                         text += f" ({href})"
                     else:
@@ -76,13 +78,19 @@ def build(out):
     for name in GUIDES:
         title, body = source(name)
         if name == "about":
-            body = body.split("## Maine in pictures")[0]
+            page = (HERE / "about.gmi").read_text(encoding="utf-8")
+        else:
+            page = f"# {title}\n\n{render(body)}"
         home.append(f"=> {name}.gmi {title}")
-        pages[name] = f"# {title}\n\n{render(body)}\n=> index.gmi MaineLAN home\n"
-    home.extend(["", "## On the Web", "", "=> https://mainelan.net/status/ Gateway status (Web)",
-                 "=> https://mainelan.net/ MaineLAN with pictures (Web)", ""])
+        pages[name] = page
+    pages["status"] = (HERE / "status.gmi").read_text(encoding="utf-8")
+    home.extend(["=> status.gmi Service status", ""])
+    for name in pages:
+        pages[name] += "\n=> index.gmi MaineLAN home\n"
     pages["index"] = "\n".join(home)
     out.mkdir()
+    for image in ("naples.jpg", "bridgton.jpg"):
+        shutil.copyfile(ROOT / "website/static" / image, out / image)
     for name, content in pages.items():
         (out / f"{name}.gmi").write_text(content, encoding="utf-8")
 

@@ -10,9 +10,9 @@ class GeminiTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / "capsule"
             build(out)
-            files = {p.name: p.read_text() for p in out.iterdir()}
+            files = {p.name: p.read_text() for p in out.glob("*.gmi")}
             self.assertEqual(set(files), {"index.gmi", "reticulum.gmi", "i2p.gmi",
-                                          "community.gmi", "gopher-gemini.gmi", "about.gmi"})
+                                          "community.gmi", "gopher-gemini.gmi", "about.gmi", "status.gmi"})
             for name, page in files.items():
                 self.assertTrue(page.startswith("# "))
                 self.assertEqual(page.count("```") % 2, 0)
@@ -22,10 +22,12 @@ class GeminiTests(unittest.TestCase):
                 for line in page.splitlines():
                     if line.startswith("=> "):
                         url = line.split()[1]
-                        if url.startswith("https://"):
-                            self.assertTrue(line.endswith("(Web)"))
-                        else:
-                            self.assertIn(url, files)
+                        self.assertEqual(Path(url).name, url)
+                        self.assertTrue((out / url).is_file(), url)
+            self.assertNotIn("https://", files["about.gmi"])
+            self.assertIn("=> status.gmi", files["index.gmi"])
+            self.assertIn("=> naples.jpg", files["about.gmi"])
+            self.assertIn("=> bridgton.jpg", files["about.gmi"])
             self.assertIn("[[MaineLAN Gateway]]\n  type = TCPClientInterface", files["reticulum.gmi"])
             self.assertIn("1. Choose", files["i2p.gmi"])
             self.assertIn(".b32.i2p/", files["i2p.gmi"])

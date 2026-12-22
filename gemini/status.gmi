@@ -1,0 +1,16 @@
+# MaineLAN service status
+
+Last check · Awaiting first check
+
+* Public website — Web check pending
+* NomadNet gateway — Gateway check pending
+
+We check every five minutes. If the last check is more than 15 minutes old, treat both results as unknown.
+
+## What we check
+
+A computer outside our network opens the public website. A local Reticulum client loads the MaineLAN Gateway home page through our TCP interface. Your route may differ.
+
+“No response” means the page didn’t load. “Unknown” means the monitor couldn’t run the check.
+
+=> reticulum.gmi Connection guide and troubleshooting

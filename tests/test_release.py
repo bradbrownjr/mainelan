@@ -51,3 +51,15 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(snapshot[0], page)
             self.assertIn("No response", page)
             self.assertIn("Reached", page)
+
+    def test_gemini_status_is_plain_text(self):
+        with tempfile.TemporaryDirectory() as d, patch.multiple(r, I2P=Path(d), GEMINI=Path(d)):
+            snapshot = ["2026-01-01 12:30 UTC", "ok", "unknown"]
+            template = Path(__file__).resolve().parents[1] / "gemini/status.gmi"
+            (r.I2P / "gemini-status-template").write_text(template.read_text())
+            r.refresh_gemini(snapshot)
+            page = (r.GEMINI / "status.gmi").read_text()
+            self.assertIn(snapshot[0], page)
+            self.assertIn("Reached", page)
+            self.assertIn("— Unknown", page)
+            self.assertNotIn("<span", page)

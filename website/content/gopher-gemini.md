@@ -14,7 +14,7 @@ A Gemini site is called a capsule. To read our guides in a text-only format, ope
 gemini://gemini.mainelan.net/
 ```
 
-Bookmark the home page. Each guide has a link back to it. Links marked **(Web)** open outside Gemini.
+Bookmark the home page. Each guide has a link back to it. All links stay in the capsule. Web addresses for third-party software are listed for reference.
 
 ## Bulletin · December 2026
 

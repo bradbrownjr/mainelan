@@ -12,6 +12,7 @@ import urllib.request
 
 ROOT = Path("/mnt/user/media/Text/www")
 I2P = Path("/mnt/user/appdata/mainelan")
+GEMINI = Path("/mnt/user/appdata/agate/content/gemini.mainelan.net")
 LIVE = ROOT / "mainelan-live"
 RELEASES = ROOT / ".mainelan-releases"
 LEGACY = ROOT / "mainelan"
@@ -27,13 +28,13 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def render(template, snapshot):
+def render(template, snapshot, *, html=True):
     stamp, web, gateway = snapshot
     parsed = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC")
     result = template.replace("Awaiting first check", parsed.strftime("%Y-%m-%d %H:%M UTC"))
     for placeholder, state in [("Web check pending", web), ("Gateway check pending", gateway)]:
         label = LABELS[state]
-        if state == "ok":
+        if html and state == "ok":
             label = '<span class="ok">Reached</span>'
         result = result.replace(placeholder, label)
     return result
@@ -58,6 +59,12 @@ def refresh_eepsite(snapshot):
     template = I2P / "status-template"
     if template.is_file():
         atomic_text(I2P / "eepsite/status.html", render(template.read_text(), snapshot))
+
+
+def refresh_gemini(snapshot):
+    template = I2P / "gemini-status-template"
+    if template.is_file() and GEMINI.is_dir():
+        atomic_text(GEMINI / "status.gmi", render(template.read_text(), snapshot, html=False))
 
 
 def validate(site):
@@ -148,6 +155,7 @@ def main(mode, *args):
             refresh(LIVE.resolve(strict=True), snapshot)
             atomic_text(RELEASES / "latest.json", json.dumps(snapshot))
             refresh_eepsite(snapshot)
+            refresh_gemini(snapshot)
         else:
             raise ValueError("Unknown operation")
 

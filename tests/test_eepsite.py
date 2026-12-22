@@ -48,6 +48,7 @@ class EepsiteTests(unittest.TestCase):
 
     def test_shared_guides_and_navigation(self):
         build(self.out)
+        self.assertNotIn("github.com", (self.out / "about.html").read_text())
         import re
         for page in (ROOT / "website/content").glob("*.md"):
             if page.stem != "_index":
