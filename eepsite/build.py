@@ -87,6 +87,8 @@ def shared_page(page):
         content += checks.replace('href="/reticulum/"', 'href="reticulum.html"').replace(
             "<dt>Website</dt>", "<dt>Public website</dt>")
     title = escape(meta["title"])
+    if page == "_index":
+        return title, content.strip()
     return title, f"""<article>
   <small>{escape(meta["kicker"])}</small>
   <h1>{title}</h1>
@@ -114,7 +116,10 @@ def build(output, directory=None):
             title, content = shared_page(page)
         else:
             content = (HERE / f"{page}.html").read_text()
-            if page == "directory":
+            if page == "index":
+                _, intro = shared_page("_index")
+                content = content.replace("<!-- introduction -->", intro)
+            elif page == "directory":
                 content = content.replace("<!-- entries -->", items)
         html = template.substitute(nav="\n".join(nav), title=title, content=content)
         (output / f"{page}.html").write_text(html)
