@@ -7,7 +7,7 @@ description: MaineLAN helps people find one another across independent networks.
 ---
 MaineLAN helps people find one another across independent networks. It is run by Brad Brown Jr., KC1JMH.
 
-Our first online communities were dial-up bulletin boards, including The Dog House in the late 1990s. I2P was our first decentralized network. The [community bulletin](/bulletins/) tells that story.
+Our first online communities were dial-up bulletin boards, including The Dog House in the late 1990s. Years later we returned to the hobby with El Burro Diablo. I2P was our first decentralized network. The [community bulletin](/bulletins/) tells that story.
 
 Our [community guide](/community/) shows where to meet people and how to get involved.
 
