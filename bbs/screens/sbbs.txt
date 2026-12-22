@@ -1,0 +1,6 @@
+@CLEAR@{n}
+MaineLAN runs on Synchronet.
+
+@VER_NOTICE@
+@COPYRIGHT@
+

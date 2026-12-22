@@ -1,0 +1,4 @@
+{n}
+{h}{w}Hello, @ALIAS@.{n}
+Unread mail: @MAILU@
+

@@ -1,0 +1,8 @@
+{n}
+{h}{w}@BBS@{n}, run by @SYSOP@ in @LOCATION@.
+
+Members  : @TUSER@
+Messages : @TMSG@
+Running  : @UPTIME@
+
+@PAUSE@

@@ -1,0 +1,4 @@
+{n}
+{h}{w}Thanks for calling MaineLAN, @ALIAS@.{n}
+You were on for @TUSED@. Come back soon.
+

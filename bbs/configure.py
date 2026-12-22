@@ -8,15 +8,17 @@ from pathlib import Path
 import re
 import secrets
 import shutil
+import subprocess
 import sys
 
 BOARDS = [
-    ("NOTICES", "Notices", "SYSOP"),
     ("GENERAL", "General", ""),
     ("INTRO", "Introductions", ""),
     ("RADIO", "Radio & Mesh", ""),
     ("RETRO", "Retro Computing", ""),
     ("MAINE", "Maine", ""),
+    # Last, so new callers start on a board where they can post.
+    ("NOTICES", "Notices", "SYSOP"),
 ]
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
 # Everything else in services.ini stays off.
@@ -75,13 +77,17 @@ def main_ini(parts):
         put(parts, "", password=secrets.token_hex(8).upper())
     put(parts, "", name="MaineLAN", qwk_id="MAINELAN", location="Maine", operator="Brad",
         min_password_length="8", autodel="0", new_install="false")
-    # Ask new callers for a handle, a location and whether they have color.
+    # Ask new callers for a name or alias and a location, and keep their capitals.
     # No birth date, real name, phone, address or email (UQ_* in sbbsdefs.h).
-    put(parts, "newuser", questions="0x170003")
+    # Restriction M: no mail to outside systems.
+    put(parts, "newuser", questions="0xf0003", restrictions="0x1000",
+        settings="0x08026a10")  # detect the terminal, accept either backspace, no file scan
 
 
 def sbbs_ini(parts):
-    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | NO_TELNET", SSHPort="2222",
+    # SSH_ANYAUTH brings every caller to the BBS's own login prompt, which checks passwords and
+    # offers New and Guest. Without it guests can't connect, and a mistyped name logs the password.
+    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH | NO_TELNET", SSHPort="2222",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
     put(parts, "Mail", AutoStart="false")
     put(parts, "FTP", AutoStart="false")
@@ -110,16 +116,72 @@ def msgs_ini(parts):
 
 
 def xtrn_ini(parts):
+    # Keep the bulletin list and avatar editor out of the way of logging in and signing up.
+    for prog in ("BULLSEYE", "AVATCHOO"):
+        put(parts, f"prog:MAIN:{prog}", event="0")
     return [(h, b) for h, b in parts
             if not name(h).startswith("event:") or name(h)[6:] in EVENTS]
 
 
+def modopts_ini(parts):
+    # Ask guests nothing, and skip the referral question for new callers.
+    put(parts, "logon", guest_name="false", guest_email="false", guest_location="false",
+        guest_referral="false")
+    put(parts, "login", email_passwords="false")
+    put(parts, "newuser", survey="false")
+    # The BBS works out the terminal by itself, so skip those questions.
+    if not any(name(h) == "logon:guest_prompts" for h, _ in parts):
+        parts.append(("[logon:guest_prompts]", []))
+    for section in ("newuser_prompts", "logon:guest_prompts"):
+        put(parts, section, autoterm="false", backspace="false", mouse="false", charset="false")
+
+
+def color(text):
+    """{h}{w} in a screen file becomes Synchronet's Ctrl-A codes."""
+    return re.sub(r"\{([a-z])\}", "\x01\\1", text)
+
+
+def screens(base):
+    """Install our screens in mods/, which Synchronet reads before its stock text."""
+    source = Path(__file__).resolve().parent / "screens"
+    for file in source.rglob("*.txt"):
+        target = base / "mods" / "text" / file.relative_to(source).with_suffix(".msg")
+        if file.name == "welcome.txt":  # exec/newuser.js mails this one from the stock folder.
+            target = base / "text" / "welcome.msg"
+            if not target.with_suffix(".msg.stock").exists():
+                shutil.copy2(target, target.with_suffix(".msg.stock"))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(color(file.read_text(encoding="ascii")).replace("\n", "\r\n").encode("ascii"))
+    prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
+              "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
+              "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}
+    (base / "ctrl" / "text.ini").write_text(
+        "[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
+
+
+def guest(base):
+    """Guests read the boards. Games need an account, since all guests would share one player."""
+    script = """load("userdefs.js"); var u = new User(system.matchuser("guest"));
+        if (u.number) {
+            u.security.restrictions |= UFLAG_X;
+            u.settings |= USER_AUTOTERM | USER_SWAP_DELETE;
+        }"""
+    subprocess.run([base / "exec" / "jsexec", "-n", "-c", base / "ctrl", "-r", script], check=True,
+                   stdout=subprocess.DEVNULL)
+
+
 def main(base):
-    ctrl = Path(base) / "ctrl"
+    base = Path(base)
+    ctrl = base / "ctrl"
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
-                         ("msgs.ini", msgs_ini), ("xtrn.ini", xtrn_ini)):
+                         ("msgs.ini", msgs_ini), ("xtrn.ini", xtrn_ini),
+                         ("modopts.ini", modopts_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
+    screens(base)
+    print("Installed screens")
+    guest(base)
+    print("Limited guests to reading")
 
 
 if __name__ == "__main__":

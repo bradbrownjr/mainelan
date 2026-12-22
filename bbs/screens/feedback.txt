@@ -1,0 +1,5 @@
+@CLEAR@{n}
+{h}{w}Leave a note for the sysop{n}
+
+Tell me how you found MaineLAN and what you'd like to see here.
+

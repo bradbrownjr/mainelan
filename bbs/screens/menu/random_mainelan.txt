@@ -1,0 +1,7 @@
+@CLEAR@{n}
+{h}{w}Welcome to MaineLAN.{n}
+
+Press {h}{w}N{n} for new messages, {h}{w}J{n} to pick a board and {h}{w}X{n} for games.
+Press {h}{w}?{n} at any prompt to see the menu again.
+
+@PAUSE@

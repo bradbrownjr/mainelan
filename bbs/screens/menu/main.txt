@@ -1,0 +1,17 @@
+@POFF@@CLEAR@{n}
+{h}{w}  MaineLAN{n}{c}   Built in Maine, open to everyone.
+{b}{h}  ------------------------------------------------------------------{n}
+
+{h}{g}  Message boards{n}                    {h}{g}People{n}
+{h}{w}  N{n}  New messages                   {h}{w}E{n}  Mail
+{h}{w}  J{n}  Jump to another board          {h}{w}C{n}  Chat
+{h}{w}  R{n}  Read this board                {h}{w}W{n}  Who's online
+{h}{w}  P{n}  Post a message                 {h}{w}U{n}  Members
+{h}{w}  F{n}  Find text in messages
+
+{h}{g}  Games and more{n}                    {h}{g}You{n}
+{h}{w}  X{n}  Games                          {h}{w}D{n}  Your settings
+{h}{w}  G{n}  Things to read                 {h}{w}I{n}  About this BBS
+                                    {h}{w}O{n}  Log off
+
+{b}{h}  ------------------------------------------------------------------{n}@PON@@RESETPAUSE@

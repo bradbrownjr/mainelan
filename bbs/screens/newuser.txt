@@ -1,0 +1,11 @@
+@CLEAR@{n}
+{h}{w}Welcome to MaineLAN, @ALIAS@.{n}
+
+Say hello on the Introductions board. Anyone can read the boards,
+including on the web, so leave out anything you want kept private.
+
+Be kind. Keep it legal. No spam.
+
+Next you'll choose a password. Use one you don't use anywhere else.
+Your account stays until you ask to have it removed.
+
