@@ -5,7 +5,7 @@ weight: 5
 kicker: Our story
 description: From The Dog House dial-up BBS in the late 1990s to I2P and beyond, MaineLAN helps people find one another online.
 ---
-Our first online communities were bulletin boards. Our roots go back to **The Dog House**, a dial-up BBS in the late 1990s. You could leave a message, hang up, and call back later to see who had replied.
+Our first online communities were dial-up bulletin boards. In the late 1990s, **The Dog House** had a custom ANSI graphic of Snoopy lying on the roof of his doghouse. You could leave a message, hang up, and call back later to see who had replied.
 
 I2P was our first decentralized network. Instead of dialing a single board, we could explore sites that people ran for themselves. It still helped to have someone point you toward a good place to start.
 
