@@ -9,6 +9,7 @@ import subprocess
 import sys
 import tempfile
 import urllib.request
+from xml.etree import ElementTree
 
 ROOT = Path("/mnt/user/media/Text/www")
 I2P = Path("/mnt/user/appdata/mainelan")
@@ -22,6 +23,10 @@ PAGES = ["index.html", "about/index.html", "community/index.html", "i2p/index.ht
          "reticulum/index.html", "gopher-gemini/index.html", "404.html", "site.css",
          "mark.svg", "naples.jpg", "bridgton.jpg", "sitemap.xml"]
 STATUS = "status/index.html"
+# Pinned so a rebuild years from now gives the same pages. Pull it on Unraid before changing it here.
+HUGO = "ghcr.io/gohugoio/hugo:v0.173.0@sha256:2999045be0c79080ea9a748daa946ef422350040b91e5c1af5c7330763100250"
+# Releases from before the bulletin lack these, so only new builds must have them.
+BULLETINS = ["bulletins/index.html", "bulletins/index.xml", "bulletins/atom.xml"]
 LABELS = {"ok": "Reached", "failed": "No response", "unknown": "Unknown"}
 
 
@@ -107,10 +112,11 @@ def verify(site):
     paths = ["", "about/", "community/", "i2p/", "reticulum/", "gopher-gemini/", "site.css"]
     if site != LEGACY:
         paths.append("status/")
+    paths.extend(name.removesuffix("index.html") for name in BULLETINS if (site / name).is_file())
     for path in paths:
         req = urllib.request.Request("http://127.0.0.1/" + path, headers={"Host": "mainelan.net"})
         with urllib.request.urlopen(req, timeout=5) as response:
-            expected = site / path if path.endswith(".css") else site / path / "index.html"
+            expected = site / path if path.endswith((".css", ".xml")) else site / path / "index.html"
             require(response.read() == expected.read_bytes(), "Caddy mismatch at /" + path)
 
 
@@ -190,20 +196,23 @@ def activate_all(target, files):
     recovery = I2P / "edition-rollback"
     recovery.mkdir(mode=0o700, exist_ok=True)
     backup = recovery / (target.name + ".json")
-    require(not backup.exists(), "Edition backup already exists")
+    require(not backup.exists(), "This commit was already released with --all, or that release was interrupted. "
+            "See Combined publishing in docs/operations.md")
     atomic_text(backup, json.dumps({"previous": previous.parent.name, "files": saved}))
     try:
         write_editions(local_navigation(files))
         activate(target / "public")
     except BaseException:
         write_editions(saved)
+        backup.unlink()
         raise
 
 
 def undo_all(revision):
     require(re.fullmatch("[0-9a-f]{40}", revision), "Invalid release")
     require(LIVE.resolve() == RELEASES / revision / "public", "Only undo the active release")
-    saved = json.loads((I2P / "edition-rollback" / (revision + ".json")).read_text())
+    backup = I2P / "edition-rollback" / (revision + ".json")
+    saved = json.loads(backup.read_text())
     previous = saved["previous"]
     require(re.fullmatch("[0-9a-f]{40}", previous), "Invalid previous revision")
     current = {key: path.read_text() for key, path in edition_paths().items()}
@@ -213,6 +222,8 @@ def undo_all(revision):
     except BaseException:
         write_editions(current)
         raise
+    # Allow the same commit to be released again.
+    backup.unlink()
 
 
 def build(mode, revision):
@@ -230,23 +241,25 @@ def build(mode, revision):
             files = json.loads(bundle.read_text())
             bundle.unlink()
             validate_bundle(files)
-        subprocess.run(["docker", "run", "--rm", "--pull=never", "--network", "none",
-                        "--entrypoint", "hugo", "-v", f"{src}:/src", "-v", f"{out}:/out",
-                        "-w", "/src", "klakegg/hugo:latest", "--destination", "/out",
+        subprocess.run(["docker", "run", "--rm", "--pull=never", "--network", "none", "--user", "0:0",
+                        "-e", "HUGO_CACHEDIR=/tmp/hugo", "--entrypoint", "hugo", "-v", f"{src}:/src", "-v", f"{out}:/out",
+                        "-w", "/src", HUGO, "--destination", "/out",
                         "--panicOnWarning"], check=True)
         shutil.copyfile(out / STATUS, stage / "status-template")
         validate(out)
+        for name in BULLETINS:
+            require((out / name).is_file(), "Missing " + name)
+            if name.endswith(".xml"):
+                ElementTree.parse(out / name)
         print("Validated", revision)
-        if files:
-            from xml.etree import ElementTree
-            for name in ("index.xml", "atom.xml"):
-                ElementTree.parse(out / "bulletins" / name)
-            require((out / "bulletins/index.html").is_file(), "Missing bulletin")
         if mode in ("publish", "--all"):
             target = RELEASES / revision
-            require(not target.exists(), "Already built. Use --rollback with this commit.")
-            stage.chmod(0o755)
-            stage.rename(target)
+            if target.exists():
+                # An earlier attempt built this commit. Activate that copy.
+                print("Using the existing build of", revision)
+            else:
+                stage.chmod(0o755)
+                stage.rename(target)
             if files:
                 activate_all(target, files)
             else:

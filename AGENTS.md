@@ -7,3 +7,7 @@ Read README.md, PLAN.md and docs/operations.md. This repository holds the public
 - Keep planned services visibly labeled until verified. Preserve the site’s independence from Synchronet and the gateway.
 - Test the Hugo build, check small and large viewports, run the release tests and inspect staged files. Commit only task-related work. The deployment script builds committed website files.
 - For an authorized release use the operations guide. Website changes do not require firewall, DNS or mail changes. Keep private operations notes outside Git.
+- Follow the plain-wording guide (`~/.claude/commands/plain-wording.md`) for anything a visitor reads. Say the fact once and stop. Keep the home page friendly and general, and save network terms for the guides. `tests/test_wording.py` fails on banned words.
+- The operator is named as Brad Brown Jr., KC1JMH. Publish no email address on any edition. Contact goes through the community.
+- One Markdown page feeds five networks. Avoid “here” and “this website” in shared guides.
+- Mark a PLAN.md item done only after it is live and checked.

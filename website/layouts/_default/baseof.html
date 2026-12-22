@@ -3,11 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>{{ if .IsHome }}MaineLAN · {{ .Title }}{{ else }}{{ .Title }} · MaineLAN{{ end }}</title>
   <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:site_name" content="MaineLAN">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ absURL "naples.jpg" }}">
+  <meta property="og:image:alt" content="A tree-lined road curves past homes along the shore of Long Lake in Naples, Maine.">
   <meta name="referrer" content="no-referrer">
-  <link rel="alternate" type="application/rss+xml" href="/bulletins/index.xml" title="MaineLAN Community Bulletin">
-  <link rel="alternate" type="application/atom+xml" href="/bulletins/atom.xml" title="MaineLAN Community Bulletin">
+  <link rel="alternate" type="application/rss+xml" href="/bulletins/index.xml" title="MaineLAN community bulletin">
+  <link rel="alternate" type="application/atom+xml" href="/bulletins/atom.xml" title="MaineLAN community bulletin">
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/site.css">
 </head>

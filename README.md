@@ -2,11 +2,11 @@
 
 **Connecting communities with the independent Web.**
 
-Our first online communities were dial-up bulletin boards, including The Dog House BBS in the late 1990s. I2P was our first decentralized network. Today MaineLAN helps people find one another across independent networks.
+MaineLAN helps people find one another across independent networks. It is run by Brad Brown Jr., KC1JMH.
 
 ## What we're building
 
-- **[mainelan.net](https://mainelan.net)** offers connection guides and [service status](https://mainelan.net/status/).
+- **[mainelan.net](https://mainelan.net)** has connection guides and [service status](https://mainelan.net/status/).
 - **MaineLAN Gateway** connects Reticulum clients to NomadNet pages and message boards.
 - **MaineLAN BBS** will use Synchronet for discussions, file libraries, chat, and door games. A web forum and traditional terminal access will give people different ways to join the same conversations.
 - **The [MaineLAN eepsite](eepsite/)** is live. [Open it with an I2P browser](https://mainelan.net/i2p/). See the [desktop](previews/eep1440.jpg) and [mobile](previews/eep390.jpg) designs.
@@ -21,7 +21,7 @@ Read the [latest bulletin](https://mainelan.net/bulletins/) or subscribe with [R
 
 The [Hugo site](website/) uses the Lakeside Maine design. See the [desktop](previews/home1440.jpg) and [mobile](previews/home390.jpg) previews, [earlier design studies](concepts/), or [project plan](PLAN.md).
 
-With Hugo installed (tested with 0.131.0), run these commands from the repository root.
+With Hugo installed (0.158 or newer, tested with 0.173.0), run these commands from the repository root.
 
 ```sh
 cd website
@@ -36,7 +36,7 @@ The site serves local copies of two US public-domain works. The [Naples Village 
 
 ## Where discovery happens
 
-The public website will explain how to join each network and reach MaineLAN's directory there. Individual NomadNet pages stay in the NomadNet directory. Eepsite listings stay on I2P. This also applies to search indexes, feeds, and other public editions of the site.
+The public website explains how to join each network and reach MaineLAN's directory there. Individual NomadNet pages stay in the NomadNet directory. Eepsite listings stay on I2P. This also applies to search indexes, feeds, and other public editions of the site.
 
 We welcome improvements to the guides. Please use fictional examples in submissions and leave destination lists, private addresses, identities, and connection logs out of public issues and pull requests.
 

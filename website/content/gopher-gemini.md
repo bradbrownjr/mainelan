@@ -3,7 +3,7 @@ title: Gopher & Gemini
 linkTitle: Small Web
 weight: 4
 kicker: Text editions
-status: Both live
+status: Addresses
 description: Read MaineLAN guides and bulletins in Gopher or Gemini.
 ---
 ## Gemini
@@ -14,7 +14,7 @@ A Gemini site is called a capsule. To read our guides in a text-only format, ope
 gemini://gemini.mainelan.net/
 ```
 
-Bookmark the home page. Each guide has a link back to it. Guide links stay in the capsule. Choose the directory to explore other capsules. Web addresses for third-party software are listed for reference.
+Bookmark the home page. To find other capsules, choose **Explore other Gemini capsules**.
 
 ## Gopher
 

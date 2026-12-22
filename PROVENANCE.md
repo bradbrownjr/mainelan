@@ -1,0 +1,5 @@
+# Provenance
+
+| Local path | Source repo | Source path | Source commit | Copied | Local changes | Planned |
+|---|---|---|---|---|---|---|
+| tests/test_wording.py | ectlogger | scripts/check-docs.py | c7a68b19 | 2026-12-22 | `NEVER_WORDS` list only | |

@@ -20,7 +20,6 @@ header a, .button { text-decoration: none; font-weight: bold }
 .desktop-nav { flex-wrap: wrap; gap: 3vw }
 .hero { display: grid; grid-template-columns: 42fr 54fr; gap: 4%; padding: 3.5vw 0; align-items: center }
 small, b { font: bold 13px/1.4 monospace; text-transform: uppercase; letter-spacing: .1em }
-.hero small::before { content: ''; display: inline-block; width: 34px; border-top: 2px solid; vertical-align: middle; margin-right: 12px }
 h1, h2 { font: bold clamp(44px, 5vw, 76px)/1.02 var(--head); letter-spacing: -.05em; margin: .32em 0 }
 p { max-width: 65ch; margin: 1em 0; overflow-wrap: anywhere }
 .hero p { font-size: clamp(18px, 1.5vw, 22px); max-width: 37ch }
@@ -34,7 +33,7 @@ h2 { font-size: clamp(32px, 3vw, 46px); margin: 0 0 .6em }
   .hero { grid-template-columns: 1fr; gap: 24px; padding: 26px 0 }
   h1 { font-size: clamp(36px, 10vw, 60px); max-width: 15ch }
   .button { margin-top: 18px; font-size: 16px }
-  .row small { font-size: 10px; letter-spacing: .03em }
+  .row small { font-size: 12px; letter-spacing: 0 }
   b { display: none }
 }
 

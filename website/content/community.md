@@ -3,7 +3,7 @@ title: Community & BBS
 linkTitle: Community
 weight: 1
 kicker: Get involved
-status: Explore
+status: Boards and bulletins
 description: Find community sites, read a bulletin, join a conversation or learn about plans for a new MaineLAN BBS.
 ---
 ## Find a page someone made
@@ -12,7 +12,7 @@ On [I2P](/i2p/), open MaineLAN’s eepsite and choose **Directory**. On [NomadNe
 
 ## Read the latest bulletin
 
-Read the [community bulletin](/bulletins/) here or in our [Gopher and Gemini editions](/gopher-gemini/).
+News and stories are in the [community bulletin](/bulletins/). We publish the same stories on the Web, I2P, Gopher, Gemini and NomadNet.
 
 ## Join a conversation
 

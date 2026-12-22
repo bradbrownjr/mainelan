@@ -2,7 +2,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 if [[ -f ~/.config/mainelan/config ]]; then
+    set -a
     source ~/.config/mainelan/config
+    set +a
 fi
 export MAINELAN_HOST="${MAINELAN_HOST:?Set MAINELAN_HOST in ~/.config/mainelan/config}"
 case "${1:-publish}" in
@@ -18,7 +20,11 @@ case "${1:-publish}" in
             { echo "Commit public sources and tools first." >&2; exit 1; }
         rev=$(git rev-parse HEAD)
         python3 ops/bundle.py "$rev" | python3 ops/remote.py "$1" "$rev"
+        if [[ $1 == --all ]]; then
+            python3 ops/check_release.py "$rev"
+        fi
         ;;
+    --verify) python3 ops/check_release.py "$(git rev-parse HEAD)" ;;
     --list|--rollback|--undo-all) python3 ops/remote.py "$@" </dev/null ;;
-    *) echo 'Usage: ./deploy.sh [--check | --list | --rollback RELEASE | --check-all | --all | --undo-all RELEASE]' >&2; exit 2 ;;
+    *) echo 'Usage: ./deploy.sh [--check | --list | --rollback RELEASE | --check-all | --all | --verify | --undo-all RELEASE]' >&2; exit 2 ;;
 esac

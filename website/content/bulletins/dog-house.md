@@ -15,4 +15,4 @@ A recommendation from someone who knew their way around could save an evening of
 
 ## A question for you
 
-What was the first online community you called home? Think about who helped you find it. If you know a place worth visiting today, share it with a newcomer on that network.
+What was the first online community you called home? If you know a place worth visiting today, share it with a newcomer on that network.

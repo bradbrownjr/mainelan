@@ -8,7 +8,7 @@ On Unraid the Caddy mount at `/var/www` contains the original `mainelan` directo
 
 ## Publish
 
-Use a trusted checkout on the development LXC with Git, Bash, Python 3 and SSH. The Unraid target needs Python 3.11, tar, Docker, a locally cached klakegg/hugo image (tested with Hugo 0.111.3), and the mount and Caddy setup above. The publisher can run commands on the server. Review changes to scripts before using them.
+Use a trusted checkout on the development LXC with Git, Bash, Python 3 and SSH. The Unraid target needs Python 3.11, tar, Docker, the Hugo image named by `HUGO` in `ops/release.py`, and the mount and Caddy setup above. The publisher can run commands on the server. Review changes to scripts before using them. The build never downloads an image, so after changing `HUGO` run `docker pull` with the full pinned name on Unraid first.
 
 Set the two SSH destinations in `~/.config/mainelan/config` with permissions 0600. Use plain assignments compatible with both Bash and systemd. The probe is a separate external machine with curl. Both hosts need noninteractive key access and verified host keys.
 
@@ -46,7 +46,7 @@ Run `./deploy.sh --list` after a failure or an interrupted SSH session. Select t
 
 The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. The I2P check uses the operator-configured MAINELAN_I2P_PROXY and MAINELAN_EEPSITE values to open only our own homepage. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
 
-Only the most recent timestamp and two states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
+Only the most recent timestamp and five states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
 
 ```sh
 systemctl --user list-timers 'mainelan*'
@@ -91,14 +91,17 @@ From a clean checkout with the eepsite Python dependencies installed, run the fo
 
 ```sh
 python3 -m unittest discover -s tests
+./ops/install-monitor.sh
 ./deploy.sh --list
 ./deploy.sh --check-all
 ./deploy.sh --all
 ```
 
-The combined workflow builds committed sources, validates the Hugo output and feeds, saves a rollback copy, updates allowlisted files and then switches the website. The gateway reads artwork and native articles from its local mirror. Check the newest story in all editions and the RSS and Atom feeds. The website-only workflow remains available for changes confined to Hugo.
+Install the monitor before a release that changes `ops/monitor.py`, `ops/release.py` or the list of checks. An older monitor leaves new checks pending.
 
-Use `./deploy.sh --undo-all FULL_COMMIT` with the currently live combined revision to restore its immediately preceding website and companion files. A failed activation restores companion content automatically. A power loss or interrupted transfer during activation can require manual recovery from the edition rollback folder. Images and private directories are independently managed. Never restore a sample directory over live listings.
+The combined workflow builds committed sources, validates the Hugo output and feeds, saves a rollback copy, updates allowlisted files and then switches the website. The gateway reads artwork and native articles from its local mirror. `--all` ends by fetching every shared page over Gopher, Gemini and I2P and comparing it with the commit. Run that check again with `./deploy.sh --verify`. Check the newest story in NomadNet by hand. The website-only workflow remains available for changes confined to Hugo.
+
+Use `./deploy.sh --undo-all FULL_COMMIT` with the currently live combined revision to restore its immediately preceding website and companion files. A failed activation restores companion content automatically, and the same commit can then be released again. A power loss or interrupted transfer during activation can require manual recovery from the edition rollback folder. Images and private directories are independently managed. When an image changes, copy it to the I2P and Gemini content folders by hand. Never restore a sample directory over live listings.
 
 Gopher and Gemini each keep their native directory under their own content root. The release adds a local link only when that directory exists. Use plain Gemtext in `directory.gmi` and a Gophernicus map in `directory/gophermap`. Review recommendations manually. The I2P directory stays on I2P, and the gateway maintains NODES. Never copy individual listings to the shared publication. Monitoring is limited to MaineLAN services.
 

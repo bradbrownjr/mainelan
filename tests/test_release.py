@@ -63,3 +63,25 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn("Reached", page)
             self.assertIn("— Unknown", page)
             self.assertNotIn("<span", page)
+
+    def test_failed_release_can_be_retried(self):
+        revision = "a" * 40
+
+        def fake(cmd, **kwargs):
+            if cmd[0] == "docker":
+                out = Path(next(c for c in cmd if c.endswith(":/out")).removesuffix(":/out"))
+                for name in (r.STATUS, *r.BULLETINS):
+                    (out / name).parent.mkdir(exist_ok=True)
+                    (out / name).write_text("<x/>")
+
+        with tempfile.TemporaryDirectory() as d, patch.object(r, "RELEASES", Path(d)), \
+                patch.object(r, "validate"), patch.object(r.subprocess, "run", fake), \
+                patch.object(r, "activate", side_effect=[ValueError("mismatch"), None]) as activate:
+            with self.assertRaises(ValueError):
+                r.build("publish", revision)
+            r.build("publish", revision)
+            self.assertEqual(activate.call_args.args, (Path(d) / revision / "public",))
+
+    def test_older_release_can_be_restored(self):
+        # Releases from before the bulletin must still pass validation.
+        self.assertFalse(set(r.PAGES) & set(r.BULLETINS))

@@ -1,6 +1,6 @@
 baseURL = "https://mainelan.net/"
 title = "MaineLAN"
-languageCode = "en-US"
+locale = "en-US"
 disableKinds = ["taxonomy", "term"]
 
 [outputs]

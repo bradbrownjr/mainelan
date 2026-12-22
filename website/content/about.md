@@ -3,17 +3,17 @@ title: About MaineLAN
 linkTitle: About
 weight: 5
 kicker: Our story
-description: From The Dog House dial-up BBS in the late 1990s to I2P and beyond, MaineLAN helps people find one another online.
+description: MaineLAN helps people find one another across independent networks. It is run by Brad Brown Jr., KC1JMH.
 ---
-Our first online communities were dial-up bulletin boards. In the late 1990s, **The Dog House** had a custom ANSI graphic of Snoopy lying on the roof of his doghouse. You could leave a message, hang up, and call back later to see who had replied.
+MaineLAN helps people find one another across independent networks. It is run by Brad Brown Jr., KC1JMH.
 
-I2P was our first decentralized network. Instead of dialing a single board, we could explore sites that people ran for themselves. It still helped to have someone point you toward a good place to start.
+Our first online communities were dial-up bulletin boards, including The Dog House in the late 1990s. I2P was our first decentralized network. The [community bulletin](/bulletins/) tells that story.
 
-## What we do today
+Our [community guide](/community/) shows where to meet people and how to get involved.
 
-MaineLAN helps people find one another across independent networks. You might be looking for a conversation, a personal page to read, or a place to share something of your own.
+## Contact
 
-Our [community guide](/community/) shows where to meet people and how to get involved. Choose the network that works for you.
+Leave a message on the boards. Open [MaineLAN Gateway](/reticulum/) in NomadNet or MeshChat and choose **MSG**.
 
 ## Privacy
 
@@ -21,4 +21,4 @@ We publish directions to MaineLAN’s own services. Individual NomadNet and eeps
 
 ## Maine in pictures
 
-Our home page shows the road along Long Lake in Naples around 1920. Follow the roads in this earlier view of nearby Bridgton and you can see where the community came together.
+Our home page shows the road along Long Lake in Naples around 1920. This is nearby Bridgton in 1888.

@@ -3,7 +3,7 @@ title: Reticulum & NomadNet
 linkTitle: Reticulum
 weight: 3
 kicker: Connection guide
-status: Guide
+status: Setup guide
 description: Connect to MaineLAN over Reticulum and open the community directory in NomadNet or MeshChat.
 ---
 Reticulum carries messages and pages between devices. MaineLAN Gateway gives your device a route into that network. To read pages, use [NomadNet](https://github.com/markqvist/NomadNet) or [MeshChat](https://github.com/liamcottle/reticulum-meshchat).
@@ -35,7 +35,7 @@ Paste the entire address below, including the page path, and press **Enter**. Th
 
 ## 3. Find another community
 
-Look for **MaineLAN Gateway** at the top of the page. Open **NODES** and choose a category. Try a link that catches your eye. You can return to the gateway using the address above.
+Look for **MaineLAN Gateway** at the top of the page. Open **NODES** and choose a category. You can return to the gateway using the address above.
 
 ## If a page won’t load
 

@@ -1,5 +1,6 @@
 from pathlib import Path
 import json
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -10,6 +11,9 @@ from gopher import build as gopher
 from identity.ansi import banner
 from ops import release as r
 from publications import stories
+
+with patch.object(sys, "path", [str(gem.ROOT / "ops"), *sys.path]):
+    from ops import check_release as c
 
 
 class PublishingTests(unittest.TestCase):
@@ -58,3 +62,27 @@ class PublishingTests(unittest.TestCase):
                 self.assertEqual((base / "index.gmi").read_text(), "old")
                 self.assertFalse((base / "bulletins.txt").exists())
                 self.assertEqual(listing.read_text(), "private")
+                # Fail, release, undo and release again with one commit.
+                saved = base / "edition-rollback" / (target.name + ".json")
+                self.assertFalse(saved.exists())
+
+                def activate(site):
+                    live.unlink()
+                    live.symlink_to(site)
+
+                with patch.object(r, "activate", side_effect=activate):
+                    for _ in range(2):
+                        r.activate_all(target, files)
+                        self.assertEqual((base / "bulletins.txt").read_text(), "new")
+                        self.assertTrue(saved.exists())
+                        r.undo_all(target.name)
+                        self.assertEqual((base / "index.gmi").read_text(), "old")
+                        self.assertFalse(saved.exists())
+
+    def test_served_text_comparison(self):
+        self.assertTrue(c.matches("gopher/about.txt", "a\nb\n", b"a\r\nb\r\n.\r\n"))
+        self.assertFalse(c.matches("gopher/about.txt", "a\nb\n", b"a\r\n"))
+        self.assertTrue(c.matches("gopher/gophermap", "Hi\n0A\t/a\th\t70\n",
+                                  b"iHi\t\tnull.host\t1\r\n0A\t/a\th\t70\r\n1More\t/d\th\t70\r\n.\r\n"))
+        self.assertTrue(c.matches("gemini/index.gmi", "# M\n", b"# M\n=> directory.gmi More\n"))
+        self.assertFalse(c.matches("gemini/index.gmi", "# M\n", b"51 Not found"))

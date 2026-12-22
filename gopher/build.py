@@ -54,8 +54,6 @@ def build(out):
         title, body = source(name)
         if name == "about":
             body = body.split("## Maine in pictures")[0]
-        if name == "gopher-gemini":
-            title = "Gopher and Gemini"
         pages[name] = document(f"# {title}\n\n{render(body)}")
         menu.append(f"0{title}\t/{name}.txt\t{HOST}\t70")
     status = (ROOT / "gemini/status.gmi").read_text().split("=>")[0]
