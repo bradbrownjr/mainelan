@@ -63,6 +63,8 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 ### 4. Synchronet community hub
 
+Deferred until the VM is ready. The I2P and Gemini work can proceed independently.
+
 - [ ] Trial a Debian VM. Test representative door games, concurrent sessions, disconnect recovery, and backup restoration before settling on the guest OS.
 - [ ] Set up SSH and WebV4 forums, then test a post and reply across both interfaces. Offer browser terminal access and evaluate legacy Telnet separately.
 - [ ] Provide readable ASCII menus, ANSI artwork, and optional RIP graphics for compatible clients. Start with local boards, files, and games.
@@ -77,7 +79,7 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 ### 6. I2P
 
-- [ ] Build a self-contained eepsite with local assets, relative links, and an I2P-only directory.
+- [x] Build a self-contained eepsite with local assets, relative links, and an I2P-only directory.
 - [ ] Test from a fresh I2P profile using the Base32 address. Document friendly-name resolution and offer an optional address book subscription inside I2P.
 
 ### 7. Gemini
