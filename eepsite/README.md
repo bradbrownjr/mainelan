@@ -1,6 +1,8 @@
 # MaineLAN on I2P
 
-This edition shares the Lakeside artwork and CSS. It has its own navigation, directory and help page. No scripts, external fonts, remote images or automated checks are included. The public Hugo deployment only archives `website/`.
+The I2P edition builds the About, Reticulum, I2P, Community, Small Web and Status pages from the public Markdown in `website/content/`. Edit those guides once, then rebuild both editions. The homepage, directory, help page and navigation are specific to I2P. External references appear as text. Artwork and CSS are local.
+
+The public Hugo deployment only archives `website/`. Private listings enter the I2P directory during a separate build. The existing service monitor supplies the same two results to both sites. No extra checks run against I2P destinations.
 
 ## Private preview
 
@@ -8,6 +10,9 @@ From the repository root, use Python 3.11 or later.
 
 ```sh
 work=$(mktemp -d)
+python3 -m venv "$work/env"
+. "$work/env/bin/activate"
+python3 -m pip install -r eepsite/requirements.txt
 python3 eepsite/build.py "$work/site"
 python3 -m http.server 1314 --bind 127.0.0.1 --directory "$work/site"
 ```
@@ -24,7 +29,11 @@ python3 eepsite/build.py "$work/review" --directory "$HOME/.config/mainelan/eeps
 
 Review changes using a browser configured for I2P. Serve only the generated directory. Do not copy raw inputs, router files or keys into it. A private build location does not restrict who can read the content once published over I2P.
 
-## Before launch
+## Publishing changes
+
+Keep a private backup of the installed files. Verify the directory against the private input before replacing it. The preview has no real listings by default. Put the generated `status.html` template in the parent of the served directory as `status-template` as well as in the site itself. Run the existing mainelan-status user service to fill the timestamp and results, then verify them through I2P.
+
+## Launch checks
 
 Use a dedicated web listener reachable only by the I2P router. Preserve the existing tunnel key. Verify isolation from LAN and Internet HTTP listeners. Check the homepage, artwork, directory, and help page from an independent I2P client using the Base32 address. Only then add MaineLAN’s own address to the public connection guide. Keep listings and any future address book subscription inside I2P.
 

@@ -38,3 +38,16 @@ class ReleaseTests(unittest.TestCase):
                     self.assertEqual(live.resolve(), new)
                     r.activate(old)
                     self.assertEqual(live.resolve(), old)
+
+    def test_private_status_uses_same_snapshot(self):
+        with tempfile.TemporaryDirectory() as d, patch.object(r, "I2P", Path(d)):
+            snapshot = ["2026-01-01 12:30 UTC", "ok", "failed"]
+            r.refresh_eepsite(snapshot)
+            self.assertFalse((r.I2P / "eepsite").exists())
+            (r.I2P / "eepsite").mkdir()
+            (r.I2P / "status-template").write_text("Awaiting first check Web check pending Gateway check pending")
+            r.refresh_eepsite(snapshot)
+            page = (r.I2P / "eepsite/status.html").read_text()
+            self.assertIn(snapshot[0], page)
+            self.assertIn("No response", page)
+            self.assertIn("Reached", page)

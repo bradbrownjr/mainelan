@@ -1,0 +1,10 @@
+
+nav { flex-wrap: wrap; gap: 6px 1.4vw }
+@media (max-width: 1090px) {
+  header { flex-wrap: wrap; gap: 10px }
+  nav { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px }
+  nav a { padding: 8px 0 }
+}
+@media (max-width: 380px) {
+  nav { font-size: 14px }
+}

@@ -11,6 +11,7 @@ import tempfile
 import urllib.request
 
 ROOT = Path("/mnt/user/media/Text/www")
+I2P = Path("/mnt/user/appdata/mainelan")
 LIVE = ROOT / "mainelan-live"
 RELEASES = ROOT / ".mainelan-releases"
 LEGACY = ROOT / "mainelan"
@@ -50,6 +51,13 @@ def refresh(site, snapshot):
     if site != LEGACY:
         template = (site.parent / "status-template").read_text()
         atomic_text(site / STATUS, render(template, snapshot))
+
+
+def refresh_eepsite(snapshot):
+    # Only shared check results flow into the independently deployed I2P site.
+    template = I2P / "status-template"
+    if template.is_file():
+        atomic_text(I2P / "eepsite/status.html", render(template.read_text(), snapshot))
 
 
 def validate(site):
@@ -139,6 +147,7 @@ def main(mode, *args):
             snapshot = json.load(sys.stdin)
             refresh(LIVE.resolve(strict=True), snapshot)
             atomic_text(RELEASES / "latest.json", json.dumps(snapshot))
+            refresh_eepsite(snapshot)
         else:
             raise ValueError("Unknown operation")
 

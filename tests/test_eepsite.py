@@ -44,4 +44,22 @@ class EepsiteTests(unittest.TestCase):
         build(self.out)
         self.assertIn("no listings yet", (self.out / "directory.html").read_text())
         for page in self.out.glob("*.html"):
-            self.assertNotIn("://", page.read_text())
+            self.assertNotRegex(page.read_text(), r'(?:href|src)="(?:/|[^"]*:)')
+
+    def test_shared_guides_and_navigation(self):
+        build(self.out)
+        import re
+        for page in (ROOT / "website/content").glob("*.md"):
+            if page.stem != "_index":
+                self.assertTrue((self.out / (page.stem + ".html")).exists(), page.name)
+        for page in self.out.glob("*.html"):
+            for link in re.findall(r'(?:href|src)="([^"]+)"', page.read_text()):
+                path, _, anchor = link.partition("#")
+                target = self.out / path if path else page
+                self.assertTrue(target.is_file(), link)
+                if anchor:
+                    self.assertIn(f'id="{anchor}"', target.read_text())
+        for name, text in [("reticulum", "target_port = 4242"), ("about", "bridgton.jpg"),
+                           ("community", "Synchronet"), ("gopher-gemini", "capsule"),
+                           ("i2p", ".b32.i2p/"), ("status", "Gateway check pending")]:
+            self.assertIn(text, (self.out / (name + ".html")).read_text())
