@@ -40,8 +40,12 @@ def small_services():
     address = os.environ.get("MAINELAN_EEPSITE")
     i2p = "unknown"
     if proxy and address:
-        i2p = check(["curl", "--noproxy", "", "-x", proxy, "-fsS", "--max-time", "20",
-                     "http://" + address + "/"], b"MaineLAN on I2P", 22)
+        # The first request over an idle tunnel often times out while I2P builds a new one.
+        for _ in range(2):
+            i2p = check(["curl", "--noproxy", "", "-x", proxy, "-fsS", "--max-time", "25",
+                         "http://" + address + "/"], b"MaineLAN on I2P", 27)
+            if i2p == "ok":
+                break
     gopher = check(["curl", "-fsS", "--max-time", "10", "gopher://gopher.mainelan.net/"],
                    b"iMaineLAN", 12)
     gemini = check(["openssl", "s_client", "-quiet", "-connect", "gemini.mainelan.net:1965",

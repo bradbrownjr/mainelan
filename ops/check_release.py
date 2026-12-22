@@ -44,8 +44,16 @@ def fetch(key):
     return subprocess.run(command, capture_output=True, timeout=60, check=True).stdout
 
 
-def matches(key, expected, served):
-    want, got = normal(expected.encode()), normal(served)
+def served(key):
+    """Try twice. An idle I2P tunnel often drops its first request."""
+    try:
+        return fetch(key)
+    except subprocess.SubprocessError:
+        return fetch(key)
+
+
+def matches(key, expected, data):
+    want, got = normal(expected.encode()), normal(data)
     if key == "gopher/gophermap":
         want, got = menu(want), menu(got)
     if key in ("gopher/gophermap", "gemini/index.gmi"):
@@ -68,7 +76,7 @@ def main(revision):
     bad = 0
     for key, expected in sorted(editions(revision).items()):
         try:
-            result = "ok" if matches(key, expected, fetch(key)) else "DIFFERENT"
+            result = "ok" if matches(key, expected, served(key)) else "DIFFERENT"
         except KeyError as missing:
             result = f"NOT CHECKED, set {missing.args[0]}"
         except (subprocess.SubprocessError, OSError, UnicodeDecodeError) as error:

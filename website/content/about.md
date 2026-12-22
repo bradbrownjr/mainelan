@@ -13,7 +13,7 @@ Our [community guide](/community/) shows where to meet people and how to get inv
 
 ## Contact
 
-Leave a message on the boards. Open [MaineLAN Gateway](/reticulum/) in NomadNet or MeshChat and choose **MSG**.
+Open [MaineLAN Gateway](/reticulum/) in NomadNet or MeshChat. Choose **MSG** to leave a message on the boards, or **ABOUT** for an address you can message directly over LXMF.
 
 ## Privacy
 

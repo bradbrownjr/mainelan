@@ -98,5 +98,5 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 
 - [ ] Add Synchronet to the shared bulletin once the BBS is running.
 - [ ] Test that taking the BBS offline leaves the independent services usable.
-- [ ] List an LXMF contact on the gateway, then the BBS once it opens. Publish no email address.
+- [ ] Add the BBS as a way to reach the operator once it opens. Publish no email address.
 - [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.
