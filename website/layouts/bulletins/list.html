@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article>
+  <small>News and stories</small>
+  <h1>{{ .Title }}</h1>
+  {{ range .RegularPages.ByDate.Reverse }}
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+  <p>{{ .Date.Format "January 2, 2006" }} · {{ .Description }}</p>
+  {{ end }}
+  <p>Subscribe with <a href="index.xml">RSS</a> or <a href="atom.xml">Atom</a>.</p>
+</article>
+{{ end }}

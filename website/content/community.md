@@ -12,7 +12,7 @@ On [I2P](/i2p/), open MaineLAN’s eepsite and choose **Directory**. On [NomadNe
 
 ## Read the latest bulletin
 
-Our [Gopher and Gemini editions](/gopher-gemini/) carry the same public guides and news. You can read them in your favorite text client.
+Read the [community bulletin](/bulletins/) here or in our [Gopher and Gemini editions](/gopher-gemini/).
 
 ## Join a conversation
 

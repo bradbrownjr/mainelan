@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import shutil
+import sys
 from html import escape
 from pathlib import Path
 from string import Template
@@ -13,9 +14,12 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+from publications import bulletin
+
 HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+i2p")
 WEB = ROOT / "website"
-SHARED = ("reticulum", "i2p", "community", "gopher-gemini", "about", "status")
+SHARED = ("bulletins", "reticulum", "i2p", "community", "gopher-gemini", "about", "status")
 PAGES = {"index": "Home", "directory": "Directory", "i2p": "I2P", "help": "Help",
          "reticulum": "Reticulum", "community": "Community", "gopher-gemini": "Small Web",
          "about": "About", "status": "Status"}
@@ -51,9 +55,12 @@ def listings(entries):
 
 def shared_page(page):
     """Render selected public Markdown with local links and plain web references."""
-    source = (WEB / "content" / f"{page}.md").read_text()
+    source = (WEB / "content" / ("bulletins/_index.md" if page == "bulletins" else f"{page}.md")).read_text()
     _, front, body = source.split("---\n", 2)
     meta = yaml.safe_load(front)
+    if page == "bulletins":
+        meta["kicker"] = "News and stories"
+        body = bulletin()
     md = MarkdownIt("commonmark", {"html": False})
     tokens = md.parse(body)
     for block in tokens:
@@ -107,7 +114,7 @@ def build(output, directory=None):
         shutil.copyfile(ROOT / "website/static" / asset, output / asset)
     with (output / "site.css").open("a") as css:
         css.write((HERE / "navigation.css").read_text())
-    for page, title in PAGES.items():
+    for page, title in {**PAGES, "bulletins": "Community bulletin"}.items():
         nav = []
         for key, label in PAGES.items():
             current = ' aria-current="page"' if key == page else ''

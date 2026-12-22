@@ -1,14 +1,18 @@
 """Turn a fixed selection of MaineLAN's public Markdown into Gemtext."""
 import argparse
 import shutil
+import sys
 from pathlib import Path
 
 from markdown_it import MarkdownIt
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from publications import bulletin
+
 HERE = Path(__file__).resolve().parent
-GUIDES = ("community", "i2p", "reticulum", "gopher-gemini", "about")
+GUIDES = ("bulletins", "community", "i2p", "reticulum", "gopher-gemini", "about")
 
 
 def render(body):
@@ -64,6 +68,8 @@ def render(body):
 
 
 def source(name):
+    if name == "bulletins":
+        return "Community bulletin", bulletin()
     data = (ROOT / "website/content" / f"{name}.md").read_text(encoding="utf-8")
     _, front, body = data.split("---\n", 2)
     return yaml.safe_load(front)["title"], body
@@ -73,7 +79,9 @@ def build(out):
     if out.resolve().is_relative_to(ROOT):
         raise ValueError("Build outside the checkout")
     motto, intro = source("_index")
-    home = ["# MaineLAN", "", motto + ".", "", render(intro), "## Guides and bulletins", ""]
+    mark = (ROOT / "identity/mark.utf8").read_text().rstrip()
+    home = ["# MaineLAN", "", "```A pine and a house beside the water", mark, "```",
+            "", motto + ".", "", render(intro), "## Guides and bulletins", ""]
     pages = {}
     for name in GUIDES:
         title, body = source(name)

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from gemini.build import GUIDES, render, source
+from publications import stories
 
 HOST = "gopher.mainelan.net"
 
@@ -43,7 +44,10 @@ def build(out):
     if out.resolve().is_relative_to(ROOT):
         raise ValueError("Build outside the checkout")
     motto, _ = source("_index")
-    menu = ["MaineLAN", plain(motto) + ".", "", "Built in Maine, open to everyone.",
+    art = (ROOT / "identity/mark.txt").read_text(encoding="ascii").rstrip()
+    welcome = "Built in Maine, open to everyone."
+    logo = [f"i{line}\t\tnull.host\t1" for line in art.splitlines()]
+    menu = ["MaineLAN", *logo, plain(motto) + ".", welcome,
             "", "Guides and bulletins"]
     pages = {}
     for name in GUIDES:
@@ -51,7 +55,7 @@ def build(out):
         if name == "about":
             body = body.split("## Maine in pictures")[0]
         if name == "gopher-gemini":
-            title = "Gopher, Gemini and bulletins"
+            title = "Gopher and Gemini"
         pages[name] = document(f"# {title}\n\n{render(body)}")
         menu.append(f"0{title}\t/{name}.txt\t{HOST}\t70")
     status = (ROOT / "gemini/status.gmi").read_text().split("=>")[0]
@@ -63,7 +67,10 @@ def build(out):
     items = {"1": "\n".join(line if "\t" in line else f"i{line}\t\tnull.host\t1"
                              for line in menu) + "\n.\n"}
     items.update({f"0/{name}.txt": content for name, content in pages.items()})
-    mirror = {"host": HOST, "name": "MaineLAN", "items": items}
+    articles = {slug: {"title": title, "date": stamp, "body": document(render(body))}
+                for stamp, slug, title, body in stories()}
+    mirror = {"host": HOST, "name": "MaineLAN", "items": items,
+              "gateway": {"art": art, "welcome": welcome, "articles": articles}}
     with out.with_suffix(".json").open("x", encoding="ascii") as stream:
         json.dump(mirror, stream, indent=2)
 

@@ -2,7 +2,7 @@
 
 The I2P edition builds the About, Reticulum, I2P, Community, Small Web and Status pages from the public Markdown in `website/content/`. Edit those guides once, then rebuild both editions. The homepage, directory, help page and navigation are specific to I2P. External references appear as text. Artwork and CSS are local.
 
-The public Hugo deployment only archives `website/`. Private listings enter the I2P directory during a separate build. The existing service monitor supplies the same two results to both sites. No extra checks run against I2P destinations.
+The combined publisher updates shared public content and preserves the live directory. Private listings enter the I2P directory during a separate build. The existing service monitor supplies the same five results across editions. Only MaineLAN’s own eepsite is checked.
 
 ## Private preview
 

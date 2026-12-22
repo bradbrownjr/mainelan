@@ -31,10 +31,15 @@ def require(condition, message):
 
 
 def render(template, snapshot, *, html=True):
-    stamp, web, gateway = snapshot
+    require(len(snapshot) in (3, 6), "Unexpected status data")
+    stamp, *states = snapshot
+    if len(states) == 2:
+        states.extend(["unknown"] * 3)
     parsed = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC")
     result = template.replace("Awaiting first check", parsed.strftime("%Y-%m-%d %H:%M UTC"))
-    for placeholder, state in [("Web check pending", web), ("Gateway check pending", gateway)]:
+    names = ["Web", "Gateway", "I2P", "Gopher", "Gemini"]
+    for name, state in zip(names, states):
+        placeholder = name + " check pending"
         label = LABELS[state]
         if html and state == "ok":
             label = '<span class="ok">Reached</span>'
@@ -124,6 +129,92 @@ def activate(site):
     print("Serving", site, "previously", previous)
 
 
+def edition_paths():
+    # The live I2P directory and any independently curated menus are never targets.
+    paths = {}
+    shared = ["about", "community", "reticulum", "i2p", "gopher-gemini", "bulletins"]
+    for name in shared + ["index", "help"]:
+        paths["eepsite/" + name + ".html"] = I2P / "eepsite" / (name + ".html")
+    paths["eepsite/site.css"] = I2P / "eepsite/site.css"
+    for name in shared + ["index"]:
+        paths["gemini/" + name + ".gmi"] = GEMINI / (name + ".gmi")
+    for name in shared:
+        paths["gopher/" + name + ".txt"] = GOPHER / (name + ".txt")
+    paths["gopher/gophermap"] = GOPHER / "gophermap"
+    paths["eepsite/status.html"] = I2P / "status-template"
+    paths["gemini/status.gmi"] = I2P / "gemini-status-template"
+    paths["mirror"] = I2P / "gopher-template.json"
+    return paths
+
+
+def validate_bundle(files):
+    paths = edition_paths()
+    require(set(files) == set(paths) | {"gopher/status.txt"}, "Unexpected edition files")
+    for key, path in paths.items():
+        require(path.parent.is_dir() and not path.is_symlink(), "Check edition destination " + key)
+        require(isinstance(files[key], str) and files[key].strip(), "Empty file " + key)
+    items = json.loads(files["mirror"])["items"]
+    for key, text in files.items():
+        if key.startswith("gopher/") and key.endswith(".txt"):
+            require(items["0" + key[6:]] == text, "Mirror mismatch " + key)
+    for key in ("gopher/status.txt", "gemini/status.gmi", "eepsite/status.html"):
+        require("Awaiting first check" in files[key], "Missing status template")
+
+
+def local_navigation(files):
+    # Add only links to the native directories. Never copy listings to the mirror.
+    local = dict(files)
+    if (GEMINI / "directory.gmi").is_file():
+        local["gemini/index.gmi"] += "=> directory.gmi Explore other Gemini capsules\n"
+    if (GOPHER / "directory/gophermap").is_file():
+        local["gopher/gophermap"] += "1Explore other Gopher menus\t/directory/\tgopher.mainelan.net\t70\n"
+    return local
+
+
+def write_editions(files):
+    paths = edition_paths()
+    for key, path in paths.items():
+        if files[key] is None:
+            path.unlink(missing_ok=True)
+        else:
+            atomic_text(path, files[key])
+    snapshot = json.loads((RELEASES / "latest.json").read_text())
+    refresh_eepsite(snapshot)
+    refresh_gemini(snapshot)
+    refresh_gopher(snapshot)
+
+
+def activate_all(target, files):
+    previous = LIVE.resolve(strict=True)
+    saved = {key: path.read_text() if path.exists() else None for key, path in edition_paths().items()}
+    recovery = I2P / "edition-rollback"
+    recovery.mkdir(mode=0o700, exist_ok=True)
+    backup = recovery / (target.name + ".json")
+    require(not backup.exists(), "Edition backup already exists")
+    atomic_text(backup, json.dumps({"previous": previous.parent.name, "files": saved}))
+    try:
+        write_editions(local_navigation(files))
+        activate(target / "public")
+    except BaseException:
+        write_editions(saved)
+        raise
+
+
+def undo_all(revision):
+    require(re.fullmatch("[0-9a-f]{40}", revision), "Invalid release")
+    require(LIVE.resolve() == RELEASES / revision / "public", "Only undo the active release")
+    saved = json.loads((I2P / "edition-rollback" / (revision + ".json")).read_text())
+    previous = saved["previous"]
+    require(re.fullmatch("[0-9a-f]{40}", previous), "Invalid previous revision")
+    current = {key: path.read_text() for key, path in edition_paths().items()}
+    try:
+        write_editions(saved["files"])
+        activate(RELEASES / previous / "public")
+    except BaseException:
+        write_editions(current)
+        raise
+
+
 def build(mode, revision):
     require(re.fullmatch("[0-9a-f]{40}", revision), "Expected Git commit")
     with tempfile.TemporaryDirectory(dir=RELEASES) as tmp:
@@ -133,6 +224,12 @@ def build(mode, revision):
         out.mkdir()
         subprocess.run(["tar", "xf", "-", "-C", str(src)], check=True)
         require(not any(p.is_symlink() for p in src.rglob("*")), "Unexpected source link")
+        files = None
+        if mode in ("--all", "--check-all"):
+            bundle = src / ".editions.json"
+            files = json.loads(bundle.read_text())
+            bundle.unlink()
+            validate_bundle(files)
         subprocess.run(["docker", "run", "--rm", "--pull=never", "--network", "none",
                         "--entrypoint", "hugo", "-v", f"{src}:/src", "-v", f"{out}:/out",
                         "-w", "/src", "klakegg/hugo:latest", "--destination", "/out",
@@ -140,20 +237,30 @@ def build(mode, revision):
         shutil.copyfile(out / STATUS, stage / "status-template")
         validate(out)
         print("Validated", revision)
-        if mode == "publish":
+        if files:
+            from xml.etree import ElementTree
+            for name in ("index.xml", "atom.xml"):
+                ElementTree.parse(out / "bulletins" / name)
+            require((out / "bulletins/index.html").is_file(), "Missing bulletin")
+        if mode in ("publish", "--all"):
             target = RELEASES / revision
             require(not target.exists(), "Already built. Use --rollback with this commit.")
             stage.chmod(0o755)
             stage.rename(target)
-            activate(target / "public")
+            if files:
+                activate_all(target, files)
+            else:
+                activate(target / "public")
 
 
 def main(mode, *args):
     RELEASES.mkdir(exist_ok=True)
     with (RELEASES / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if mode in ("--check", "publish"):
+        if mode in ("--check", "publish", "--all", "--check-all"):
             build(mode, *args)
+        elif mode == "--undo-all":
+            undo_all(*args)
         elif mode == "--list":
             print("Active", LIVE.resolve())
             print("legacy")

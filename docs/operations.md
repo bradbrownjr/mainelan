@@ -44,7 +44,7 @@ Run `./deploy.sh --list` after a failure or an interrupted SSH session. Select t
 
 ## Monitoring
 
-The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
+The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. The I2P check uses the operator-configured MAINELAN_I2P_PROXY and MAINELAN_EEPSITE values to open only our own homepage. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
 
 Only the most recent timestamp and two states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
 
@@ -81,4 +81,29 @@ For a routing review, compare aggregate announcement rates with the number of fr
 
 The I2P Compose project runs the mainelan-eepsite companion alongside the existing router. It shares the router’s network namespace and serves a dedicated read-only directory on loopback port 18098. The MaineLAN HTTP tunnel starts with the router. Keep the router’s persistent configuration, tunnel settings and private destination key together in protected backups. Losing the key changes the public Base32 address.
 
-Use the [private build instructions](../eepsite/README.md) for updates. The public Hugo deploy script does not publish the eepsite. Rebuild both editions after editing shared guides. The monitoring service also writes the existing results into the I2P status template. Check the companion after any router replacement and verify the public guide’s address through a separate I2P client. Do not add a public port, DNS entry or public proxy route for this listener.
+Use the [private build instructions](../eepsite/README.md) for updates. Use the combined release for shared guides. Website-only releases leave the eepsite untouched. The monitoring service also writes the existing results into the I2P status template. Check the companion after any router replacement and verify the public guide’s address through a separate I2P client. Do not add a public port, DNS entry or public proxy route for this listener.
+
+## Combined publishing
+
+Write one public story per file in `website/content/bulletins/`. Follow the existing story’s three front matter fields and date format. Use lowercase alphanumeric slugs with hyphens, short paragraphs and simple Markdown. Keep private drafts and destination lists outside the checkout. The publisher rejects future stories and unsupported markup. Check ASCII conversion before committing.
+
+From a clean checkout with the eepsite Python dependencies installed, run the following after committing the intended release.
+
+```sh
+python3 -m unittest discover -s tests
+./deploy.sh --list
+./deploy.sh --check-all
+./deploy.sh --all
+```
+
+The combined workflow builds committed sources, validates the Hugo output and feeds, saves a rollback copy, updates allowlisted files and then switches the website. The gateway reads artwork and native articles from its local mirror. Check the newest story in all editions and the RSS and Atom feeds. The website-only workflow remains available for changes confined to Hugo.
+
+Use `./deploy.sh --undo-all FULL_COMMIT` with the currently live combined revision to restore its immediately preceding website and companion files. A failed activation restores companion content automatically. A power loss or interrupted transfer during activation can require manual recovery from the edition rollback folder. Images and private directories are independently managed. Never restore a sample directory over live listings.
+
+Gopher and Gemini each keep their native directory under their own content root. The release adds a local link only when that directory exists. Use plain Gemtext in `directory.gmi` and a Gophernicus map in `directory/gophermap`. Review recommendations manually. The I2P directory stays on I2P, and the gateway maintains NODES. Never copy individual listings to the shared publication. Monitoring is limited to MaineLAN services.
+
+## Recovery copy
+
+Run `ops/backup.sh` from the development machine with age and age-keygen installed. The script streams selected service files, including keys and a consistent SQLite backup, into an encrypted archive. It decrypts and verifies the archive locally, checks SQLite integrity and compares the encrypted copy on the server. It does not stop services. The files span multiple live services and are not a single point-in-time snapshot.
+
+Protect `~/.config/mainelan/recovery.agekey` separately from the encrypted archives. Keep an offline copy of the key. Losing it makes the corresponding archives unusable. This on-demand backup does not replace off-site storage or a complete server backup. Keep the existing key across releases. Restore first into an isolated directory, confirm permissions and identities, and stop affected services before restoring production files. Do not run duplicate network identities. Do not put keys or decrypted files in Git.

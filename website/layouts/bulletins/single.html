@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article>
+  <small>Community bulletin · {{ .Date.Format "January 2, 2006" }}</small>
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <a class="return" href="/bulletins/">← All bulletins</a>
+</article>
+{{ end }}

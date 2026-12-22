@@ -1,4 +1,16 @@
 baseURL = "https://mainelan.net/"
 title = "MaineLAN"
 languageCode = "en-US"
-disableKinds = ["taxonomy", "term", "RSS"]
+disableKinds = ["taxonomy", "term"]
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
+
+[mediaTypes."application/atom+xml"]
+  suffixes = ["xml"]
+
+[outputFormats.Atom]
+  mediaType = "application/atom+xml"
+  baseName = "atom"
+  isPlainText = true

@@ -25,15 +25,18 @@ class GopherTests(unittest.TestCase):
                 if "\t" not in line:
                     continue
                 label, path, host, port = line.split("\t")
+                if label.startswith("i"):
+                    self.assertEqual((path, host, port), ("", "null.host", "1"))
+                    continue
                 self.assertEqual((label[0], host, port), ("0", HOST, "70"))
                 self.assertIn(line, items["1"])
                 targets.add(path)
                 text = (site / path[1:]).read_text("ascii")
                 self.assertEqual(text, items["0" + path])
                 self.assertNotIn("=> ", text)
-            self.assertEqual(len(targets), 6)
+            self.assertEqual(len(targets), 7)
             self.assertIn("more than 15 minutes old", items["0/status.txt"])
-            self.assertIn("A local Reticulum client loads", items["0/status.txt"])
+            self.assertIn("From MaineLAN we load our eepsite", items["0/status.txt"])
             self.assertIn("The Dog House", items["0/about.txt"])
             self.assertIn("I2P was our first decentralized network.", items["0/about.txt"])
             self.assertIn("  target_port = 4242", items["0/reticulum.txt"])

@@ -1,0 +1,60 @@
+from pathlib import Path
+import json
+import tempfile
+import unittest
+from unittest.mock import patch
+
+from eepsite import build as eep
+from gemini import build as gem
+from gopher import build as gopher
+from identity.ansi import banner
+from ops import release as r
+from publications import stories
+
+
+class PublishingTests(unittest.TestCase):
+    def test_screen_and_shared_story(self):
+        self.assertEqual(banner(), (gem.ROOT / "identity/welcome.ans").read_bytes())
+        self.assertTrue(banner().endswith(b"\x1b[0m"))
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            gem.build(base / "gemini")
+            gopher.build(base / "gopher")
+            eep.build(base / "eepsite")
+            gateway = json.loads((base / "gopher.json").read_text())["gateway"]
+            self.assertLessEqual(max(map(len, gateway["art"].splitlines())), 32)
+            for stamp, slug, title, _ in stories():
+                self.assertEqual(gateway["articles"][slug]["date"], stamp)
+                for file in ["eepsite/bulletins.html", "gemini/bulletins.gmi", "gopher/bulletins.txt"]:
+                    self.assertIn(title, (base / file).read_text())
+
+    def test_all_states(self):
+        text = " ".join(k + " check pending" for k in ["Web", "Gateway", "I2P", "Gopher", "Gemini"])
+        data = ["2026-12-22 12:30 UTC", "ok", "failed", "unknown", "ok", "failed"]
+        self.assertEqual(r.render(text, data, html=False), "Reached No response Unknown Reached No response")
+        self.assertTrue(r.render(text, data[:3], html=False).endswith("Unknown Unknown Unknown"))
+
+    def test_restore_editions_preserves_directory(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            old, target = base / ("1" * 40), base / ("2" * 40)
+            for folder in (old / "public", target / "public", base / "eepsite", base / "directory"):
+                folder.mkdir(parents=True)
+            live = base / "live"
+            live.symlink_to(old / "public")
+            (base / "latest.json").write_text('["2026-12-22 12:00 UTC","ok","ok"]')
+            listing = base / "eepsite/directory.html"
+            listing.write_text("private")
+            with patch.multiple(r, RELEASES=base, LIVE=live, I2P=base, GOPHER=base,
+                                GEMINI=base, RNS_DATA=base):
+                files = dict.fromkeys(r.edition_paths(), "new")
+                files["mirror"] = json.dumps({"items": {"0/status.txt": "status"}})
+                (base / "index.gmi").write_text("old")
+                (base / "directory.gmi").write_text("never copy")
+                self.assertNotIn("never copy", str(r.local_navigation(files)))
+                with patch.object(r, "activate", side_effect=ValueError):
+                    with self.assertRaises(ValueError):
+                        r.activate_all(target, files)
+                self.assertEqual((base / "index.gmi").read_text(), "old")
+                self.assertFalse((base / "bulletins.txt").exists())
+                self.assertEqual(listing.read_text(), "private")

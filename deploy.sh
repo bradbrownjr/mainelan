@@ -12,6 +12,13 @@ case "${1:-publish}" in
         rev=$(git rev-parse HEAD)
         git archive "$rev:website" | python3 ops/remote.py "${1:-publish}" "$rev"
         ;;
-    --list|--rollback) python3 ops/remote.py "$@" </dev/null ;;
-    *) echo 'Usage: ./deploy.sh [--check | --list | --rollback RELEASE]' >&2; exit 2 ;;
+    --all|--check-all)
+        sources=(website identity publications.py eepsite gemini gopher ops)
+        git diff --quiet HEAD -- "${sources[@]}" && [[ -z $(git ls-files --others --exclude-standard "${sources[@]}") ]] ||
+            { echo "Commit public sources and tools first." >&2; exit 1; }
+        rev=$(git rev-parse HEAD)
+        python3 ops/bundle.py "$rev" | python3 ops/remote.py "$1" "$rev"
+        ;;
+    --list|--rollback|--undo-all) python3 ops/remote.py "$@" </dev/null ;;
+    *) echo 'Usage: ./deploy.sh [--check | --list | --rollback RELEASE | --check-all | --all | --undo-all RELEASE]' >&2; exit 2 ;;
 esac

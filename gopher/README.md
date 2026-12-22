@@ -10,7 +10,7 @@ python3 gopher/build.py "$out/public"
 python3 -m unittest discover -s tests
 ```
 
-The public directory contains a Gophernicus menu and six ASCII text files. Only the public guides, bulletin and service checks belong here. The adjacent `public.json` is a separate template for the local NomadNet edition. Keep it outside the public directory.
+The public directory contains a Gophernicus menu and seven ASCII text files. Only the public guides, bulletin and service checks belong here. The adjacent `public.json` is a separate template for the local NomadNet edition. Keep it outside the public directory.
 
 ## Publishing
 
@@ -18,4 +18,4 @@ Save the current menu, text files and mirror template outside the served tree. P
 
 The NomadNet browser reads the local edition by exact item key. This lets the gateway serve its own guides without allowing requests to private network addresses. A successful mirror check only verifies the local copy. Check the public menu and selectors separately from outside the LAN.
 
-After a release, compare the public files with the build, check the status timestamp and open the menu from NomadNet. To roll back, restore the previous files and matching template. For the original sample menu, disable the template first and retire the generated mirror and six text files before restoring the menu.
+After a release, compare the public files with the build, check the status timestamp and open the menu from NomadNet. To roll back, restore the previous files and matching template. For the original sample menu, disable the template first and retire the generated mirror and seven text files before restoring the menu.

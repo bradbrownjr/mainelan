@@ -14,7 +14,7 @@ A Gemini site is called a capsule. To read our guides in a text-only format, ope
 gemini://gemini.mainelan.net/
 ```
 
-Bookmark the home page. Each guide has a link back to it. All links stay in the capsule. Web addresses for third-party software are listed for reference.
+Bookmark the home page. Each guide has a link back to it. Guide links stay in the capsule. Choose the directory to explore other capsules. Web addresses for third-party software are listed for reference.
 
 ## Gopher
 
@@ -26,6 +26,4 @@ gopher://gopher.mainelan.net/
 
 You can also read the menu in NomadNet. Open [MaineLAN Gateway](/reticulum/), choose **GOPHER** and select **MaineLAN**.
 
-## Bulletin · December 2026
-
-You can now read MaineLAN’s guides on both Gopher and Gemini. This month we’re sharing [our story](/about/), from the days of The Dog House dial-up BBS to our first steps on I2P. What was the first online community you called home?
+Read the [community bulletin](/bulletins/) for the latest stories.

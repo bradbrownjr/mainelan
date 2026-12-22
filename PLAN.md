@@ -92,6 +92,10 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 
 ### 8. Shared publishing and maintenance
 
+- [x] Publish shared artwork, the community bulletin, feeds and five service checks.
+- [x] Build the Web, I2P, Gemini, Gopher and NomadNet editions from one commit. Preserve each network’s directories.
+- [x] Create and verify an encrypted service recovery archive.
+
 - [ ] Publish one public bulletin across the website, Gemini, Gopher, NomadNet, the eepsite, and Synchronet. Check each edition in its native client.
 - [ ] Report availability of MaineLAN's own services without exposing individual activity. Test that taking the BBS offline leaves the independent services usable.
 - [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.

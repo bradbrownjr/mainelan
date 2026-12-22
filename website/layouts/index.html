@@ -14,6 +14,7 @@
 </section>
 <section id="connect">
   <h2>Where to begin</h2>
+  <p><a href="/bulletins/">Community bulletin</a> · {{ range first 1 (where site.RegularPages.ByDate.Reverse "Section" "bulletins") }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</p>
   {{ range $i, $page := where site.RegularPages.ByWeight "Params.status" "ne" nil }}
   <a class="row" href="{{ .RelPermalink }}">
     <b>{{ printf "%02d" (add $i 1) }}</b>{{ .Title }}<small>{{ .Params.status }}</small><span aria-hidden="true">→</span>

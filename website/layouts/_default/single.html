@@ -4,6 +4,16 @@
   <h1>{{ .Title }}</h1>
   {{ .Content }}
   {{ if eq .File.BaseFileName "status" }}{{ partial "status.html" . }}{{ end }}
+  {{ if eq .File.BaseFileName "community" }}
+  <h2>Network resources</h2>
+  <p>Learn how each network works from the people who build it.</p>
+  <ul>
+    <li><a href="https://i2p.net/">I2P</a> · Software and browser setup</li>
+    <li><a href="https://geminiprotocol.net/">Project Gemini</a> · History, software and documentation</li>
+    <li><a href="https://reticulum.network/">Reticulum</a> · Network guides and tools</li>
+    <li><a href="/gopher-gemini/">Gopher</a> · Open the MaineLAN menu and follow its directory</li>
+  </ul>
+  {{ end }}
   {{ if eq .File.BaseFileName "about" }}
   <figure>
     <img src="/bridgton.jpg" width="1440" height="1017" alt="Roads between wooded hills and ponds converge on the houses and steeples of Bridgton, Maine.">

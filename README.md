@@ -13,6 +13,10 @@ Our first online communities were dial-up bulletin boards, including The Dog Hou
 - The [Gemini edition](gemini/) is live at `gemini://gemini.mainelan.net/` with public guides and bulletins.
 - The [Gopher edition](gopher/) is live at `gopher://gopher.mainelan.net/`. In NomadNet, choose **GOPHER** and then **MaineLAN**.
 
+## Community bulletin
+
+Read the [latest bulletin](https://mainelan.net/bulletins/) or subscribe with [RSS](https://mainelan.net/bulletins/index.xml) or [Atom](https://mainelan.net/bulletins/atom.xml). Use the [combined publishing workflow](docs/operations.md#combined-publishing) to publish one Markdown story to all five editions. Our [artwork](identity/) includes a welcome screen for the future BBS.
+
 ## Preview the website
 
 The [Hugo site](website/) uses the Lakeside Maine design. See the [desktop](previews/home1440.jpg) and [mobile](previews/home390.jpg) previews, [earlier design studies](concepts/), or [project plan](PLAN.md).

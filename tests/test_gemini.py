@@ -11,7 +11,7 @@ class GeminiTests(unittest.TestCase):
             out = Path(tmp) / "capsule"
             build(out)
             files = {p.name: p.read_text() for p in out.glob("*.gmi")}
-            self.assertEqual(set(files), {"index.gmi", "reticulum.gmi", "i2p.gmi",
+            self.assertEqual(set(files), {"index.gmi", "bulletins.gmi", "reticulum.gmi", "i2p.gmi",
                                           "community.gmi", "gopher-gemini.gmi", "about.gmi", "status.gmi"})
             for name, page in files.items():
                 self.assertTrue(page.startswith("# "))
