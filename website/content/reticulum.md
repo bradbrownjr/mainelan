@@ -24,7 +24,10 @@ If you manage the Reticulum configuration file yourself, add this block under th
 
 ## 2. Open the gateway
 
-In NomadNet, select **Network**, focus the browser and press **Ctrl+U**. In MeshChat, open the NomadNet browser. Paste this whole address into the browser and press Enter.
+- **NomadNet** — Select **Network**, press **Tab** to focus the browser, then press **Ctrl+U**.
+- **MeshChat** — Open the Nomad Network section and select **Open a Nomadnet URL**.
+
+Paste the entire address below, including the page path, and press **Enter**. This address works inside a NomadNet browser.
 
 ```
 5e2d91eae6e8a721f7f4bed26846aa50:/page/index.mu

@@ -50,13 +50,14 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 - [x] Build a local Hugo preview with the Lakeside Maine palette and credited public-domain artwork.
 - [x] Publish the responsive Hugo site on Unraid with connection guides, community information and a public status page.
 - [x] Write a Reticulum quick start and test the TCP configuration against MaineLAN Gateway.
-- [ ] Walk through the published steps in both MeshChat and NomadNet from outside the LAN.
+- [x] Load the gateway and directory in MeshChat and NomadNet through an external TCP relay.
 - [x] Review cPanel DNS, dynamic addressing, mail dependencies including SPF, and certificate coverage before changing the apex. Preserve the existing gateway route.
 - [x] Verify HTTPS, the www redirect, and the guide from outside the LAN before announcing the site.
 
 ### 3. Reticulum connectivity and discovery
 
-- [ ] Evaluate willing transport peers for reliability and diversity. Test from an independent client beyond the local network.
+- [x] Check current uplink health and verify page loads through the public gateway.
+- [ ] Compare reliability over time and review prospective peers with their operators.
 - [ ] In [rns-apps](https://github.com/bradbrownjr/rns-apps), distinguish **last heard** from **last successful page fetch** in NODES. Label results as observations from MaineLAN.
 - [ ] Trial infrequent checks on consenting destinations with timeouts and backoff. Keep results inside NomadNet. Test the directory in NomadNet and MeshChat.
 
