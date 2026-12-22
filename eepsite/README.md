@@ -28,9 +28,9 @@ Review changes using a browser configured for I2P. Serve only the generated dire
 
 Use a dedicated web listener reachable only by the I2P router. Preserve the existing tunnel key. Verify isolation from LAN and Internet HTTP listeners. Check the homepage, artwork, directory, and help page from an independent I2P client using the Base32 address. Only then add MaineLAN’s own address to the public connection guide. Keep listings and any future address book subscription inside I2P.
 
-### Isolated server test
+### Isolated server test on a staging router
 
-The checked-in Caddyfile binds only to loopback in the router’s network namespace. For a temporary test on the Docker host, set SITE to the absolute path of the generated files. Run this from the directory containing the Caddyfile with the existing local Caddy image and the router named i2p.
+The production listener already occupies this port. Use a separate staging router for this trial. The checked-in Caddyfile binds only to loopback in the router’s network namespace. For a temporary test on the Docker host, set SITE to the absolute path of the generated files. Run this from the directory containing the Caddyfile with the existing local Caddy image and the router named i2p.
 
 ```sh
 docker run --rm --name mainelan-i2p-trial --network container:i2p \

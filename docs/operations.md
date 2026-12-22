@@ -76,3 +76,9 @@ The shared source is [skills/mainelan/SKILL.md](../skills/mainelan/SKILL.md). Af
 Run `./ops/check-gateway.sh` from the development LXC after installing the monitor. The external SSH host must permit local port forwarding. The command opens a temporary loopback listener and the external host resolves and connects to gateway.mainelan.net on TCP 4242. An isolated client fetches the gateway home page and NODES through that route. The check prints timings, discards the page bodies and closes the tunnel. It has no effect on the public status display.
 
 For a routing review, compare aggregate announcement rates with the number of fresh paths selected per uplink at multiple times. Neither measure proves a page can be loaded. Keep peer details and raw path tables out of logs. Arrange permission with other operators before scheduling their pages for checks.
+
+## I2P edition
+
+The I2P Compose project runs the mainelan-eepsite companion alongside the existing router. It shares the router’s network namespace and serves a dedicated read-only directory on loopback port 18098. The MaineLAN HTTP tunnel starts with the router. Keep the router’s persistent configuration, tunnel settings and private destination key together in protected backups. Losing the key changes the public Base32 address.
+
+Use the [private build instructions](../eepsite/README.md) for updates. The public Hugo deploy script does not publish the eepsite. Check the companion after any router replacement and verify the public guide’s address through a separate I2P client. Do not add a public port, DNS entry or public proxy route for this listener.

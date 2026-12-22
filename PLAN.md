@@ -80,7 +80,8 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 ### 6. I2P
 
 - [x] Build a self-contained eepsite with local assets, relative links, and an I2P-only directory.
-- [ ] Test from a fresh I2P profile using the Base32 address. Document friendly-name resolution and offer an optional address book subscription inside I2P.
+- [x] Launch the eepsite, test all six files from a fresh I2P profile and publish the Base32 address in the connection guide.
+- [ ] Offer an optional address book subscription inside I2P once operators have approved listings.
 
 ### 7. Gemini
 
