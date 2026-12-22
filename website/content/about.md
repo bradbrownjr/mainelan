@@ -15,7 +15,7 @@ Have an idea for a guide or an app? Our [community guide](/community/) explains 
 
 ## Privacy
 
-We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. Please leave private addresses, identities and connection logs out of public issue reports.
+We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. Please leave private addresses, identities and connection logs out of public posts.
 
 The website uses local artwork and system fonts. We use no analytics scripts or tracking cookies.
 
