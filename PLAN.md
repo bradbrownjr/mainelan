@@ -58,8 +58,8 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 - [x] Check current uplink health and verify page loads through the public gateway.
 - [ ] Compare reliability over time and review prospective peers with their operators.
-- [ ] In [rns-apps](https://github.com/bradbrownjr/rns-apps), distinguish **last heard** from **last successful page fetch** in NODES. Label results as observations from MaineLAN.
-- [ ] Trial infrequent checks on consenting destinations with timeouts and backoff. Keep results inside NomadNet. Test the directory in NomadNet and MeshChat.
+- [x] In [rns-apps](https://github.com/bradbrownjr/rns-apps), distinguish **last heard** (node announcement) from **last reached** (a sysop’s explicit report after opening that page).
+- [x] Keep reports inside NomadNet. Use ordinary visits without polling remote sites or tracking clicks. The five-minute service monitor covers only MaineLAN’s own services.
 
 ### 4. Synchronet community hub
 
