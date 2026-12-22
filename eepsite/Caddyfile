@@ -1,0 +1,17 @@
+{
+    admin off
+    auto_https off
+}
+:18098 {
+    bind 127.0.0.1
+    root * /srv
+    header {
+        -Server
+        -Last-Modified
+        -Etag
+        Referrer-Policy no-referrer
+        X-Content-Type-Options nosniff
+        X-DNS-Prefetch-Control off
+    }
+    file_server
+}

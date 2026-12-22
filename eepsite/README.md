@@ -27,3 +27,24 @@ Review changes using a browser configured for I2P. Serve only the generated dire
 ## Before launch
 
 Use a dedicated web listener reachable only by the I2P router. Preserve the existing tunnel key. Verify isolation from LAN and Internet HTTP listeners. Check the homepage, artwork, directory, and help page from an independent I2P client using the Base32 address. Only then add MaineLAN’s own address to the public connection guide. Keep listings and any future address book subscription inside I2P.
+
+### Isolated server test
+
+The checked-in Caddyfile binds only to loopback in the router’s network namespace. For a temporary test on the Docker host, set SITE to the absolute path of the generated files. Run this from the directory containing the Caddyfile with the existing local Caddy image and the router named i2p.
+
+```sh
+docker run --rm --name mainelan-i2p-trial --network container:i2p \
+  --read-only --tmpfs /config --tmpfs /data \
+  --cap-drop=ALL --cap-add=NET_BIND_SERVICE --security-opt=no-new-privileges \
+  -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -v "${SITE:?}:/srv:ro" caddy:latest
+```
+
+From another host shell, check the listener and page from inside the router’s network namespace.
+
+```sh
+pid=$(docker inspect -f '{{.State.Pid}}' i2p)
+nsenter -t "$pid" -n ss -lnt | grep 18098
+nsenter -t "$pid" -n curl -fsS http://127.0.0.1:18098/ | cmp - "$SITE/index.html"
+```
+
+Expect a single listener on 127.0.0.1 and no output from cmp. Confirm direct connections to port 18098 fail via the Docker bridge and LAN address. Stop the temporary server when finished. For a permanent installation, recreate the companion container whenever the router container is replaced so they continue sharing a network namespace. Keep the tunnel target on loopback and leave the web port unpublished.
