@@ -13,6 +13,8 @@ import urllib.request
 ROOT = Path("/mnt/user/media/Text/www")
 I2P = Path("/mnt/user/appdata/mainelan")
 GEMINI = Path("/mnt/user/appdata/agate/content/gemini.mainelan.net")
+GOPHER = Path("/mnt/user/appdata/gophernicus/gopher")
+RNS_DATA = Path("/mnt/user/appdata/rns-apps/data/apps")
 LIVE = ROOT / "mainelan-live"
 RELEASES = ROOT / ".mainelan-releases"
 LEGACY = ROOT / "mainelan"
@@ -65,6 +67,18 @@ def refresh_gemini(snapshot):
     template = I2P / "gemini-status-template"
     if template.is_file() and GEMINI.is_dir():
         atomic_text(GEMINI / "status.gmi", render(template.read_text(), snapshot, html=False))
+
+
+def refresh_gopher(snapshot):
+    template = I2P / "gopher-template.json"
+    if template.is_file() and GOPHER.is_dir():
+        mirror = json.loads(template.read_text())
+        items = mirror["items"]
+        status = render(items["0/status.txt"], snapshot, html=False)
+        atomic_text(GOPHER / "status.txt", status)
+        if RNS_DATA.is_dir():
+            items["0/status.txt"] = status
+            atomic_text(RNS_DATA / "gopher.json", json.dumps(mirror))
 
 
 def validate(site):
@@ -156,6 +170,7 @@ def main(mode, *args):
             atomic_text(RELEASES / "latest.json", json.dumps(snapshot))
             refresh_eepsite(snapshot)
             refresh_gemini(snapshot)
+            refresh_gopher(snapshot)
         else:
             raise ValueError("Unknown operation")
 

@@ -29,7 +29,7 @@ These are proposed routes. Verify each service before advertising it.
 | `mainelan.net` and `www.mainelan.net` | Guides, bulletins, and service information | Hugo on Unraid, served by Caddy behind OPNsense Caddy, with www redirecting to the apex |
 | `gateway.mainelan.net` | Existing Reticulum connection | Reticulum transport and a separate NomadNet node running rns-apps |
 | `bbs.mainelan.net` | Web forums, terminal sessions, files, and games | Synchronet in a dedicated VM on Unraid |
-| `gopher.mainelan.net` | Gopher menu, public boards, and files | Synchronet after a trial alongside Gophernicus |
+| `gopher.mainelan.net` | Public guides, bulletin and status | Gophernicus, with a future Synchronet trial |
 | `news.mainelan.net`, `irc.mainelan.net`, `hotline.mainelan.net` | Newsreader, chat, and Hotline access | Optional Synchronet services on the same VM |
 | MaineLAN eepsite | I2P directory and guides | Existing I2P router and a dedicated site root. Verify the Base32 address before announcing a friendly name |
 | `gemini.mainelan.net` | Text editions of public articles and guides | Standalone Gemini server on Unraid |
@@ -71,6 +71,8 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 - [ ] Define which areas guests may read. Explain where public posts will appear before members contribute.
 
 ### 5. Gopher and other BBS services
+
+- [x] Publish the public guides, bulletin and status on Gophernicus. Verify the menu in a native client and the local edition over NomadNet.
 
 - [ ] Test [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js) alongside Gophernicus on a separate test port. Try welcome text, guides, bulletins, public messages, and downloads in a Gopher client and the rns-apps browser.
 - [ ] Check direct requests as well as menu links. Exclude caller history, live user lists, private boards, and unnecessary system details from guest access.
