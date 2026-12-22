@@ -1,10 +1,39 @@
 
-nav { flex-wrap: wrap; gap: 6px 1.4vw }
+.desktop-nav { flex-wrap: wrap; gap: 6px 1.4vw }
+.mobile-menu { display: none }
+
 @media (max-width: 1090px) {
-  header { flex-wrap: wrap; gap: 10px }
-  nav { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px }
-  nav a { padding: 8px 0 }
-}
-@media (max-width: 380px) {
-  nav { font-size: 14px }
+  .desktop-nav { display: none }
+  header { display: grid; padding: 12px 0 }
+  .brand, .mobile-menu { grid-area: 1 / 1; align-self: start }
+  .brand { z-index: 1; min-height: 46px }
+  .mobile-menu { display: block }
+  .mobile-menu summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-left: auto;
+    min-height: 46px;
+    padding: 0 6px;
+    font-size: 16px;
+    font-weight: bold;
+    list-style: none;
+    cursor: pointer;
+  }
+  .mobile-menu summary::-webkit-details-marker { display: none }
+  .mobile-menu summary span {
+    width: 19px;
+    height: 2px;
+    background: currentColor;
+    box-shadow: 0 -6px, 0 6px;
+  }
+  .mobile-menu[open] summary { color: var(--accent) }
+  .mobile-menu[open] summary span { box-shadow: none }
+  .mobile-menu nav { display: block; margin-top: 10px }
+  .mobile-menu a {
+    display: block;
+    padding: 11px 6px;
+    border-top: 1px solid #092f4355;
+  }
 }
