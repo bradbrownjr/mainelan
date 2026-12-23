@@ -1,0 +1,17 @@
+# NetHack settings for the BBS. Every caller runs as the same system user, so nobody gets
+# debug mode, and names come from the BBS login.
+WIZARDS=
+EXPLORERS=
+SHELLERS=
+GENERICUSERS=
+# No limit here, so games are filed by name and an interrupted one can be recovered.
+MAXPLAYERS=0
+# Children play here.
+SEDUCE=0
+# Ten scores for each player name, not for the one system user.
+PERSMAX=10
+PERS_IS_UID=0
+PANICTRACE_GDB=0
+PANICTRACE_LIBC=0
+# The curses symbols come out as CP437 lines, which Synchronet converts for each caller's terminal.
+OPTIONS=color,symset:curses,time,showexp,windowborders:0

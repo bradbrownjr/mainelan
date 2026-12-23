@@ -76,6 +76,7 @@ Working in the trial:
 - [x] Keep the BBS and its DOS games from connecting to anything outside the VM.
 - [x] Run a real DOS game. Barren Realms Elite starts, saves, turns away a second caller and recovers from a dropped call.
 - [x] Replace Synchronet's Legend of the Red Dragon with LORD.ts, with The Grab Bag and Pickle's Magic Garden converted for it.
+- [x] Add NetHack 5.0.1 and a Text Adventures section with Zork I, II and III. A dropped call saves a NetHack game.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
 Before it opens to the public:

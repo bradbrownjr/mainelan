@@ -4,6 +4,7 @@ import re
 import tempfile
 import unittest
 
+from bbs.configure import adventures, join, split
 from bbs.pages import build
 from publications import stories
 
@@ -15,6 +16,33 @@ def plain(text):
     """Drop color codes and the @ codes that print nothing, and pad the ones with a set width."""
     text = re.sub(r"\{[a-z0-9]\}|\x01.|@(CLEAR|PAUSE|POFF|PON|RESETPAUSE)@", "", text)
     return re.sub(r"@[A-Z]+-L(\d+)@", lambda m: "x" * int(m[1]), text)
+
+
+class Adventures(unittest.TestCase):
+    INI = "[sec:MAIN]\ncode=MAIN\n[sec:GAMES]\ncode=GAMES\n[sec:OPERATOR]\ncode=OPERATOR\n[prog:GAMES:NETHACK]\nname=NetHack\n"
+
+    def menu(self, *files, ini=INI):
+        with tempfile.TemporaryDirectory() as folder:
+            for file in files:
+                (Path(folder) / file).touch()
+            return join(adventures(split(ini), Path(folder)))
+
+    def test_each_story_is_listed_once(self):
+        once = self.menu("zork1.z3", "my_story.z5", "LICENSE", "bad name.z3")
+        self.assertEqual(once, self.menu("zork1.z3", "my_story.z5", ini=once))
+        self.assertIn("name=Zork I: The Great Underground Empire", once)
+        self.assertIn("name=My Story", once)
+        self.assertIn("cmd=bash play.sh %f my_story.z5", once)
+        self.assertNotIn("bad", once)
+        self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:TEXT]"))
+        self.assertLess(once.index("[sec:TEXT]"), once.index("[sec:OPERATOR]"))
+
+    def test_no_stories_means_no_section(self):
+        self.assertNotIn("TEXT", self.menu(ini=self.menu("zork1.z3")))
+
+    def test_clashing_names_stop_the_setup(self):
+        with self.assertRaises(SystemExit):
+            self.menu("longstory_one.z3", "longstory_two.z3")
 
 
 class Screens(unittest.TestCase):

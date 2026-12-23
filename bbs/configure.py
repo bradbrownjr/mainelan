@@ -28,6 +28,8 @@ SERVICES = {"WS", "JSON"}
 EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
 LINES = 12
+STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: The Wizard of Frobozz",
+           "zork3": "Zork III: The Dungeon Master"}
 
 
 def split(text):
@@ -121,6 +123,30 @@ def msgs_ini(parts):
             qwk_name=short[:10], post_ars=post, ptridx=number)
         subs += row
     return kept + [group] + subs
+
+
+def adventures(parts, folder):
+    """Give every story file in folder an entry in its own Text Adventures section."""
+    parts = [(h, b) for h, b in parts if not name(h).startswith(("sec:TEXT", "prog:TEXT:"))]
+    files = sorted(f.name for f in folder.glob("*.z[1-8]") if re.fullmatch(r"[A-Za-z0-9_-]+", f.stem))
+    if not files:
+        return parts
+    spot = 1 + max(n for n, (h, _) in enumerate(parts) if name(h) == "sec:GAMES")
+    parts.insert(spot, ("[sec:TEXT]", ["\tcode=TEXT", "\tname=Text Adventures", "\tars="]))
+    codes = set()
+    for file in files:
+        stem = file.rsplit(".", 1)[0]
+        code = re.sub(r"[^A-Z0-9]", "", stem.upper())[:8]
+        if not code or code in codes:
+            raise SystemExit(f"Rename {file}: its first eight letters match another story")
+        codes.add(code)
+        title = STORIES.get(stem, re.sub(r"[_-]+", " ", stem).title())
+        # 12 is DOOR32.SYS. The settings are the ones install-xtrn.js gave LORD.ts and NetHack.
+        parts.append((f"[prog:TEXT:{code}]", [
+            f"\tcode={code}", f"\tname={title}", f"\tcmd=bash play.sh %f {file}", "\ttype=12",
+            "\tsettings=1196037", "\texecution_ars=ANSI AND NOT GUEST",
+            "\tstartup_dir=../xtrn/adventures/"]))
+    return parts
 
 
 def xtrn_ini(parts):
@@ -294,7 +320,7 @@ def main(base, only=""):
     ctrl = base / "ctrl"
     lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
-                         ("msgs.ini", msgs_ini), ("xtrn.ini", xtrn_ini),
+                         ("msgs.ini", msgs_ini), ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
                          ("modopts.ini", modopts_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
