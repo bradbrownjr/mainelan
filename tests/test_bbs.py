@@ -1,29 +1,57 @@
-"""Check that the BBS screens fit any 80-column terminal."""
+"""Check that the BBS screens and pages fit any 80-column terminal."""
 from pathlib import Path
 import re
+import tempfile
 import unittest
+
+from bbs.pages import build
+from publications import stories
 
 ROOT = Path(__file__).resolve().parents[1]
 SCREENS = sorted((ROOT / "bbs" / "screens").rglob("*.txt"))
 
 
 def plain(text):
-    """Drop color codes and the @ codes that print nothing."""
-    return re.sub(r"\{[a-z]\}|@(CLEAR|PAUSE|POFF|PON|RESETPAUSE)@", "", text)
+    """Drop color codes and the @ codes that print nothing, and pad the ones with a set width."""
+    text = re.sub(r"\{[a-z0-9]\}|\x01.|@(CLEAR|PAUSE|POFF|PON|RESETPAUSE)@", "", text)
+    return re.sub(r"@[A-Z]+-L(\d+)@", lambda m: "x" * int(m[1]), text)
 
 
 class Screens(unittest.TestCase):
-    def test_screens_are_ascii_and_fit(self):
+    def test_screens_fit(self):
         self.assertTrue(SCREENS)
         for path in SCREENS:
-            lines = plain(path.read_text(encoding="ascii")).splitlines()
+            text = path.read_text(encoding="utf-8")
+            text.encode("cp437")
+            lines = plain(text).splitlines()
             self.assertLessEqual(len(lines), 22, path.name)
             for line in lines:
                 self.assertLess(len(line), 80, f"{path.name}: {line}")
 
-    def test_welcome_art_matches_the_shared_mark(self):
-        mark = (ROOT / "identity" / "mark.txt").read_text().rstrip()
-        self.assertIn(mark, plain((ROOT / "bbs" / "screens" / "answer.txt").read_text()))
+    def test_main_menu_boxes_line_up(self):
+        lines = plain((ROOT / "bbs/screens/menu/main.txt").read_text(encoding="utf-8")).splitlines()
+        self.assertEqual({len(line) for line in lines if line[:1] in "┌│└" and line}, {78})
+
+    def test_welcome_shows_the_shared_map(self):
+        shown = plain((ROOT / "bbs/screens/answer.txt").read_text()).splitlines()[1:]
+        for row, line in zip((ROOT / "identity/maine.txt").read_text().splitlines(), shown):
+            self.assertEqual(line[:27].rstrip(), row)
+
+    def test_pages_carry_every_story_and_guide(self):
+        with tempfile.TemporaryDirectory() as td:
+            build(Path(td))
+            menu = plain((Path(td) / "menu.msg").read_text(encoding="ascii"))
+            pages = [plain(p.read_text(encoding="ascii")) for p in Path(td).glob("[0-9]*.msg")]
+        self.assertLessEqual(len(menu.splitlines()), 22)
+        self.assertLess(len(pages), 10)  # One keypress picks a page.
+        for name in ("About MaineLAN", "Community & BBS", "Reticulum & NomadNet",
+                     "I2P & eepsites", "Gopher & Gemini", stories()[0][2]):
+            self.assertIn(name, menu)
+        everything = "\n".join(pages)
+        for part in ("The Dog House", "El Burro Diablo", "KC1JMH", "b32.i2p", "gateway.mainelan.net"):
+            self.assertIn(part, everything)
+        for line in everything.splitlines():
+            self.assertLess(len(line), 80, line)
 
 
 if __name__ == "__main__":

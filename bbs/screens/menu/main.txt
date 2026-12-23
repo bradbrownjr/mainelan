@@ -1,17 +1,15 @@
-@POFF@@CLEAR@{n}
-{h}{w}  MaineLAN{n}{c}   Built in Maine, open to everyone.
-{b}{h}  ------------------------------------------------------------------{n}
+@POFF@@CLEAR@{n}{4}{h}{w}  MaineLAN                                 {c}Built in Maine, open to everyone.  {n}
+{n}{c}  @ALIAS-L28@  Unread mail: {h}@MAILU-L6@{n}{c}  Time on: {h}@TUSED@{n}
 
-{h}{g}  Message boards{n}                    {h}{g}People{n}
-{h}{w}  N{n}  New messages                   {h}{w}E{n}  Mail
-{h}{w}  J{n}  Jump to another board          {h}{w}C{n}  Chat
-{h}{w}  R{n}  Read this board                {h}{w}W{n}  Who's online
-{h}{w}  P{n}  Post a message                 {h}{w}U{n}  Members
-{h}{w}  F{n}  Find text in messages
-
-{h}{g}  Games and more{n}                    {h}{g}You{n}
-{h}{w}  X{n}  Games                          {h}{w}D{n}  Your settings
-{h}{w}  G{n}  Things to read                 {h}{w}I{n}  About this BBS
-                                    {h}{w}O{n}  Log off
-
-{b}{h}  ------------------------------------------------------------------{n}@PON@@RESETPAUSE@
+{n}{g}┌─ {h}{w}Message boards{n}{g} ───────────────────┐  {n}{g}┌─ {h}{w}People{n}{g} ───────────────────────────┐
+{n}{g}│ {h}{y}N{n}  New messages                    {g}│  {n}{g}│ {h}{y}E{n}  Mail                            {g}│
+{n}{g}│ {h}{y}J{n}  Jump to another board           {g}│  {n}{g}│ {h}{y}C{n}  Chat                            {g}│
+{n}{g}│ {h}{y}R{n}  Read this board                 {g}│  {n}{g}│ {h}{y}W{n}  Who's online                    {g}│
+{n}{g}│ {h}{y}P{n}  Post a message                  {g}│  {n}{g}│ {h}{y}U{n}  Members                         {g}│
+{n}{g}│ {h}{y}F{n}  Find text in messages           {g}│  {n}{g}│                                    │
+{n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘
+{n}{g}┌─ {h}{w}About MaineLAN{n}{g} ───────────────────┐  {n}{g}┌─ {h}{w}Games and settings{n}{g} ───────────────┐
+{n}{g}│ {h}{y}G{n}  Our story, news and guides      {g}│  {n}{g}│ {h}{y}X{n}  Games                           {g}│
+{n}{g}│ {h}{y}I{n}  About this BBS                  {g}│  {n}{g}│ {h}{y}D{n}  Your settings                   {g}│
+{n}{g}│                                    │  {n}{g}│ {h}{y}O{n}  Log off                         {g}│
+{n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘{n}@PON@@RESETPAUSE@

@@ -1,10 +1,9 @@
-@CLEAR@{n}
-{h}{w}  Mail{n}  Between members of this BBS
+@CLEAR@{n}{4}{h}{w}  Mail                                           {c}Between members of this BBS  {n}
 
-{h}{w}  R{n}  Read your mail
-{h}{w}  U{n}  Read unread mail only
-{h}{w}  S{n}  Write to a member
-{h}{w}  F{n}  Write to the sysop
-{h}{w}  K{n}  Review mail you've sent
-{h}{w}  Q{n}  Back to the main menu
+{h}{y}  R{n}  Read your mail
+{h}{y}  U{n}  Read unread mail only
+{h}{y}  S{n}  Write to a member
+{h}{y}  F{n}  Write to the sysop
+{h}{y}  K{n}  Review mail you've sent
+{h}{y}  Q{n}  Back to the main menu
 

@@ -3,10 +3,13 @@
 A Synchronet v3.21e BBS in its own Debian 13 VM. It is on trial and not open to the public.
 
 1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors.
-2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It keeps a `.stock` copy of each file it changes and can be run again.
-3. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives.
+2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It keeps a `.stock` copy of each file it changes and can be run again.
+3. `update.sh` sends the current screens and pages to the BBS while it is running. Run it after changing a screen, a guide or a story.
+4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives.
 
 In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet. The screens go in `/sbbs/mods/text`, which Synchronet reads before its own.
+
+**G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 

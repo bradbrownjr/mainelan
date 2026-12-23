@@ -2,6 +2,7 @@
 """Apply MaineLAN's settings to a fresh Synchronet v3.21e install.
 
 Run as the sbbs user with the BBS stopped: python3 configure.py /sbbs
+With --screens it installs only the screens and pages, and the BBS can stay up.
 Option names: wiki.synchro.net/config:sbbs.ini and the stock ctrl/*.ini files.
 """
 from pathlib import Path
@@ -137,8 +138,8 @@ def modopts_ini(parts):
 
 
 def color(text):
-    """{h}{w} in a screen file becomes Synchronet's Ctrl-A codes."""
-    return re.sub(r"\{([a-z])\}", "\x01\\1", text)
+    """{h}{w} in a screen file becomes Synchronet's Ctrl-A codes. {4} is a blue background."""
+    return re.sub(r"\{([a-z0-9])\}", "\x01\\1", text)
 
 
 def screens(base):
@@ -151,12 +152,31 @@ def screens(base):
             if not target.with_suffix(".msg.stock").exists():
                 shutil.copy2(target, target.with_suffix(".msg.stock"))
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_bytes(color(file.read_text(encoding="ascii")).replace("\n", "\r\n").encode("ascii"))
+        # Synchronet turns CP437 lines and corners into whatever the caller's terminal can show.
+        target.write_bytes(color(file.read_text(encoding="utf-8")).replace("\n", "\r\n").encode("cp437"))
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
               "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
               "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}
     (base / "ctrl" / "text.ini").write_text(
         "[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
+
+
+def pages(base):
+    """Install the public pages update.sh built, and the reader that G on the main menu opens."""
+    here = Path(__file__).resolve().parent
+    target = base / "mods" / "text" / "pages"
+    target.mkdir(parents=True, exist_ok=True)
+    fresh = {file.name: file.read_bytes() for file in (here / "pages").glob("*.msg")}
+    if not fresh:
+        raise SystemExit("Run update.sh, which builds the pages first.")
+    menu = fresh.pop("menu.msg")
+    for old in target.glob("*.msg"):
+        if old.name not in fresh:
+            old.unlink()
+    for file, data in fresh.items():
+        (target / file).write_bytes(data)
+    (base / "mods" / "text" / "menu" / "pages.msg").write_bytes(menu)
+    shutil.copyfile(here / "mods" / "text_sec.js", base / "mods" / "text_sec.js")
 
 
 def guest(base):
@@ -170,8 +190,13 @@ def guest(base):
                    stdout=subprocess.DEVNULL)
 
 
-def main(base):
+def main(base, only=""):
     base = Path(base)
+    if only == "--screens":  # Safe while the BBS is running.
+        screens(base)
+        pages(base)
+        print("Installed screens and pages")
+        return
     ctrl = base / "ctrl"
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
                          ("msgs.ini", msgs_ini), ("xtrn.ini", xtrn_ini),
@@ -179,10 +204,11 @@ def main(base):
         edit(ctrl / file, change)
         print("Configured", file)
     screens(base)
-    print("Installed screens")
+    pages(base)
+    print("Installed screens and pages")
     guest(base)
     print("Limited guests to reading")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:])

@@ -1,9 +1,8 @@
-@CLEAR@{n}
-{h}{w}  Chat{n}
+@CLEAR@{n}{4}{h}{w}  Chat                                                                      {c}  {n}
 
-{h}{w}  J{n}  Join the group chat
-{h}{w}  P{n}  Chat with one caller
-{h}{w}  C{n}  Page the sysop
-{h}{w}  D{n}  Let others page you: @PAGER@
-{h}{w}  Q{n}  Back to the main menu
+{h}{y}  J{n}  Join the group chat
+{h}{y}  P{n}  Chat with one caller
+{h}{y}  C{n}  Page the sysop
+{h}{y}  D{n}  Let others page you: @PAGER@
+{h}{y}  Q{n}  Back to the main menu
 

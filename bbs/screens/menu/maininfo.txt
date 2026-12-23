@@ -1,9 +1,8 @@
-@CLEAR@{n}
-{h}{w}  About this BBS{n}
+@CLEAR@{n}{4}{h}{w}  About this BBS                                                            {c}  {n}
 
-{h}{w}  I{n}  About MaineLAN
-{h}{w}  Y{n}  Your calls and posts
-{h}{w}  S{n}  About this board
-{h}{w}  V{n}  Synchronet version
-{h}{w}  Q{n}  Back to the main menu
+{h}{y}  I{n}  Members, messages and uptime
+{h}{y}  Y{n}  Your calls and posts
+{h}{y}  S{n}  About this board
+{h}{y}  V{n}  Synchronet version
+{h}{y}  Q{n}  Back to the main menu
 
