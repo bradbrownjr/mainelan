@@ -63,12 +63,27 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 ### 4. Synchronet community hub
 
-Deferred until the VM is ready. The I2P and Gemini work can proceed independently.
+The BBS is in private trial on a Debian VM. [bbs/README.md](bbs/README.md) covers its setup.
 
-- [ ] Trial a Debian VM. Test representative door games, concurrent sessions, disconnect recovery, and backup restoration before settling on the guest OS.
-- [ ] Set up SSH and WebV4 forums, then test a post and reply across both interfaces. Offer browser terminal access and evaluate legacy Telnet separately.
-- [ ] Provide readable ASCII menus, ANSI artwork, and optional RIP graphics for compatible clients. Start with local boards, files, and games.
-- [ ] Define which areas guests may read. Explain where public posts will appear before members contribute.
+Working in the trial:
+
+- [x] Post on the web and reply over SSH.
+- [x] Use the browser terminal from the home page and the games page.
+- [x] Hold eight calls at once, and sign back in after a dropped call, including one dropped during a game.
+- [x] Let guests read the boards. Refuse their posts, mail and games.
+- [x] Set up Trade Wars 2 and fix its daily upkeep.
+
+Before it opens to the public:
+
+- [ ] Serve the browser terminal from the BBS. It now loads from an outside site, on a page that also holds the member's password.
+- [ ] Limit what the VM can connect to, then review how DOS games are contained.
+- [ ] Choose the first DOS game and play it through.
+- [ ] Restore a BBS backup to a clean VM, and run `install.sh` from start to finish.
+- [ ] Give the web pages the MaineLAN look and wording.
+- [ ] Explain where public posts appear before members contribute.
+- [ ] Open the website over HTTPS and the terminal over SSH, and test both from outside.
+
+Later: RIP graphics, and legacy Telnet as a separate decision.
 
 ### 5. Gopher and other BBS services
 
@@ -92,11 +107,11 @@ Deferred until the VM is ready. The I2P and Gemini work can proceed independentl
 
 ### 8. Shared publishing and maintenance
 
-- [x] Publish shared artwork, the community bulletin, feeds and five service checks.
+- [x] Publish shared artwork, the community bulletin, feeds and service checks.
 - [x] Build the Web, I2P, Gemini, Gopher and NomadNet editions from one commit. Preserve each network’s directories.
 - [x] Create and verify an encrypted service recovery archive.
 
 - [ ] Add Synchronet to the shared bulletin once the BBS is running.
-- [ ] Test that taking the BBS offline leaves the independent services usable.
+- [x] Test that taking the BBS offline leaves the independent services usable.
 - [ ] Add the BBS as a way to reach the operator once it opens. Publish no email address.
 - [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.

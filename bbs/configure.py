@@ -26,6 +26,8 @@ BOARDS = [
 SERVICES = {"WS", "JSON"}
 # Scheduled jobs that keep this board tidy. The rest contact other systems.
 EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE"}
+# Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
+LINES = 12
 
 
 def split(text):
@@ -74,6 +76,8 @@ def edit(path, change):
 
 
 def main_ini(parts):
+    body = next(b for h, b in parts if name(h) == "node_dir")
+    body[:] = [f"\t{n}=../node{n}/" for n in range(1, LINES + 1)] + [""]
     if get(parts, "", "password") == "SYSPASS":
         put(parts, "", password=secrets.token_hex(8).upper())
     put(parts, "", name="MaineLAN", qwk_id="MAINELAN", location="Maine", operator="Brad",
@@ -88,7 +92,10 @@ def main_ini(parts):
 def sbbs_ini(parts):
     # SSH_ANYAUTH brings every caller to the BBS's own login prompt, which checks passwords and
     # offers New and Guest. Without it guests can't connect, and a mistyped name logs the password.
-    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH | NO_TELNET", SSHPort="2222",
+    put(parts, "BBS", LastNode=LINES)
+    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH | ALLOW_RLOGIN", SSHPort="2222",
+        # The browser terminal reaches the BBS through these. Nothing outside the VM can.
+        TelnetInterface="127.0.0.1", RLoginInterface="127.0.0.1",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
     put(parts, "Mail", AutoStart="false")
     put(parts, "FTP", AutoStart="false")
@@ -179,11 +186,44 @@ def pages(base):
     shutil.copyfile(here / "mods" / "text_sec.js", base / "mods" / "text_sec.js")
 
 
+def lines(base):
+    for number in range(2, LINES + 1):
+        folder = base / f"node{number}"
+        folder.mkdir(exist_ok=True)
+        if not (folder / "node.ini").exists():
+            shutil.copyfile(base / "node1/node.ini", folder / "node.ini")
+
+
+def doors(base):
+    """Fix the daily upkeep in Trade Wars 2, which stops partway in v3.21e.
+
+    The database never answers a read without a lock, so the day's first player waited 30 seconds
+    and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
+    """
+    path = base / "xtrn" / "tw2" / "maint.js"
+    if not path.exists():
+        return
+    text = path.read_text(encoding="latin-1")
+    fixed = text
+    for old, new in (("var allplayers=db.read(Settings.DB,'players');",
+                      "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
+                     ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);")):
+        if new not in fixed and fixed.count(old) != 1:
+            raise SystemExit("Trade Wars 2 has changed. Check whether it still needs the fixes in doors().")
+        fixed = fixed.replace(old, new)
+    if fixed != text:
+        shutil.copy2(path, path.with_suffix(".js.stock"))
+        path.write_text(fixed, encoding="latin-1")
+
+
 def guest(base):
-    """Guests read the boards. Games need an account, since all guests would share one player."""
+    """Guests read the boards. Games need an account, since all guests would share one player.
+
+    E stops mail to members and S stops mail to the sysop.
+    """
     script = """load("userdefs.js"); var u = new User(system.matchuser("guest"));
         if (u.number) {
-            u.security.restrictions |= UFLAG_X;
+            u.security.restrictions |= UFLAG_X | UFLAG_E | UFLAG_S;
             u.settings |= USER_AUTOTERM | USER_SWAP_DELETE;
         }"""
     subprocess.run([base / "exec" / "jsexec", "-n", "-c", base / "ctrl", "-r", script], check=True,
@@ -198,6 +238,7 @@ def main(base, only=""):
         print("Installed screens and pages")
         return
     ctrl = base / "ctrl"
+    lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
                          ("msgs.ini", msgs_ini), ("xtrn.ini", xtrn_ini),
                          ("modopts.ini", modopts_ini)):
@@ -206,6 +247,7 @@ def main(base, only=""):
     screens(base)
     pages(base)
     print("Installed screens and pages")
+    doors(base)
     guest(base)
     print("Limited guests to reading")
 

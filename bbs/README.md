@@ -15,6 +15,10 @@ Every caller reaches the BBS login prompt, where they enter a name, `New` or `Gu
 
 Doors are added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. Legend of the Red Dragon, Trade Wars 2, Minesweeper and HAM Test are installed.
 
-SSH, the website and the browser terminal are on. Mail, FTP, Telnet, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
+After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
+
+Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
+
+SSH, the website and the browser terminal are on. Telnet and rlogin listen inside the VM only, for the browser terminal. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
 
 `install.sh` collects the steps run during the trial. It has not been run start to finish on a clean VM.
