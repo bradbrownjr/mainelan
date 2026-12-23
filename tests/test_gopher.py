@@ -36,7 +36,7 @@ class GopherTests(unittest.TestCase):
                 self.assertNotIn("=> ", text)
             self.assertEqual(len(targets), 7)
             self.assertIn("more than 15 minutes old", items["0/status.txt"])
-            self.assertIn("From MaineLAN we load our eepsite", items["0/status.txt"])
+            self.assertIn("From MaineLAN we load our Gopher menu", items["0/status.txt"])
             self.assertIn("The Dog House", items["0/about.txt"])
             self.assertIn("I2P was our first decentralized network.", items["0/about.txt"])
             self.assertIn("  target_port = 4242", items["0/reticulum.txt"])

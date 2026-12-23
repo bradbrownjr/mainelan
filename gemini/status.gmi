@@ -3,7 +3,6 @@
 Last check · Awaiting first check
 
 * Public website — Web check pending
-* I2P eepsite — I2P check pending
 * Gopher — Gopher check pending
 * Gemini — Gemini check pending
 * NomadNet gateway — Gateway check pending
@@ -12,7 +11,7 @@ We check every five minutes. If the last check is more than 15 minutes old, trea
 
 ## What we check
 
-A computer outside our network opens the public website. From MaineLAN we load our eepsite through I2P, our Gopher menu, our Gemini capsule and our NomadNet home page. Your route may differ.
+A computer outside our network opens the public website. From MaineLAN we load our Gopher menu, our Gemini capsule and our NomadNet home page. Your route may differ.
 
 “No response” means the page didn’t load. “Unknown” means the monitor couldn’t run the check.
 

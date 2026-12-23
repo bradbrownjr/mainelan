@@ -36,13 +36,17 @@ def require(condition, message):
 
 
 def render(template, snapshot, *, html=True):
-    require(len(snapshot) in (3, 6), "Unexpected status data")
+    require(len(snapshot) in (3, 5, 6), "Unexpected status data")
     stamp, *states = snapshot
     if len(states) == 2:
-        states.extend(["unknown"] * 3)
+        states.extend(["unknown"] * 2)
+    elif len(states) == 5:
+        del states[2]  # Saved before the I2P check was removed.
     parsed = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC")
     result = template.replace("Awaiting first check", parsed.strftime("%Y-%m-%d %H:%M UTC"))
-    names = ["Web", "Gateway", "I2P", "Gopher", "Gemini"]
+    names = ["Web", "Gateway", "Gopher", "Gemini"]
+    # Releases from before the I2P check was removed still list it after a rollback.
+    result = result.replace("I2P check pending", LABELS["unknown"])
     for name, state in zip(names, states):
         placeholder = name + " check pending"
         label = LABELS[state]

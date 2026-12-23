@@ -35,23 +35,12 @@ def check(cmd, marker, timeout, request=None):
 
 
 def small_services():
-    # The I2P address and proxy stay in the private operator configuration.
-    proxy = os.environ.get("MAINELAN_I2P_PROXY")
-    address = os.environ.get("MAINELAN_EEPSITE")
-    i2p = "unknown"
-    if proxy and address:
-        # The first request over an idle tunnel often times out while I2P builds a new one.
-        for _ in range(2):
-            i2p = check(["curl", "--noproxy", "", "-x", proxy, "-fsS", "--max-time", "25",
-                         "http://" + address + "/"], b"MaineLAN on I2P", 27)
-            if i2p == "ok":
-                break
     gopher = check(["curl", "-fsS", "--max-time", "10", "gopher://gopher.mainelan.net/"],
                    b"iMaineLAN", 12)
     gemini = check(["openssl", "s_client", "-quiet", "-connect", "gemini.mainelan.net:1965",
                     "-servername", "gemini.mainelan.net", "-ignore_unexpected_eof"],
                    b"# MaineLAN", 12, b"gemini://gemini.mainelan.net/\r\n")
-    return [i2p, gopher, gemini]
+    return [gopher, gemini]
 
 
 def original_checks():

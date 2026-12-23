@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import tarfile
+from concurrent.futures import ThreadPoolExecutor
 
 from bundle import bundle
 
@@ -72,17 +73,23 @@ def editions(revision):
     return {k: v for k, v in files.items() if "/" in k and "/status." not in k}
 
 
+def compare(item):
+    key, expected = item
+    try:
+        return "ok" if matches(key, expected, served(key)) else "DIFFERENT"
+    except KeyError as missing:
+        return f"NOT CHECKED, set {missing.args[0]}"
+    except (subprocess.SubprocessError, OSError, UnicodeDecodeError) as error:
+        return "FAILED " + type(error).__name__
+
+
 def main(revision):
     bad = 0
-    for key, expected in sorted(editions(revision).items()):
-        try:
-            result = "ok" if matches(key, expected, served(key)) else "DIFFERENT"
-        except KeyError as missing:
-            result = f"NOT CHECKED, set {missing.args[0]}"
-        except (subprocess.SubprocessError, OSError, UnicodeDecodeError) as error:
-            result = "FAILED " + type(error).__name__
-        bad += result != "ok"
-        print(result, key)
+    files = sorted(editions(revision).items())
+    with ThreadPoolExecutor(8) as pool:
+        for (key, _), result in zip(files, pool.map(compare, files)):
+            bad += result != "ok"
+            print(result, key, flush=True)
     if bad:
         sys.exit(f"{bad} files need attention. ./deploy.sh --undo-all {revision} restores the previous release.")
 

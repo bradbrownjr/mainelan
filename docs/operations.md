@@ -44,9 +44,9 @@ Run `./deploy.sh --list` after a failure or an interrupted SSH session. Select t
 
 ## Monitoring
 
-The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. The I2P check uses the operator-configured MAINELAN_I2P_PROXY and MAINELAN_EEPSITE values to open only our own homepage. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
+The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. I2P has no check. Ours went out through the same router that hosts the eepsite, so it only tested itself, and its requests used up the tunnel’s daily limit for one caller. The status page shares the website’s availability. It cannot report a complete website outage while the site is down.
 
-Only the most recent timestamp and five states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
+Only the most recent timestamp and four states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
 
 ```sh
 systemctl --user list-timers 'mainelan*'
@@ -99,7 +99,7 @@ python3 -m unittest discover -s tests
 
 Install the monitor before a release that changes `ops/monitor.py`, `ops/release.py` or the list of checks. An older monitor leaves new checks pending.
 
-The combined workflow builds committed sources, validates the Hugo output and feeds, saves a rollback copy, updates allowlisted files and then switches the website. The gateway reads artwork and native articles from its local mirror. `--all` ends by fetching every shared page over Gopher, Gemini and I2P and comparing it with the commit. Run that check again with `./deploy.sh --verify`. Check the newest story in NomadNet by hand. The website-only workflow remains available for changes confined to Hugo.
+The combined workflow builds committed sources, validates the Hugo output and feeds, saves a rollback copy, updates allowlisted files and then switches the website. The gateway reads artwork and native articles from its local mirror. `--all` ends by fetching every shared page over Gopher, Gemini and I2P and comparing it with the commit. The I2P part uses the operator’s MAINELAN_I2P_PROXY and MAINELAN_EEPSITE values. Run that check again with `./deploy.sh --verify`. Check the newest story in NomadNet by hand. The website-only workflow remains available for changes confined to Hugo.
 
 Use `./deploy.sh --undo-all FULL_COMMIT` with the currently live combined revision to restore its immediately preceding website and companion files. A failed activation restores companion content automatically, and the same commit can then be released again. A power loss or interrupted transfer during activation can require manual recovery from the edition rollback folder. Images and private directories are independently managed. When an image changes, copy it to the I2P and Gemini content folders by hand. Never restore a sample directory over live listings.
 
