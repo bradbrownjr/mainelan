@@ -32,21 +32,25 @@ class Screens(unittest.TestCase):
         lines = plain((ROOT / "bbs/screens/menu/main.txt").read_text(encoding="utf-8")).splitlines()
         self.assertEqual({len(line) for line in lines if line[:1] in "┌│└" and line}, {78})
 
-    def test_welcome_shows_the_shared_map(self):
+    def test_welcome_shows_the_shared_map_and_banner(self):
         shown = plain((ROOT / "bbs/screens/answer.txt").read_text()).splitlines()[1:]
-        for row, line in zip((ROOT / "identity/maine.txt").read_text().splitlines(), shown):
+        maine, banner = ((ROOT / f"identity/{name}.txt").read_text().splitlines() for name in ("maine", "banner"))
+        self.assertEqual(len(maine), len(banner))
+        for row, wide, line in zip(maine, banner, shown):
             self.assertEqual(line[:27].rstrip(), row)
+            self.assertTrue(line.startswith(wide))
 
     def test_pages_carry_every_story_and_guide(self):
         with tempfile.TemporaryDirectory() as td:
             build(Path(td))
             menu = plain((Path(td) / "menu.msg").read_text(encoding="ascii"))
-            pages = [plain(p.read_text(encoding="ascii")) for p in Path(td).glob("[0-9]*.msg")]
+            pages = [plain(p.read_text(encoding="cp437")) for p in Path(td).glob("[0-9]*.msg")]
         self.assertLessEqual(len(menu.splitlines()), 22)
         self.assertLess(len(pages), 10)  # One keypress picks a page.
         for name in ("About MaineLAN", "Community & BBS", "Reticulum & NomadNet",
                      "I2P & eepsites", "Gopher & Gemini", stories()[0][2]):
             self.assertIn(name, menu)
+        self.assertEqual(sum("\u2588" in text for text in pages), 1)  # The lake house, on About.
         everything = "\n".join(pages)
         for part in ("The Dog House", "El Burro Diablo", "KC1JMH", "b32.i2p", "gateway.mainelan.net"):
             self.assertIn(part, everything)

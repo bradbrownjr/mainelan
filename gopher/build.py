@@ -44,8 +44,9 @@ def build(out):
     if out.resolve().is_relative_to(ROOT):
         raise ValueError("Build outside the checkout")
     motto, _ = source("_index")
-    art = (ROOT / "identity/mark.txt").read_text(encoding="ascii").rstrip()
+    art = (ROOT / "identity/maine.txt").read_text(encoding="ascii").rstrip()
     welcome = "Built in Maine, open to everyone."
+    lakehouse = (ROOT / "identity/lakehouse.txt").read_text(encoding="ascii").rstrip()
     logo = [f"i{line}\t\tnull.host\t1" for line in art.splitlines()]
     menu = ["MaineLAN", *logo, plain(motto) + ".", welcome,
             "", "Guides and bulletins"]
@@ -54,7 +55,8 @@ def build(out):
         title, body = source(name)
         if name == "about":
             body = body.split("## Maine in pictures")[0]
-        pages[name] = document(f"# {title}\n\n{render(body)}")
+        picture = f"```\n{lakehouse}\n```\n\n" if name == "about" else ""
+        pages[name] = document(f"# {title}\n\n{picture}{render(body)}")
         menu.append(f"0{title}\t/{name}.txt\t{HOST}\t70")
     status = (ROOT / "gemini/status.gmi").read_text().split("=>")[0]
     pages["status"] = document(status)
@@ -68,7 +70,8 @@ def build(out):
     articles = {slug: {"title": title, "date": stamp, "body": document(render(body))}
                 for stamp, slug, title, body in stories()}
     mirror = {"host": HOST, "name": "MaineLAN", "items": items,
-              "gateway": {"art": art, "welcome": welcome, "articles": articles}}
+              # The gateway draws its own map of Maine unless "art" is set.
+              "gateway": {"welcome": welcome, "articles": articles}}
     with out.with_suffix(".json").open("x", encoding="ascii") as stream:
         json.dump(mirror, stream, indent=2)
 

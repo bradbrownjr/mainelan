@@ -79,8 +79,9 @@ def build(out):
     if out.resolve().is_relative_to(ROOT):
         raise ValueError("Build outside the checkout")
     motto, intro = source("_index")
-    mark = (ROOT / "identity/mark.utf8").read_text().rstrip()
-    home = ["# MaineLAN", "", "```A pine and a house beside the water", mark, "```",
+    banner = (ROOT / "identity/banner.txt").read_text().rstrip()
+    lakehouse = (ROOT / "identity/lakehouse.txt").read_text().rstrip()
+    home = ["# MaineLAN", "", "```A map of Maine beside the name MaineLAN", banner, "```",
             "", motto + ".", "", render(intro), "## Guides and bulletins", ""]
     pages = {}
     for name in GUIDES:
@@ -89,6 +90,7 @@ def build(out):
             body = body.split("## Maine in pictures")[0]
         page = f"# {title}\n\n{render(body)}"
         if name == "about":
+            page = page.replace("\n\n", f"\n\n```A house beside a lake, with a pine behind it\n{lakehouse}\n```\n\n", 1)
             page += "\n" + (HERE / "about.gmi").read_text(encoding="utf-8")
         home.append(f"=> {name}.gmi {title}")
         pages[name] = page

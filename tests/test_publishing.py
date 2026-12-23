@@ -26,7 +26,14 @@ class PublishingTests(unittest.TestCase):
             gopher.build(base / "gopher")
             eep.build(base / "eepsite")
             gateway = json.loads((base / "gopher.json").read_text())["gateway"]
-            self.assertLessEqual(max(map(len, gateway["art"].splitlines())), 32)
+            self.assertNotIn("art", gateway)  # So the gateway shows its own map of Maine.
+            maine, banner_art, lakehouse = ((gem.ROOT / f"identity/{name}.txt").read_text().rstrip()
+                                            for name in ("maine", "banner", "lakehouse"))
+            menu = [line.split("\t")[0][1:] for line in (base / "gopher/gophermap").read_text().splitlines()]
+            self.assertIn(maine, "\n".join(menu))
+            self.assertIn(banner_art, (base / "gemini/index.gmi").read_text())
+            for file in ["gemini/about.gmi", "gopher/about.txt"]:
+                self.assertIn(lakehouse, (base / file).read_text())
             for stamp, slug, title, _ in stories():
                 self.assertEqual(gateway["articles"][slug]["date"], stamp)
                 for file in ["eepsite/bulletins.html", "gemini/bulletins.gmi", "gopher/bulletins.txt"]:
