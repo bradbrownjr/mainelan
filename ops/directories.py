@@ -6,6 +6,7 @@ from pathlib import Path
 import shlex
 import subprocess
 import tempfile
+from urllib.parse import urlsplit
 
 from eepsite.build import build as build_eepsite, listings
 from ops.release import GEMINI, GOPHER, I2P
@@ -58,6 +59,44 @@ def check_gemini(text):
             raise ValueError(f"Line {number}: start a link with =>")
 
 
+def clean(name, about):
+    name, about = " ".join(name.split()), " ".join(about.split())
+    if not name or not about:
+        raise ValueError("A listing needs a name and a few words about it.")
+    return name, about
+
+
+def add_line(text, new, last):
+    """Put a listing after the last one for which last(line) is true, or at the end."""
+    lines = text.splitlines()
+    spot = max((n for n, line in enumerate(lines, 1) if last(line)), default=len(lines))
+    return "\n".join(lines[:spot] + [new] + lines[spot:]) + "\n"
+
+
+def add_i2p(text, name, address, about):
+    host = address.removeprefix("http://").rstrip("/")
+    if "|" in name + about:
+        raise ValueError("Leave out the | character. It separates the parts of a listing.")
+    return text.rstrip("\n") + f"\n{name} | {host} | {about}\n"
+
+
+def add_gopher(text, name, address, about):
+    url = urlsplit(address if "://" in address else "gopher://" + address)
+    if url.scheme != "gopher" or not url.hostname:
+        raise ValueError("Use an address like gopher://gopher.example.org/")
+    kind, selector = (url.path[1], url.path[2:] or "/") if len(url.path) > 1 else ("1", "/")
+    return add_line(text, f"{kind}{name} - {about}\t{selector}\t{url.hostname}\t{url.port or 70}",
+                    lambda line: "\t" in line and line.split("\t")[2] != "gopher.mainelan.net")
+
+
+def add_gemini(text, name, address, about):
+    url = urlsplit(address if "://" in address else "gemini://" + address)
+    if url.scheme != "gemini" or not url.hostname:
+        raise ValueError("Use an address like gemini://example.org/")
+    return add_line(text, f"=> {url._replace(path=url.path or '/').geturl()} {name} - {about}",
+                    lambda line: line.startswith("=> gemini://"))
+
+
 def fetch(host, path):
     return subprocess.run(["ssh", "-oBatchMode=yes", host, "cat " + shlex.quote(str(path))],
                           check=True, capture_output=True).stdout.decode()
@@ -75,45 +114,77 @@ def install(host, path, text, saved=I2P / "directory-backups"):
         raise ValueError(f"The live copy doesn't match. The old one is on the server at {copy}")
 
 
+def eepsite_list(live):
+    if not EEPSITES.exists():
+        if '<li><a rel="noreferrer"' in live:
+            raise ValueError(f"The live page has listings but {EEPSITES} is missing. Restore it first.")
+        EEPSITES.write_text(HEADER)
+        EEPSITES.chmod(0o600)
+    return EEPSITES
+
+
+def page(kind, text):
+    """Check the operator's text and return the page to publish."""
+    if kind != "i2p":
+        {"gopher": check_gopher, "gemini": check_gemini}[kind](text)
+        return text
+    with tempfile.TemporaryDirectory() as td:
+        rows = Path(td) / "rows.json"
+        rows.write_text(json.dumps(eepsites(text)))
+        build_eepsite(Path(td) / "site", rows)
+        return (Path(td) / "site/directory.html").read_text()
+
+
+def publish(kind, host, live, new, confirm):
+    changes = list(difflib.unified_diff(live.splitlines(), new.splitlines(), "live", "new", lineterm="", n=0))
+    if not changes:
+        print("No changes.")
+        return False
+    print("\n" + "\n".join(changes[2:]) + "\n")
+    if not confirm("Publish this directory?"):
+        print("Nothing was published.")
+        return False
+    install(host, LIVE[kind], new)
+    print("The new directory is live.")
+    return True
+
+
+def add(kind, host, name, address, about, confirm):
+    name, about = clean(name, about)
+    live = fetch(host, LIVE[kind])
+    old = eepsite_list(live).read_text() if kind == "i2p" else live
+    text = {"i2p": add_i2p, "gopher": add_gopher, "gemini": add_gemini}[kind](old, name, address.strip(), about)
+    done = publish(kind, host, live, page(kind, text), confirm)
+    if done and kind == "i2p":
+        EEPSITES.write_text(text)
+    return done
+
+
 def edit(kind, host, editor, confirm):
     live = fetch(host, LIVE[kind])
     with tempfile.TemporaryDirectory() as td:
         if kind == "i2p":
-            if not EEPSITES.exists():
-                if '<li><a rel="noreferrer"' in live:
-                    raise ValueError(f"The live page has listings but {EEPSITES} is missing. Restore it first.")
-                EEPSITES.write_text(HEADER)
-                EEPSITES.chmod(0o600)
-            work = EEPSITES
+            work = eepsite_list(live)
         else:
             work = Path(td) / LIVE[kind].name
             work.write_text(live)
         while True:
             editor(work)
-            text = work.read_text()
             try:
-                if kind == "i2p":
-                    rows = Path(td) / "rows.json"
-                    rows.write_text(json.dumps(eepsites(text)))
-                else:
-                    {"gopher": check_gopher, "gemini": check_gemini}[kind](text)
+                new = page(kind, work.read_text())
                 break
             except ValueError as problem:
                 print(f"\n{problem}")
                 if not confirm("Go back and fix it?"):
                     print("Nothing was published.")
                     return False
-        if kind == "i2p":
-            build_eepsite(Path(td) / "site", rows)
-            text = (Path(td) / "site/directory.html").read_text()
-        changes = list(difflib.unified_diff(live.splitlines(), text.splitlines(), "live", "new", lineterm="", n=0))
-        if not changes:
-            print("No changes.")
-            return False
-        print("\n" + "\n".join(changes[2:]) + "\n")
-        if not confirm("Publish this directory?"):
-            print("Nothing was published." + (f" Your list is saved in {EEPSITES}" if kind == "i2p" else ""))
-            return False
-        install(host, LIVE[kind], text)
-        print("The new directory is live.")
-        return True
+        return publish(kind, host, live, new, confirm)
+
+
+def nomadnet(host, **request):
+    """Ask the gateway to list its categories or add a node, through its own checks."""
+    source = Path(__file__).with_name("nomadnet_listing.py").read_text()
+    result = subprocess.run(["ssh", "-oBatchMode=yes", host,
+                             shlex.join(["docker", "exec", "-i", "rns-apps", "python3", "-c", source])],
+                            input=json.dumps(request).encode(), check=True, capture_output=True)
+    return json.loads(result.stdout)

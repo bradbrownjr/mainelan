@@ -85,7 +85,7 @@ Use the [private build instructions](../eepsite/README.md) for updates. Use the 
 
 ## Combined publishing
 
-`./publish.py` in the repository root is a menu for everyday updates. It writes and edits pages, runs the tests, commits, pushes, publishes to every service including the BBS, edits the native directories and undoes a release. It reads server names from `~/.config/mainelan/config`, and `ops/config.example` shows the format. The steps below are what it runs.
+`./publish.py` in the repository root is a menu for everyday updates. It writes and edits pages, runs the tests, commits, pushes, publishes to every service including the BBS, adds and edits directory listings, opens our pages on each network, runs the backups and undoes a release. It reads server names from `~/.config/mainelan/config`, and `ops/config.example` shows the format. The steps below are what it runs.
 
 Write one public story per file in `website/content/bulletins/`. Follow the existing story’s three front matter fields and date format. Use lowercase alphanumeric slugs with hyphens, short paragraphs and simple Markdown. Keep private drafts and destination lists outside the checkout. The publisher rejects future stories and unsupported markup. Check ASCII conversion before committing.
 
@@ -106,6 +106,12 @@ The combined workflow builds committed sources, validates the Hugo output and fe
 Use `./deploy.sh --undo-all FULL_COMMIT` with the currently live combined revision to restore its immediately preceding website and companion files. A failed activation restores companion content automatically, and the same commit can then be released again. A power loss or interrupted transfer during activation can require manual recovery from the edition rollback folder. Images and private directories are independently managed. When an image changes, copy it to the I2P and Gemini content folders by hand. Never restore a sample directory over live listings.
 
 Gopher and Gemini each keep their native directory under their own content root. The release adds a local link only when that directory exists. Use plain Gemtext in `directory.gmi` and a Gophernicus map in `directory/gophermap`. Review recommendations manually. The I2P directory stays on I2P, and the gateway maintains NODES. Never copy individual listings to the shared publication. Monitoring is limited to MaineLAN services.
+
+## A new development computer
+
+Run `./setup.sh` from a fresh clone on Debian or Ubuntu. It installs the programs, makes an SSH key, asks for the recovery key, restores the private settings and checks each server. It never replaces an existing file. SSH keys are not in the backup, so add the new public key to each server. Let it take over the scheduled jobs only when the old computer has stopped running them.
+
+`python3 ops/computer.py backup HOST` saves those settings, encrypted with the recovery key, beside the other archives. The menu’s **Back everything up** runs it with the service and BBS backups.
 
 ## Recovery copy
 

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 
@@ -185,14 +186,96 @@ def gateway():
     print("The gateway's pages are live.")
 
 
+def add_listing():
+    from ops.directories import add, nomadnet
+    kinds = ["i2p", "gopher", "gemini", "nomadnet"]
+    picked = choose("Add a listing to which directory?", ["I2P", "Gopher", "Gemini", "NomadNet"])
+    if picked is None:
+        return
+    config, kind = settings(), kinds[picked]
+    host = config["MAINELAN_HOST"]
+    example = ("example.i2p", "gopher://gopher.example.org/", "gemini://example.org/",
+               "the 32-character node address")[picked]
+    print("\nAsk the site's operator before you list it.")
+    name = input("Name: ").strip()
+    address = input(f"Address, such as {example}: ").strip()
+    about = input("A few words about it: ").strip()
+    if kind != "nomadnet":
+        add(kind, host, name, address, about, confirm)
+        return
+    host = config.get("RNS_APPS_HOST") or host
+    groups = nomadnet(host, action="categories")
+    print("\n" + "\n".join(f"  {number:2}  {title}" for number, title in groups))
+    chosen = [int(n) for n in re.findall(r"\d+", input("\nUp to three category numbers: "))]
+    titles = [title for number, title in groups if number in chosen]
+    print(f"\n{name}\n{address}\n{about}\nListed in: {', '.join(titles)}")
+    if confirm("Add this to NODES on the gateway?"):
+        done, note = nomadnet(host, action="add", name=name, address=address, about=about, categories=chosen)
+        print("The listing is live." if done else note)
+
+
 def directory():
     from ops.directories import edit
     kinds = ["i2p", "gopher", "gemini"]
-    picked = choose("Which directory?", ["I2P", "Gopher", "Gemini", "NomadNet"])
+    picked = choose("Edit which directory?", ["I2P", "Gopher", "Gemini", "NomadNet"])
     if picked == 3:
-        print("\nNomadNet's directory is edited on the gateway. Open NODES there with your sysop identity.")
+        print("\nTo change or remove a NomadNet listing, visit the gateway and open NODES with your sysop identity.")
     elif picked is not None:
         edit(kinds[picked], settings()["MAINELAN_HOST"], editor, confirm)
+
+
+def visit():
+    sys.path.insert(0, str(ROOT / "ops"))  # monitor.py is also run on its own, from another folder.
+    from monitor import NODE
+    config = settings()
+    places = [("Gopher", ["lynx", "gopher://gopher.mainelan.net/"], {}),
+              ("Gemini", ["amfora", "gemini://gemini.mainelan.net/"], {}),
+              ("NomadNet", ["nomadnet"], {})]
+    if config.get("MAINELAN_I2P_PROXY") and config.get("MAINELAN_EEPSITE"):
+        places.append(("I2P", ["lynx", f"http://{config['MAINELAN_EEPSITE']}/"],
+                       {"http_proxy": config["MAINELAN_I2P_PROXY"], "no_proxy": ""}))
+    if config.get("BBS_HOST"):
+        places.append(("BBS", ["ssh", "-p", "2222", config["BBS_HOST"].rpartition("@")[2]], {}))
+    picked = choose("Visit which network?", [name for name, _, _ in places])
+    if picked is None:
+        return
+    name, command, extra = places[picked]
+    if not shutil.which(command[0]):
+        raise Stop(f"{command[0]} isn't installed. Run ./setup.sh to add it.")
+    if name == "NomadNet":
+        print(f"\nIn NomadNet, open Network, press Tab, then Ctrl+U, and paste this address:\n\n"
+              f"{NODE}:/page/index.mu\n\nPress Ctrl+Q to come back here.")
+        input("Press Enter to open it.")
+    run(*command, **extra)
+
+
+def back_up():
+    config = settings()
+    print("\nThis saves encrypted copies of the services, this computer's settings and the BBS on Unraid.\n"
+          "The BBS stops for a few seconds while it is copied.")
+    if not confirm("Back everything up?"):
+        return
+    jobs = [("services", ["ops/backup.sh"]),
+            ("computer", [sys.executable, "ops/computer.py", "backup", config["MAINELAN_HOST"]])]
+    if config.get("BBS_HOST"):
+        jobs.append(("BBS", ["bbs/backup.sh"]))
+    failed = [name for name, command in jobs if not run(*command)]
+    print(f"\nNot backed up: {', '.join(failed)}" if failed else "\nEverything is backed up.")
+
+
+def show_key():
+    path = CONFIG.with_name("recovery.agekey")
+    if not path.exists():
+        raise Stop(f"There is no recovery key at {path}")
+    print("\nThis key opens every MaineLAN backup. Save it as a secure note in your password manager.\n"
+          "Make sure nobody can see your screen and that it isn't being recorded.")
+    if not sys.stdout.isatty() or not confirm("Show the key?"):
+        return
+    secret = next(line for line in path.read_text().splitlines() if line.startswith("AGE-SECRET-KEY-"))
+    try:
+        input(f"\n{secret}\n\nCopy the whole line, then press Enter to clear the screen.")
+    finally:
+        print("\033[H\033[2J\033[3J", end="", flush=True)
 
 
 def verify():
@@ -214,9 +297,11 @@ def undo():
 
 
 MENU = [("Write a new story", new_story), ("Edit a page or BBS screen", edit_page),
-        ("Publish everything", publish), ("Edit a directory", directory),
+        ("Publish everything", publish), ("Add a listing to a directory", add_listing),
+        ("Edit a directory", directory), ("Visit Gopher, Gemini, NomadNet, I2P or the BBS", visit),
         ("Publish the gateway's own pages", gateway), ("See what's waiting to publish", waiting),
-        ("Check the live pages", verify), ("Undo the last publish", undo)]
+        ("Check the live pages", verify), ("Undo the last publish", undo),
+        ("Back everything up", back_up), ("Show the recovery key", show_key)]
 
 
 def main():

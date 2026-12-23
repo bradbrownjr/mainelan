@@ -42,4 +42,4 @@ We welcome improvements to the guides. Please use fictional examples in submissi
 
 ## Operations
 
-Run `./publish.py` for a menu that edits and publishes every edition. See the [operations guide](docs/operations.md) for deployment, rollback, monitoring, DNS and certificate checks.
+Run `./setup.sh` on a new computer, and `./publish.py` for a menu that edits and publishes every edition. See the [operations guide](docs/operations.md) for deployment, rollback, monitoring, DNS and certificate checks.
