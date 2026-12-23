@@ -13,7 +13,7 @@ In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
-Legend of the Red Dragon, Trade Wars 2, Minesweeper and HAM Test were added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. `games.sh` adds LORD II, Thirstyville and Barren Realms Elite. Run it as root with the BBS stopped, run `configure.py`, then start the BBS.
+Trade Wars 2, Minesweeper and HAM Test were added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. `games.sh` adds LORD II, Thirstyville and Barren Realms Elite. Run it as root with the BBS stopped, run `configure.py`, then start the BBS.
 
 Barren Realms Elite is a DOS game and comes from its author's site. It is shareware with a 60-day trial, installed December 23, 2026. By February 21, 2027 it has to be registered for $15 or removed. `docs/register.doc` in its folder explains how. Reset it once before anyone plays, which also erases its players:
 
@@ -24,7 +24,7 @@ sudo -u sbbs env HOME=/sbbs/ctrl TERM=xterm /usr/libexec/dosemu2/dosemu2.bin -q 
 
 Press Enter to confirm, then Escape to accept the rules. One caller can play at a time. A caller who quits keeps their turns, but one who hangs up loses the turns from that visit and can play them again.
 
-`lordts.sh` adds [LORD.ts](https://github.com/talisto/LORD.ts) as a second Legend of the Red Dragon, on trial beside the first. It has more places to visit, plus The Grab Bag and Pickle's Magic Garden from the `igm` folder in the sibling rns-lord repository. The two games keep separate players. Copy that folder and `bbs/` to the VM, stop the BBS and run `bash lordts.sh /path/to/igm` as root. The program goes in `/opt/lordts`, which the BBS can't change and `backup.sh` skips. Its players are in `/sbbs/data/lordts`, which is backed up. Run it again to update the program or put it back.
+`lordts.sh` installs [LORD.ts](https://github.com/talisto/LORD.ts), which replaces Synchronet's Legend of the Red Dragon. It has the original ANSI and RIP art and more places to visit, plus The Grab Bag and Pickle's Magic Garden from the `igm` folder in the sibling rns-lord repository. The game's clean mode is on. Copy that folder and `bbs/` to the VM, stop the BBS and run `bash lordts.sh /path/to/igm` as root, then `configure.py`. The program goes in `/opt/lordts`, which the BBS can't change and `backup.sh` skips. Its players are in `/sbbs/data/lordts`, which is backed up. Run it again to update the program or put it back.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 

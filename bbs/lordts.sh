@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Add LORD.ts beside the stock LORD. Run as root in the VM with the BBS stopped.
+# Install LORD.ts, the BBS's Legend of the Red Dragon. Run as root in the VM with the BBS stopped,
+# then run configure.py, which takes the stock version off the menu.
 # Give it a copy of rns-lord's igm folder: bash lordts.sh /path/to/igm
 # The program goes in /opt/lordts, where the BBS can't change it. Players are in /sbbs/data/lordts.
 # It can be run again to update the program. Players stay.

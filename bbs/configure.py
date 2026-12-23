@@ -127,6 +127,11 @@ def xtrn_ini(parts):
     # Keep the bulletin list and avatar editor out of the way of logging in and signing up.
     for prog in ("BULLSEYE", "AVATCHOO"):
         put(parts, f"prog:MAIN:{prog}", event="0")
+    # LORD.ts replaces the stock Legend of the Red Dragon, whose files stay in xtrn/lord.
+    if any(name(h) == "prog:GAMES:LORDTS" for h, _ in parts):
+        put(parts, "prog:GAMES:LORDTS", name="Legend of the Red Dragon")
+        parts = [(h, b) for h, b in parts
+                 if name(h) not in ("prog:GAMES:LORD", "prog:OPERATOR:LORD-CFG", "prog:OPERATOR:LORD-RST")]
     return [(h, b) for h, b in parts
             if not name(h).startswith("event:") or name(h)[6:] in EVENTS]
 
