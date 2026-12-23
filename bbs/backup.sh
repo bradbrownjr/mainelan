@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Encrypted backup of the BBS: settings, users, messages, files and door data.
-# The BBS stops for the few seconds it takes to read a consistent copy.
+# The BBS stops for the few seconds it takes to read a consistent copy, once nobody is on it.
 # Set BBS_HOST (and MAINELAN_HOST) in ~/.config/mainelan/config.
 set -euo pipefail
 umask 077
 source "$HOME/.config/mainelan/config"
+ssh -oBatchMode=yes "$BBS_HOST" 'sudo bash -s' < "$(dirname "$0")/idle.sh"
 key="$HOME/.config/mainelan/recovery.agekey"
 recipient=$(age-keygen -y "$key")
 name="bbs-$(date -u +%Y%m%dT%H%M%SZ).tar.gz.age"

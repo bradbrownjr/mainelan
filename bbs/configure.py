@@ -244,14 +244,6 @@ def doors(base):
           ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);"))
 
 
-def saves(base):
-    """Save Trade Wars 2 and Thirstyville every 30 seconds while they change.
-
-    Stopping the BBS loses whatever came after the last save, and the stock interval is 5 minutes.
-    """
-    edit(base / "ctrl" / "json-db.ini", lambda parts: put(parts, "", save_interval="30"))
-
-
 def local_scores(base):
     """Keep Thirstyville on this BBS. Its installer shares scores with the author's by default.
 
@@ -306,7 +298,6 @@ def main(base, only=""):
     print("Installed screens and pages")
     terminal(base)
     doors(base)
-    saves(base)
     local_scores(base)
     guest(base)
     print("Limited guests to reading")

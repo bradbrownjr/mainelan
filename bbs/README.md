@@ -28,6 +28,8 @@ After installing Trade Wars 2, run `configure.py` again, which fixes two faults 
 
 The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 
+Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs/idle.sh`. It says who is on, or that the last caller's games may not be saved yet. The backup runs it by itself and won't stop the BBS under a caller.
+
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
 SSH, the website and the browser terminal are on. Telnet and rlogin listen inside the VM only, for the browser terminal. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
