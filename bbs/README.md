@@ -13,7 +13,16 @@ In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
-Doors are added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. Legend of the Red Dragon, Trade Wars 2, Minesweeper and HAM Test are installed.
+Legend of the Red Dragon, Trade Wars 2, Minesweeper and HAM Test were added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. `games.sh` adds LORD II, Thirstyville and Barren Realms Elite. Run it as root with the BBS stopped, run `configure.py`, then start the BBS.
+
+Barren Realms Elite is a DOS game and comes from its author's site. It is shareware with a 60-day trial, installed December 23, 2026. By February 21, 2027 it has to be registered for $15 or removed. `docs/register.doc` in its folder explains how. Reset it once before anyone plays, which also erases its players:
+
+```sh
+sudo -u sbbs env HOME=/sbbs/ctrl TERM=xterm /usr/libexec/dosemu2/dosemu2.bin -q -t \
+    -f/sbbs/ctrl/dosemu.conf -K/sbbs/xtrn/bre -E'BRE.EXE RESET'
+```
+
+Press Enter to confirm, then Escape to accept the rules. One caller can play at a time. A caller who quits keeps their turns, but one who hangs up loses the turns from that visit and can play them again.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 

@@ -230,15 +230,47 @@ def terminal(base):
 
 
 def doors(base):
-    """Fix the daily upkeep in Trade Wars 2, which stops partway in v3.21e.
+    """Hide DOS start-up messages from callers. dosemu_boot.log in the node's folder has them.
 
+    Also fix the daily upkeep in Trade Wars 2, which stops partway in v3.21e.
     The database never answers a read without a lock, so the day's first player waited 30 seconds
     and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
     """
+    patch(base / "exec" / "dosemu.ini",
+          ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"))
     patch(base / "xtrn" / "tw2" / "maint.js",
           ("var allplayers=db.read(Settings.DB,'players');",
            "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
           ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);"))
+
+
+def saves(base):
+    """Save Trade Wars 2 and Thirstyville every 30 seconds while they change.
+
+    Stopping the BBS loses whatever came after the last save, and the stock interval is 5 minutes.
+    """
+    edit(base / "ctrl" / "json-db.ini", lambda parts: put(parts, "", save_interval="30"))
+
+
+def local_scores(base):
+    """Keep Thirstyville on this BBS. Its installer shares scores with the author's by default.
+
+    Also try again when its random daily figures add up past 100%, which about one caller in a
+    hundred would have seen as a game that failed to start.
+    """
+    game = base / "xtrn" / "thirsty" / "game.ini"
+    if 'prog:GAMES:THIRSTY]' not in (base / "ctrl" / "xtrn.ini").read_text(encoding="latin-1"):
+        return
+    edit(game, lambda parts: put(parts, "", server="localhost", port="10088"))
+
+    def service(parts):
+        if not any(name(h) == "thirsty" for h, _ in parts):
+            parts.append(("[thirsty]", []))
+        put(parts, "thirsty", dir="../xtrn/thirsty/")
+    edit(base / "ctrl" / "json-service.ini", service)
+    patch(base / "xtrn" / "thirsty" / "demographics.js",
+          ("\t\t\tdemographics = makeDemographics();",
+           "\t\t\tfor(var tries = 0; tries < 50 && !(demographics = makeDemographics()); tries++);"))
 
 
 def guest(base):
@@ -274,6 +306,8 @@ def main(base, only=""):
     print("Installed screens and pages")
     terminal(base)
     doors(base)
+    saves(base)
+    local_scores(base)
     guest(base)
     print("Limited guests to reading")
 
