@@ -1,0 +1,16 @@
+# Copy to ~/.config/mainelan/config and run: chmod 600 ~/.config/mainelan/config
+# Names from ~/.ssh/config work here. Each needs key access with no password prompt.
+
+# The Unraid server that hosts the website and text services
+MAINELAN_HOST=root@unraid.example
+# A computer outside the network, for checking the public website
+MAINELAN_PROBE=user@outside.example
+# The BBS virtual machine. Leave it out if there is no BBS.
+BBS_HOST=user@bbs.example
+# I2P proxy and the eepsite's own address, for checking the I2P pages after a release
+MAINELAN_I2P_PROXY=http://unraid.example:4444
+MAINELAN_EEPSITE=example.b32.i2p
+
+# Optional. The gateway's pages: where the repository is, and its server if different.
+#RNS_APPS_DIR=/path/to/rns-apps
+#RNS_APPS_HOST=root@unraid.example

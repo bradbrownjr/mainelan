@@ -2,7 +2,7 @@
 
 The I2P edition builds the About, Reticulum, I2P, Community, Small Web and Status pages from the public Markdown in `website/content/`. Edit those guides once, then rebuild both editions. The homepage, directory, help page and navigation are specific to I2P. External references appear as text. Artwork and CSS are local.
 
-The combined publisher updates shared public content and preserves the live directory. Private listings enter the I2P directory during a separate build. The existing service monitor supplies the same five results across editions. Only MaineLAN’s own eepsite is checked.
+The combined publisher updates shared public content and preserves the live directory. Private listings enter the I2P directory during a separate build. The existing service monitor supplies the same results across editions. I2P itself isn’t checked.
 
 ## Private preview
 
@@ -20,6 +20,8 @@ python3 -m http.server 1314 --bind 127.0.0.1 --directory "$work/site"
 Open [the preview](http://127.0.0.1:1314/). The default directory is empty. Use only the empty version for public screenshots. Keep the input and generated edition outside Git and the public web root.
 
 ## Adding a listing
+
+Choose **Edit a directory** in `./publish.py`. It keeps a plain list in `~/.config/mainelan/eepsites.txt`, checks it, shows the change and saves the previous page before publishing. The rest of this section covers building the page by hand.
 
 With the operator’s agreement, store a JSON array in a private file. Each entry has three nonempty strings named `name`, `host` and `description`. Use a bare I2P hostname without a scheme, port or path. Check ownership and the address manually before adding an entry. The builder checks syntax only and makes no network requests.
 
