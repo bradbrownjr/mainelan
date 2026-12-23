@@ -75,6 +75,8 @@ Working in the trial:
 - [x] Serve the browser terminal from the BBS, so its pages load nothing from outside sites.
 - [x] Keep the BBS and its DOS games from connecting to anything outside the VM.
 - [x] Run a real DOS game. Barren Realms Elite starts, saves, turns away a second caller and recovers from a dropped call.
+- [x] Add LORD.ts beside the first Legend of the Red Dragon, with The Grab Bag and Pickle's Magic Garden converted for it.
+- [ ] Choose which Legend of the Red Dragon to keep.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
 Before it opens to the public:

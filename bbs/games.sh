@@ -6,7 +6,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 xtrn=/sbbs/repo/xtrn
 
 door() {
-    sudo -u sbbs /sbbs/exec/jsexec -n -c /sbbs/ctrl install-xtrn.js "../xtrn/$1" -auto
+    sudo -u sbbs /sbbs/exec/jsexec -n -c /sbbs/ctrl install-xtrn.js "../xtrn/$1" -auto </dev/null
 }
 
 # Both come with Synchronet. Thirstyville keeps its scores on this BBS, not the author's.

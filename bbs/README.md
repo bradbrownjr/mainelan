@@ -24,6 +24,8 @@ sudo -u sbbs env HOME=/sbbs/ctrl TERM=xterm /usr/libexec/dosemu2/dosemu2.bin -q 
 
 Press Enter to confirm, then Escape to accept the rules. One caller can play at a time. A caller who quits keeps their turns, but one who hangs up loses the turns from that visit and can play them again.
 
+`lordts.sh` adds [LORD.ts](https://github.com/talisto/LORD.ts) as a second Legend of the Red Dragon, on trial beside the first. It has more places to visit, plus The Grab Bag and Pickle's Magic Garden from the `igm` folder in the sibling rns-lord repository. The two games keep separate players. Copy that folder and `bbs/` to the VM, stop the BBS and run `bash lordts.sh /path/to/igm` as root. The program goes in `/opt/lordts`, which the BBS can't change and `backup.sh` skips. Its players are in `/sbbs/data/lordts`, which is backed up. Run it again to update the program or put it back.
+
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
 The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
