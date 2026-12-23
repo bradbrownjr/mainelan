@@ -81,9 +81,9 @@ Working in the trial:
 
 Before it opens to the public:
 
-- [ ] Review how DOS games are contained inside the VM.
-- [ ] Restore a BBS backup to a clean VM, and run `install.sh` from start to finish.
-- [ ] Give the web pages the MaineLAN look and wording.
+- [x] Run each DOS game in a sandbox where it can reach only its own folder and the caller's node folder.
+- [x] Restore a BBS backup to a clean VM built with `install.sh`, and restart it.
+- [x] Give the web pages the MaineLAN look and wording.
 - [ ] Explain where public posts appear before members contribute.
 - [ ] Open the website over HTTPS and the terminal over SSH, and test both from outside.
 

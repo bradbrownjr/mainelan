@@ -1,0 +1,55 @@
+<?xjs
+	// Synchronet's js/common.js finds the login form, logout link and mail counts by these ids.
+	var member = user.number > 0 && user.alias !== settings.guest;
+	var here = String(page);
+	var alias = String(user.alias).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+	var files = Object.keys(file_area.dir).some(function (code) { return file_area.dir[code].can_access && file_area.dir[code].files > 0; });
+	function nav_item(file, label, extra) {
+		if (!getPagePath(file)) return;
+		write('<li><a href="./?page=' + file + (extra || '') + '"' + (here == file ? ' aria-current="page"' : '') + '>' + label + '</a></li>');
+	}
+?>
+<nav class="navbar navbar-default" aria-label="Main">
+	<div class="container">
+		<div class="navbar-header">
+			<button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+				<span class="sr-only">Menu</span>
+				<span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
+			</button>
+			<a class="navbar-brand" href="./"><img src="./images/mark.svg" width="46" height="46" alt="">MaineLAN</a>
+		</div>
+		<div id="navbar" class="collapse navbar-collapse">
+			<ul class="nav navbar-nav">
+				<?xjs
+					nav_item('000-home.xjs', 'Terminal');
+					nav_item('001-forum.ssjs', 'Boards', '&amp;group=0');
+					if (files) nav_item('002-files.xjs', 'Files');
+					if (member) nav_item('003-games.xjs', 'Games');
+				?>
+				<li><a href="https://mainelan.net/">Website</a></li>
+			</ul>
+			<ul class="nav navbar-nav navbar-right">
+				<li class="dropdown">
+				<?xjs if (!member) { ?>
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Log in <span class="caret"></span></a>
+					<div id="login-form" class="dropdown-menu" style="padding:15px 15px 0">
+						<form id="form-login">
+							<label for="input-username">Name</label>
+							<input id="input-username" type="text" class="dropdown form-control" autocomplete="username">
+							<label for="input-password">Password</label>
+							<input id="input-password" type="password" class="dropdown form-control" autocomplete="current-password">
+							<input id="button-login" class="dropdown btn btn-primary" type="submit" value="Log in">
+						</form>
+					</div>
+				<?xjs } else { ?>
+					<a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false"><?xjs write(alias); ?> <span class="badge scanned" title="Unread mail" id="badge-unread-mail"></span> <span class="caret"></span></a>
+					<ul class="dropdown-menu">
+						<li><a href="./?page=000-mail.xjs">Mail <span class="badge scanned" title="Unread mail" id="badge-unread-mail-inner"></span></a></li>
+						<li><a id="button-logout" href="#">Log out</a></li>
+					</ul>
+				<?xjs } ?>
+				</li>
+			</ul>
+		</div>
+	</div>
+</nav>

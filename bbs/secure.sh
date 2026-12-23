@@ -2,6 +2,7 @@
 # Host the browser terminal on the BBS and limit what the VM can connect to. Run as root in the VM.
 # install.sh runs this. It can be run again. Then run configure.py, which points the pages here.
 set -euo pipefail
+DEBIAN_FRONTEND=noninteractive apt-get install -y -q bubblewrap nftables >/dev/null
 
 # fTelnet, unmodified: https://github.com/rickparrish/fTelnet (AGPL-3.0)
 FTELNET=5eb2c5183ab7c7768269a7d3fc8a66a634570289
@@ -15,6 +16,9 @@ install -d "$web"
 cp -r "$tmp"/release/{ftelnet.css,ftelnet.norip.noxfer.min.js,fonts,keyboard} "$tmp/LICENSE" "$web/"
 chown -R root:root "$web"
 chmod -R u=rwX,go=rX "$web"
+
+# DOS games run in a sandbox that shows them only their own folder. configure.py turns it on.
+install -D -o root -g root -m 755 "$(dirname "$0")/dosjail.sh" /opt/mainelan/dosjail.sh
 
 # The BBS and the DOS games it starts run as sbbs, which can answer callers but call nobody.
 # The rest of the VM can reach the Internet for updates, and only DNS on private networks.

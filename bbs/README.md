@@ -2,14 +2,16 @@
 
 A Synchronet v3.21e BBS in its own Debian 13 VM. It is on trial and not open to the public.
 
-1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors, then runs `secure.sh`. That installs the browser terminal ([fTelnet](https://github.com/rickparrish/fTelnet), AGPL-3.0, unmodified) and the VM's firewall.
+1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors, then runs `secure.sh`. That installs the browser terminal ([fTelnet](https://github.com/rickparrish/fTelnet), AGPL-3.0, unmodified), the DOS sandbox and the VM's firewall.
 2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It keeps a `.stock` copy of each file it changes and can be run again.
-3. `update.sh` sends the current screens and pages to the BBS while it is running. Run it after changing a screen, a guide or a story.
-4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives.
+3. `update.sh` sends the current screens, pages and web files to the BBS while it is running. Run it after changing a screen, a guide, a story or anything in `web/`.
+4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives. `restore.sh` puts one on a new VM.
 
 In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet. The screens go in `/sbbs/mods/text`, which Synchronet reads before its own.
 
 **G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
+
+`web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. The side column is off because it lists recent visitors.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
@@ -34,10 +36,19 @@ After installing Trade Wars 2, run `configure.py` again, which fixes two faults 
 
 The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 
+DOS games also run inside `dosjail.sh`, a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. Each game sees its own folder and the caller's node folder. The drives for Synchronet's settings, user data and programs are empty, and there is no network. `secure.sh` installs it in `/opt/mainelan`, where the BBS can't change it.
+
 Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs/idle.sh`. It says who is on, or that the last caller's games may not be saved yet. The backup runs it by itself and won't stop the BBS under a caller.
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
 SSH, the website and the browser terminal are on. Telnet and rlogin listen inside the VM only, for the browser terminal. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
 
-`install.sh` collects the steps run during the trial. It has not been run start to finish on a clean VM.
+## Restore
+
+The backup holds the settings, members, messages, files and games in progress. It leaves out the programs, which `install.sh` and the game scripts build again.
+
+1. Make a Debian 13 VM with a sudo user for you and a user named `sbbs`. Turn the old VM off if the new one takes over its address.
+2. Copy `bbs/` to it and run `sudo bash bbs/install.sh`. It compiles Synchronet, which takes about 20 minutes.
+3. From here, run `bbs/restore.sh bradb@new-vm bbs-DATE.tar.gz.age`. It needs the recovery key and the rns-lord repository beside this one.
+4. Set `BBS_HOST` to the new VM in `~/.config/mainelan/config` and run `bbs/update.sh`.

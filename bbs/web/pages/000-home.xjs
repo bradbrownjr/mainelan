@@ -1,0 +1,33 @@
+<!--Terminal-->
+<h1>MaineLAN BBS</h1>
+<p class="intro">Message boards, chat and games on a bulletin board like the ones we used to dial into. Press Connect, then type <strong>New</strong> to join or <strong>Guest</strong> to look around.</p>
+<?xjs
+	load(settings.web_lib + 'ftelnet.js');
+	load('ftelnethelper.js');
+?>
+<style>.fTelnetStatusBar { display: none }</style>
+<div id="fTelnetContainer" class="fTelnetContainer"></div>
+<button id="ftelnet-connect" class="btn btn-primary">Connect</button>
+<p>Members can also log in at the top of the page to read and post without the terminal.</p>
+<script id="fTelnetScript" src="<?xjs write(get_url()); ?>"></script>
+<script>
+	window.addEventListener('load', function () {
+		var Options = new fTelnetOptions();
+		Options.BareLFtoCRLF = false;
+		Options.SendLocation = false; // It would ask another site for the visitor's address.
+		Options.BitsPerSecond = 57600;
+		Options.ConnectionType = 'telnet';
+		Options.Emulation = 'ansi-bbs';
+		Options.Enter = '\r';
+		Options.Font = 'CP437';
+		Options.ForceWss = false;
+		Options.Hostname = <?xjs write(JSON.stringify(String(http_request.vhost)).replace(/</g, '\\u003c')); ?>;
+		Options.LocalEcho = false;
+		Options.Port = location.protocol == 'https:' ? <?xjs write(settings.wssp || GetWebSocketServicePort(true)); ?> : <?xjs write(settings.wsp || GetWebSocketServicePort()); ?>;
+		Options.ScreenColumns = 80;
+		Options.ScreenRows = 25;
+		Options.SplashScreen = '<?xjs write(get_splash()); ?>';
+		var terminal = new fTelnetClient('fTelnetContainer', Options);
+		document.getElementById('ftelnet-connect').addEventListener('click', function () { terminal.Connect(); });
+	});
+</script>

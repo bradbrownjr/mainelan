@@ -2,7 +2,7 @@
 """Apply MaineLAN's settings to a fresh Synchronet v3.21e install.
 
 Run as the sbbs user with the BBS stopped: python3 configure.py /sbbs
-With --screens it installs only the screens and pages, and the BBS can stay up.
+With --screens it installs only the screens, pages and web files, and the BBS can stay up.
 Option names: wiki.synchro.net/config:sbbs.ini and the stock ctrl/*.ini files.
 """
 from pathlib import Path
@@ -168,6 +168,9 @@ def modopts_ini(parts):
         guest_referral="false")
     put(parts, "login", email_passwords="false")
     put(parts, "newuser", survey="false")
+    # No side column: it lists recent visitors.
+    put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans",
+        xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
     # The BBS works out the terminal by itself, so skip those questions.
     if not any(name(h) == "logon:guest_prompts" for h, _ in parts):
         parts.append(("[logon:guest_prompts]", []))
@@ -260,6 +263,22 @@ def terminal(base):
         patch(web / "pages" / page, (line, f"{line}{indent}Options.SendLocation = false;\n"))
 
 
+def web(base):
+    """Give the web pages MaineLAN's look. Synchronet reads webv4/mods and custom.css before its own."""
+    here, webv4 = Path(__file__).resolve().parent / "web", base / "webv4"
+    for file in (*here.glob("pages/*.xjs"), *here.glob("components/*.xjs")):
+        target = webv4 / "mods" / file.relative_to(here)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(file, target)
+    shutil.copyfile(here / "custom.css", webv4 / "root/css/custom.css")
+    shutil.copyfile(here / "mark.svg", webv4 / "root/images/mark.svg")
+    # The browser terminal shows the login screen's map until the caller connects.
+    screen = (here.parent / "screens/answer.txt").read_text(encoding="utf-8")
+    codes = {"n": "0", "h": "1", "g": "32", "c": "36", "w": "37"}
+    screen = re.sub(r"\{([a-z])\}", lambda m: f"\x1b[{codes[m[1]]}m", re.sub(r"@[A-Z]+@", "", screen))
+    (base / "text" / "mainelan.ans").write_bytes(screen.strip("\n").replace("\n", "\r\n").encode("cp437"))
+
+
 def doors(base):
     """Hide DOS start-up messages from callers. dosemu_boot.log in the node's folder has them.
 
@@ -268,7 +287,8 @@ def doors(base):
     and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
     """
     patch(base / "exec" / "dosemu.ini",
-          ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"))
+          ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"),
+          (" $DOSEMUBIN -q", " /opt/mainelan/dosjail.sh $CTRLDIR $NODEDIR $DOSEMUBIN -q"))
     patch(base / "xtrn" / "tw2" / "maint.js",
           ("var allplayers=db.read(Settings.DB,'players');",
            "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
@@ -315,12 +335,14 @@ def main(base, only=""):
     if only == "--screens":  # Safe while the BBS is running.
         screens(base)
         pages(base)
+        web(base)
         print("Installed screens and pages")
         return
     ctrl = base / "ctrl"
     lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
-                         ("msgs.ini", msgs_ini), ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
+                         ("msgs.ini", msgs_ini),
+                         ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
                          ("modopts.ini", modopts_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
@@ -328,6 +350,7 @@ def main(base, only=""):
     pages(base)
     print("Installed screens and pages")
     terminal(base)
+    web(base)
     doors(base)
     local_scores(base)
     guest(base)
