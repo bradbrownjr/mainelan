@@ -101,7 +101,7 @@ def validate(site):
     require("MaineLAN" in (site / "index.html").read_text(), "Missing homepage")
     if site != LEGACY:
         template = (site.parent / "status-template").read_text()
-        for marker in ["Awaiting first check", "Web check pending", "Gateway check pending"]:
+        for marker in ["Awaiting first check", "Gateway check pending"]:
             require(template.count(marker) == 1, "Missing status marker " + marker)
 
 

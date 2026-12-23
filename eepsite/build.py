@@ -91,8 +91,10 @@ def shared_page(page):
         content += (HERE / "bridgton.html").read_text()
     if page == "status":
         checks = (WEB / "layouts/partials/status.html").read_text()
+        # The website leaves itself out, since nobody can read its status page while it is down.
         content += checks.replace('href="/reticulum/"', 'href="reticulum.html"').replace(
-            "<dt>Website</dt>", "<dt>Public website</dt>")
+            '<dl class="checks">', '<dl class="checks">\n  <dt>Public website</dt><dd>Web check pending</dd>').replace(
+            "<p>From MaineLAN", "<p>A computer outside our network opens the public website. From MaineLAN")
     title = escape(meta["title"])
     if page == "_index":
         return title, content.strip()
