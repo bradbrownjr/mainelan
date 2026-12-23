@@ -2,7 +2,7 @@
 
 A Synchronet v3.21e BBS in its own Debian 13 VM. It is on trial and not open to the public.
 
-1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors.
+1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors, then runs `secure.sh`. That installs the browser terminal ([fTelnet](https://github.com/rickparrish/fTelnet), AGPL-3.0, unmodified) and the VM's firewall.
 2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It keeps a `.stock` copy of each file it changes and can be run again.
 3. `update.sh` sends the current screens and pages to the BBS while it is running. Run it after changing a screen, a guide or a story.
 4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives.
@@ -16,6 +16,8 @@ Every caller reaches the BBS login prompt, where they enter a name, `New` or `Gu
 Doors are added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. Legend of the Red Dragon, Trade Wars 2, Minesweeper and HAM Test are installed.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
+
+The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 

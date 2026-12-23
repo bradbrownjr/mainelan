@@ -194,26 +194,51 @@ def lines(base):
             shutil.copyfile(base / "node1/node.ini", folder / "node.ini")
 
 
+def patch(path, *changes):
+    """Replace exact text in one of Synchronet's own files, keeping a .stock copy."""
+    if not path.exists():
+        return
+    text = fixed = path.read_text(encoding="latin-1")
+    for old, new in changes:
+        if new in fixed:
+            continue
+        if fixed.count(old) != 1:
+            raise SystemExit(f"{path} has changed. Check whether it still needs this fix.")
+        fixed = fixed.replace(old, new)
+    if fixed != text:
+        backup = path.with_suffix(path.suffix + ".stock")
+        if not backup.exists():
+            shutil.copy2(path, backup)
+        path.write_text(fixed, encoding="latin-1")
+
+
+def terminal(base):
+    """Load the browser terminal from the copy secure.sh installed.
+
+    Stock pages load it from ftelnet.ca, including the games page, which holds the member's
+    password. The home page also has each visitor's browser ask wtfismyip.com for its address.
+    """
+    web = base / "webv4"
+    if not (web / "root/ftelnet/ftelnet.norip.noxfer.min.js").exists():
+        raise SystemExit("Run secure.sh first, which installs the browser terminal.")
+    patch(web / "lib/ftelnet.js",
+          ("function get_url() {\n",
+           "function get_url() {\n    return './ftelnet/ftelnet.norip.noxfer.min.js?v=5eb2c51';\n"))
+    for page, indent in (("000-home.xjs", "\t\t\t\t"), ("003-games.xjs", "\t\t")):
+        line = f"{indent}Options.BareLFtoCRLF = false;\n"
+        patch(web / "pages" / page, (line, f"{line}{indent}Options.SendLocation = false;\n"))
+
+
 def doors(base):
     """Fix the daily upkeep in Trade Wars 2, which stops partway in v3.21e.
 
     The database never answers a read without a lock, so the day's first player waited 30 seconds
     and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
     """
-    path = base / "xtrn" / "tw2" / "maint.js"
-    if not path.exists():
-        return
-    text = path.read_text(encoding="latin-1")
-    fixed = text
-    for old, new in (("var allplayers=db.read(Settings.DB,'players');",
-                      "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
-                     ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);")):
-        if new not in fixed and fixed.count(old) != 1:
-            raise SystemExit("Trade Wars 2 has changed. Check whether it still needs the fixes in doors().")
-        fixed = fixed.replace(old, new)
-    if fixed != text:
-        shutil.copy2(path, path.with_suffix(".js.stock"))
-        path.write_text(fixed, encoding="latin-1")
+    patch(base / "xtrn" / "tw2" / "maint.js",
+          ("var allplayers=db.read(Settings.DB,'players');",
+           "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
+          ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);"))
 
 
 def guest(base):
@@ -247,6 +272,7 @@ def main(base, only=""):
     screens(base)
     pages(base)
     print("Installed screens and pages")
+    terminal(base)
     doors(base)
     guest(base)
     print("Limited guests to reading")

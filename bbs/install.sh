@@ -34,3 +34,4 @@ for file in dosemu.ini external.bat; do
 done
 sudo -u sbbs curl -fsSL $RAW/$DOS/ctrl/dosemu.conf -o /sbbs/ctrl/dosemu.conf
 systemctl daemon-reload
+"$(dirname "$0")/secure.sh"

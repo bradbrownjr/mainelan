@@ -72,11 +72,12 @@ Working in the trial:
 - [x] Hold eight calls at once, and sign back in after a dropped call, including one dropped during a game.
 - [x] Let guests read the boards. Refuse their posts, mail and games.
 - [x] Set up Trade Wars 2 and fix its daily upkeep.
+- [x] Serve the browser terminal from the BBS, so its pages load nothing from outside sites.
+- [x] Keep the BBS and its DOS games from connecting to anything outside the VM.
 
 Before it opens to the public:
 
-- [ ] Serve the browser terminal from the BBS. It now loads from an outside site, on a page that also holds the member's password.
-- [ ] Limit what the VM can connect to, then review how DOS games are contained.
+- [ ] Review how DOS games are contained inside the VM.
 - [ ] Choose the first DOS game and play it through.
 - [ ] Restore a BBS backup to a clean VM, and run `install.sh` from start to finish.
 - [ ] Give the web pages the MaineLAN look and wording.
