@@ -42,6 +42,8 @@ The website is behind an HTTPS proxy, which must send the PROXY protocol header 
 
 The Games page only lists the games. Synchronet's own page logs in by writing the member's password into the page.
 
+The system password in `ctrl/main.ini` also locks the SSH host key. To change it, stop the BBS, change the password, move `ctrl/cryptlib.key` away and start the BBS, which makes a new key. Without that, SSH stays off. People who have connected before will see a warning that the key changed.
+
 Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs/idle.sh`. It says who is on, or that the last caller's games may not be saved yet. The backup runs it by itself and won't stop the BBS under a caller.
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
