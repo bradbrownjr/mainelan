@@ -95,7 +95,7 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 - [x] Publish the public guides, bulletin and status on Gophernicus. Verify the menu in a native client and the local edition over NomadNet.
 
 - [x] Decide between Gophernicus and [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js). Gophernicus stays. Synchronet's service shows anyone who is on and who called lately, and has no setting to leave that out.
-- [ ] Evaluate [NNTP, IRC, and Hotline](https://github.com/SynchronetBBS/sbbs/blob/master/ctrl/services.ini) individually. Verify reading, posting, and file permissions with real clients before enabling each service publicly.
+- [ ] Open the BBS services one at a time. Gopher, news, FTP, active users and quote of the day run on the home network. Finger, Hotline and IRC must stop showing members' addresses first.
 
 ### 6. I2P
 

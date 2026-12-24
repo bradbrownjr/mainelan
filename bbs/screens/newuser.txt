@@ -4,6 +4,9 @@
 Say hello on the Introductions board. Anyone can read the boards,
 including on the web, so leave out anything you want kept private.
 
+The BBS shows who is online, and lists each member's name, location
+and last call. A state or a made-up place is fine for your location.
+
 Be kind. Keep it legal. No spam.
 
 Next you'll choose a password. Use one you don't use anywhere else.

@@ -64,3 +64,5 @@ footer { border-top: double 4px; margin-top: 44px; padding: 22px 0; font-size: 1
   .navbar-default .navbar-brand { font-size: 27px; padding-right: 0 }
   .navbar-default .navbar-nav .open .dropdown-menu > li > a { color: var(--ink) }
 }
+.people { list-style: none; padding: 0; columns: 18em }
+.people li { break-inside: avoid; margin-bottom: 6px }

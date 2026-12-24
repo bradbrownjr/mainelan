@@ -12,7 +12,7 @@ In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet.
 
 **G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
 
-`web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. The side column is off because it lists recent visitors.
+`web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. Synchronet's side column is off. The home page lists who is online and the last ten members to call.
 
 `local/` holds this BBS's own patches to Synchronet. Git leaves it out, so keep a copy with the private operations notes. `configure.py` applies them and warns if there are none.
 
@@ -51,7 +51,9 @@ Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
-SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
+SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off, and no outside message network is connected.
+
+Gopher (port 7070), news (119 and 563 with TLS), FTP (21), active users (11) and quote of the day (17) run too, on trial. Only the home network can reach them until the firewall forwards their ports. Only the sysop can upload files. Finger, Hotline, IRC, instant messages and Internet mail are off.
 
 ## Updating
 

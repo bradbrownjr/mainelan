@@ -22,8 +22,10 @@ BOARDS = [
     ("NOTICES", "Notices", "SYSOP"),
 ]
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
-# Everything else in services.ini stays off.
-SERVICES = {"WS", "JSON"}
+# The rest are reachable at home. Outside callers get only what the firewall forwards.
+# Finger and Hotline stay off because they show each member's last IP address, and MSP because
+# strangers could send members messages.
+SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "QOTD"}
 # Scheduled jobs that keep this board tidy. The rest contact other systems.
 EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
@@ -116,7 +118,7 @@ def sbbs_ini(parts):
         TelnetInterface="127.0.0.1", RLoginInterface="127.0.0.1",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
     put(parts, "Mail", AutoStart="false")
-    put(parts, "FTP", AutoStart="false")
+    put(parts, "FTP", AutoStart="true", PasvPortLow="30000", PasvPortHigh="30019", MaxConcurrentConnections="3")
     # The proxy in front says who each visitor is, so wrong passwords count against that visitor only.
     put(parts, "Web", Options="NO_CGI | NO_HOST_LOOKUP | HAPROXY_PROTO",
         TrustedProxies=proxies(), MaxConcurrentConnections="30")  # A browser opens many at once through the proxy.
@@ -126,6 +128,7 @@ def services_ini(parts):
     for head, _ in parts:
         if name(head):
             put(parts, name(head), Enabled="true" if name(head) in SERVICES else "false")
+    put(parts, "Gopher", Port="7070")  # MaineLAN's Gopher pages already have port 70 outside.
 
 
 def msgs_ini(parts):
@@ -134,6 +137,7 @@ def msgs_ini(parts):
     group = next((h, b) for h, b in parts if name(h) == "grp:Local")
     put(parts, "grp:Local", description="MaineLAN")
     put(kept, "qwk", default_tagline="MaineLAN")
+    put(kept, "Internet", addr="bbs.mainelan.net")
     subs = []
     for number, (code, short, post) in enumerate(BOARDS):
         row = [(f"[sub:Local:{code}]", list(model))]
@@ -141,6 +145,13 @@ def msgs_ini(parts):
             qwk_name=short[:10], post_ars=post, ptridx=number)
         subs += row
     return kept + [group] + subs
+
+
+def file_ini(parts):
+    # Only the sysop adds files. Anyone can download them.
+    for head, _ in parts:
+        if name(head).startswith("dir:"):
+            put(parts, name(head), upload_ars="SYSOP")
 
 
 def adventures(parts, folder):
@@ -186,9 +197,13 @@ def modopts_ini(parts):
         guest_referral="false")
     put(parts, "login", email_passwords="false")
     put(parts, "newuser", survey="false")
-    # No side column: it lists recent visitors.
+    # No side column. The home page has its own list of who is online and who called.
     put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans", wssp="443",
         xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
+    # The active user list leaves out ages, genders and real names.
+    if not any(name(h) == "fingerservice" for h, _ in parts):
+        parts.append(("[fingerservice]", []))
+    put(parts, "fingerservice", include_age="false", include_gender="false", include_real_name="false")
     # The BBS works out the terminal by itself, so skip those questions.
     if not any(name(h) == "logon:guest_prompts" for h, _ in parts):
         parts.append(("[logon:guest_prompts]", []))
@@ -379,11 +394,11 @@ def local_scores(base):
 def guest(base):
     """Guests read the boards. Games need an account, since all guests would share one player.
 
-    E stops mail to members and S stops mail to the sysop.
+    E stops mail to members and S stops mail to the sysop. U stops uploads, which FTP allows otherwise.
     """
     script = """load("userdefs.js"); var u = new User(system.matchuser("guest"));
         if (u.number) {
-            u.security.restrictions |= UFLAG_X | UFLAG_E | UFLAG_S;
+            u.security.restrictions |= UFLAG_X | UFLAG_E | UFLAG_S | UFLAG_U;
             u.settings |= USER_AUTOTERM | USER_SWAP_DELETE;
         }"""
     subprocess.run([base / "exec" / "jsexec", "-n", "-c", base / "ctrl", "-r", script], check=True,
@@ -401,7 +416,7 @@ def main(base, only=""):
     ctrl = base / "ctrl"
     lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
-                         ("msgs.ini", msgs_ini),
+                         ("msgs.ini", msgs_ini), ("file.ini", file_ini),
                          ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
                          ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini)):
         edit(ctrl / file, change)

@@ -10,6 +10,46 @@
 <button id="ftelnet-connect" class="btn btn-primary">Connect</button>
 <p>Members can also log in at the top of the page to read and post without the terminal.</p>
 <p>To call in from your own terminal program, use SSH: <code>ssh -p 1978 bbs.mainelan.net</code>. The port is the year the first BBS opened.</p>
+<?xjs
+	// Who's here and who called lately. Names and locations are what members typed, so encode them.
+	(function () {
+		load('sbbsdefs.js');
+		load('nodedefs.js');
+		var presence = load({}, 'presence_lib.js');
+		var safe = function (text) { return html_encode(strip_ctrl(String(text)), false, false, false, false); };
+		var rows = function (title, list) {
+			if (!list.length) return;
+			write('<h2>' + title + '</h2><ul class="people">');
+			list.forEach(function (item) {
+				write('<li><strong>' + safe(item[0]) + '</strong>' + (item[1] ? ' <span>' + safe(item[1]) + '</span>' : '') + '</li>');
+			});
+			write('</ul>');
+		};
+
+		var here = [];
+		system.node_list.forEach(function (node) {
+			if (node.status !== NODE_INUSE || (node.misc & NODE_ANON)) return;
+			var doing = node.activity || (node.action === NODE_XTRN ? 'playing ' + presence.xtrn_name(node.aux) : format(NodeAction[node.action], node.aux));
+			here.push([system.username(node.useron), doing]);
+		});
+		presence.web_users().forEach(function (person) {
+			if (person.name !== settings.guest) here.push([person.name, 'on the web']);
+		});
+		rows('Online now', here);
+
+		var callers = [], person = new User;
+		for (var number = 1; number <= system.lastuser; number++) {
+			person.number = number;
+			if (person.settings & (USER_DELETED | USER_INACTIVE | USER_QUIET)) continue;
+			if (!person.stats.total_logons || person.alias === settings.guest) continue;
+			callers.push([person.alias, person.location, person.stats.laston_date]);
+		}
+		callers.sort(function (a, b) { return b[2] - a[2]; });
+		rows('Recent callers', callers.slice(0, 10).map(function (who) {
+			return [who[0], (who[1] ? who[1] + ', ' : '') + strftime('%B %d', who[2]).replace(' 0', ' ')];
+		}));
+	})();
+?>
 <script id="fTelnetScript" src="<?xjs write(get_url()); ?>"></script>
 <script>
 	window.addEventListener('load', function () {
