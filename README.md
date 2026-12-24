@@ -8,7 +8,7 @@ MaineLAN helps people find one another across independent networks. It is run by
 
 - **[mainelan.net](https://mainelan.net)** has connection guides and [service status](https://mainelan.net/status/).
 - **MaineLAN Gateway** connects Reticulum clients to NomadNet pages and message boards.
-- **MaineLAN BBS** will use Synchronet for discussions, file libraries, chat, and door games. A web forum and traditional terminal access will give people different ways to join the same conversations.
+- **[MaineLAN BBS](https://bbs.mainelan.net/)** runs Synchronet, with discussions, chat and door games. Callers on the web and over SSH (`ssh -p 1978 bbs.mainelan.net`) join the same conversations.
 - **The [MaineLAN eepsite](eepsite/)** is live. [Open it with an I2P browser](https://mainelan.net/i2p/). See the [desktop](previews/eep1440.jpg) and [mobile](previews/eep390.jpg) designs.
 - The [Gemini edition](gemini/) is live at `gemini://gemini.mainelan.net/` with public guides and bulletins.
 - The [Gopher edition](gopher/) is live at `gopher://gopher.mainelan.net/`. In NomadNet, choose **GOPHER** and then **MaineLAN**.
