@@ -70,6 +70,7 @@ switch() {
     systemctl start sbbs
     trap - ERR
     echo "Carried over $(wc -l < "$before/carried") files. The old version is in $before."
+    echo "Now go through synchronet-concerns.md in the private operations notes."
 }
 
 back() {

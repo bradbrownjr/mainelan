@@ -267,7 +267,7 @@ def lines(base):
 
 
 def patch(path, *changes):
-    """Replace exact text in one of Synchronet's own files, keeping a .stock copy."""
+    """Replace exact text in a settings file, keeping a .stock copy. Synchronet's code stays as it came."""
     if not path.exists():
         return
     text = fixed = path.read_text(encoding="latin-1")
@@ -285,26 +285,6 @@ def patch(path, *changes):
         path.write_text(fixed, encoding="latin-1", newline=ending)
 
 
-def terminal(base):
-    """Load the browser terminal from the copy secure.sh installed.
-
-    Stock pages load it from ftelnet.ca, including the games page, which holds the member's
-    password. The home page also has each visitor's browser ask wtfismyip.com for its address.
-    """
-    web = base / "webv4"
-    if not (web / "root/ftelnet/ftelnet.norip.noxfer.min.js").exists():
-        raise SystemExit("Run secure.sh first, which installs the browser terminal.")
-    patch(web / "lib/ftelnet.js",
-          ("function get_url() {\n",
-           "function get_url() {\n    return './ftelnet/ftelnet.norip.noxfer.min.js?v=5eb2c51';\n"))
-    # Send the login cookie over HTTPS only.
-    patch(web / "lib/auth.js",
-          ("\t\t\t'/'\n\t\t);\n\t\tsetSessionValue", "\t\t\t'/',\n\t\t\ttrue\n\t\t);\n\t\tsetSessionValue"))
-    for page, indent in (("000-home.xjs", "\t\t\t\t"), ("003-games.xjs", "\t\t")):
-        line = f"{indent}Options.BareLFtoCRLF = false;\n"
-        patch(web / "pages" / page, (line, f"{line}{indent}Options.SendLocation = false;\n"))
-
-
 def block_list(base):
     # The stock block list has no line break at the end, which would hide the first blocked address.
     blocked = base / "text/ip.can"
@@ -319,23 +299,6 @@ def drop_old_fixes(base):
     exempt = base / "ctrl/ipfilter_exempt.cfg"
     if exempt.with_suffix(".cfg.stock").exists():
         exempt.with_suffix(".cfg.stock").replace(exempt)
-
-
-def local_fixes(base):
-    """Apply the patches in local/, which Git leaves out, to Synchronet's own files."""
-    patches = sorted((Path(__file__).resolve().parent / "local").glob("*.patch"))
-    if not patches:
-        print("WARNING: bbs/local has no patches to apply.")
-    for file in patches:
-        root = (base / "webv4").resolve().parent  # patch won't go through the links in /sbbs.
-        run = ["patch", "-p1", "--binary", "-sf", "-r", "-", "--no-backup-if-mismatch", "-d", root, "-i", file]
-        if subprocess.run([*run, "-R", "--dry-run"], capture_output=True).returncode == 0:
-            continue  # Already in place.
-        if subprocess.run([*run, "--dry-run"], capture_output=True).returncode:
-            raise SystemExit(f"{file.name} doesn't fit this version. Check whether it's still needed.")
-        for name in re.findall(r"^\+\+\+ b/(\S+)", file.read_text(encoding="latin-1"), re.M):
-            shutil.copy2(root / name, root / (name + ".stock"))
-        subprocess.run(run, check=True)
 
 
 def web(base):
@@ -355,27 +318,17 @@ def web(base):
 
 
 def doors(base):
-    """Hide DOS start-up messages from callers. dosemu_boot.log in the node's folder has them.
+    """Start DOS games in the sandbox, and hide their start-up messages from callers.
 
-    Also fix the daily upkeep in Trade Wars 2, which stops partway in v3.21e.
-    The database never answers a read without a lock, so the day's first player waited 30 seconds
-    and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
+    dosemu_boot.log in the node's folder has the messages.
     """
     patch(base / "ctrl" / "dosemu.ini",
           ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"),
           (" $DOSEMUBIN -q", " /opt/mainelan/dosjail.sh $CTRLDIR $NODEDIR $DOSEMUBIN -q"))
-    patch(base / "xtrn" / "tw2" / "maint.js",
-          ("var allplayers=db.read(Settings.DB,'players');",
-           "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
-          ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);"))
 
 
 def local_scores(base):
-    """Keep Thirstyville on this BBS. Its installer shares scores with the author's by default.
-
-    Also try again when its random daily figures add up past 100%, which about one caller in a
-    hundred would have seen as a game that failed to start.
-    """
+    """Keep Thirstyville on this BBS. Its installer shares scores with the author's by default."""
     game = base / "xtrn" / "thirsty" / "game.ini"
     if 'prog:GAMES:THIRSTY]' not in (base / "ctrl" / "xtrn.ini").read_text(encoding="latin-1"):
         return
@@ -386,9 +339,6 @@ def local_scores(base):
             parts.append(("[thirsty]", []))
         put(parts, "thirsty", dir="../xtrn/thirsty/")
     edit(base / "ctrl" / "json-service.ini", service)
-    patch(base / "xtrn" / "thirsty" / "demographics.js",
-          ("\t\t\tdemographics = makeDemographics();",
-           "\t\t\tfor(var tries = 0; tries < 50 && !(demographics = makeDemographics()); tries++);"))
 
 
 def guest(base):
@@ -424,10 +374,8 @@ def main(base, only=""):
     screens(base)
     pages(base)
     print("Installed screens and pages")
-    terminal(base)
     drop_old_fixes(base)
     block_list(base)
-    local_fixes(base)
     web(base)
     doors(base)
     local_scores(base)

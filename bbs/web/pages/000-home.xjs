@@ -50,7 +50,7 @@
 		}));
 	})();
 ?>
-<script id="fTelnetScript" src="<?xjs write(get_url()); ?>"></script>
+<script id="fTelnetScript" src="./ftelnet/ftelnet.norip.noxfer.min.js?v=5eb2c51"></script>
 <script>
 	window.addEventListener('load', function () {
 		var Options = new fTelnetOptions();

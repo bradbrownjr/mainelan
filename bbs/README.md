@@ -14,7 +14,7 @@ In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet.
 
 `web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. Synchronet's side column is off. The home page lists who is online and the last ten members to call.
 
-`local/` holds this BBS's own patches to Synchronet. Git leaves it out, so keep a copy with the private operations notes. `configure.py` applies them and warns if there are none.
+Synchronet's own code stays as it came. Everything here is settings, content or files in its override folders, so an upgrade has nothing to redo. Offer code fixes to Synchronet instead of keeping them here.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
@@ -35,7 +35,7 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
-After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
+After installing Trade Wars 2, run `configure.py` again, start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
 The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 
@@ -53,7 +53,7 @@ Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
 SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off, and no outside message network is connected.
 
-Gopher (port 7070), news (119 and 563 with TLS), FTP (21), active users (11) and quote of the day (17) run too, on trial. Only the home network can reach them until the firewall forwards their ports. Only the sysop can upload files. Finger, Hotline, IRC, instant messages and Internet mail are off.
+Gopher (port 7070), news (119 and 563 with TLS), FTP (21), active users (11) and quote of the day (17) run too, and the firewall forwards their ports, plus 30000 to 30019 for FTP transfers. Only the sysop can upload files. Finger, Hotline, IRC, instant messages and Internet mail are off.
 
 ## Updating
 
@@ -66,7 +66,7 @@ bash bbs/upgrade.sh switch   # stops the BBS briefly, once nobody is on
 
 Take a backup before `switch`. If something is wrong afterward, `bash bbs/upgrade.sh back` returns to the version before, but loses anything callers did since. Remove `/sbbs-before` once you're happy with the new one.
 
-`configure.py` changes a few of Synchronet's own files. It stops if a new version has changed the lines it needs, so check whether the fix is still wanted. `STALE.md` lists the ones to remove.
+After each upgrade, go through `synchronet-concerns.md` in the private operations notes. Mark what the new version fixed, and add any new flaw or data leak found in it. `configure.py` stops if a settings file has changed in a way it doesn't expect.
 
 ## Restore
 
