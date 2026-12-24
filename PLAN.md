@@ -41,7 +41,7 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 ### 1. Foundation
 
 - [x] Establish the public repository, purpose, and directory privacy rules.
-- [ ] Adapt the Lakeside Maine pine, house, and water mark for ASCII, ANSI, RIP, and Micron.
+- [x] Adapt the Lakeside Maine artwork for ASCII, ANSI and Micron. RIP is a later extra for the BBS.
 - [x] Document build and deployment procedures for maintainers and shared assistant skills. Keep machine-specific settings local.
 - [x] Automate validated releases and rollback. Monitor the public website and MaineLAN’s own NomadNet home page every five minutes.
 
@@ -94,9 +94,7 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 
 - [x] Publish the public guides, bulletin and status on Gophernicus. Verify the menu in a native client and the local edition over NomadNet.
 
-- [ ] Test [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js) alongside Gophernicus on a separate test port. Try welcome text, guides, bulletins, public messages, and downloads in a Gopher client and the rns-apps browser.
-- [ ] Check direct requests as well as menu links. Exclude caller history, live user lists, private boards, and unnecessary system details from guest access.
-- [ ] Prefer Synchronet if it covers the menu and privacy requirements with maintainable changes. Keep Gophernicus if a curated document hierarchy needs it. Save the existing menu and verify rollback before moving port 70.
+- [x] Decide between Gophernicus and [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js). Gophernicus stays. Synchronet's service shows anyone who is on and who called lately, and has no setting to leave that out.
 - [ ] Evaluate [NNTP, IRC, and Hotline](https://github.com/SynchronetBBS/sbbs/blob/master/ctrl/services.ini) individually. Verify reading, posting, and file permissions with real clients before enabling each service publicly.
 
 ### 6. I2P
