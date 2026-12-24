@@ -15,6 +15,8 @@ Our [community guide](/community/) shows where to meet people and how to get inv
 
 Open [MaineLAN Gateway](/reticulum/) in NomadNet or MeshChat. Choose **MSG** to leave a message on the boards, or **ABOUT** for an address you can message directly over LXMF.
 
+Members of the [BBS](/community/) can write to Brad from its mail menu. Choose **F**, Write to the sysop.
+
 ## Privacy
 
 We publish directions to MaineLAN’s own services. Individual NomadNet and eepsite listings belong inside their respective networks. We use no analytics scripts or tracking cookies. Please leave private addresses, identities and connection logs out of public posts.

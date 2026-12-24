@@ -116,5 +116,5 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 
 - [x] Add Synchronet to the shared bulletin once the BBS is running.
 - [x] Test that taking the BBS offline leaves the independent services usable.
-- [ ] Say on the site that people can reach the operator through the BBS. Publish no email address.
+- [x] Say on the site that people can reach the operator through the BBS. Publish no email address.
 - [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.
