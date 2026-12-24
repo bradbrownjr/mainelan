@@ -44,9 +44,9 @@ Run `./deploy.sh --list` after a failure or an interrupted SSH session. Select t
 
 ## Monitoring
 
-The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage over HTTPS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. I2P has no check. Ours went out through the same router that hosts the eepsite, so it only tested itself, and its requests used up the tunnel’s daily limit for one caller. The website’s own status page leaves out the website check, since nobody can read that page while the site is down. The other editions show it.
+The development LXC runs a five-minute systemd user timer. The external probe fetches the public homepage and the BBS home page over HTTPS. It leaves SSH alone, since that call would look like someone on the BBS. An isolated Reticulum client on the LXC fetches only the gateway homepage without identifying. The gateway result measures local reachability. Gopher and Gemini checks load the local menu and capsule. I2P has no check. Ours went out through the same router that hosts the eepsite, so it only tested itself, and its requests used up the tunnel’s daily limit for one caller. The website’s own status page leaves out the website check, since nobody can read that page while the site is down. The other editions show it.
 
-Only the most recent timestamp and four states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
+Only the most recent timestamp and five states are stored in the release area. The monitor writes static HTML by atomic rename. A preview without the monitor displays pending values. Treat results older than 15 minutes as unknown. If the timestamp stops advancing, check the LXC, SSH connectivity and the user service first.
 
 ```sh
 systemctl --user list-timers 'mainelan*'
