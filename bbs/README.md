@@ -38,11 +38,15 @@ The BBS and its DOS games can answer callers but can't connect to anything outsi
 
 DOS games also run inside `dosjail.sh`, a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. Each game sees its own folder and the caller's node folder. The drives for Synchronet's settings, user data and programs are empty, and there is no network. `secure.sh` installs it in `/opt/mainelan`, where the BBS can't change it.
 
+The website is behind an HTTPS proxy, which must send the PROXY protocol header (version 2) to port 80 and pass `/terminal` to port 1123. The BBS drops web connections without that header. Ten wrong passwords block that caller's address for an hour, on the web, the browser terminal and SSH. Blocked addresses are in `/sbbs/text/ip.can`.
+
+The Games page only lists the games. Synchronet's own page logs in by writing the member's password into the page.
+
 Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs/idle.sh`. It says who is on, or that the last caller's games may not be saved yet. The backup runs it by itself and won't stop the BBS under a caller.
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
-SSH, the website and the browser terminal are on. Telnet and rlogin listen inside the VM only, for the browser terminal. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
+SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
 
 ## Restore
 

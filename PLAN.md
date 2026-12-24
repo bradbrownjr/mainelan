@@ -63,12 +63,12 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 ### 4. Synchronet community hub
 
-The BBS is in private trial on a Debian VM. [bbs/README.md](bbs/README.md) covers its setup.
+The BBS is open at [bbs.mainelan.net](https://bbs.mainelan.net/) and over SSH on port 1978. It runs on a Debian VM and hasn't been announced yet. [bbs/README.md](bbs/README.md) covers its setup.
 
 Working in the trial:
 
 - [x] Post on the web and reply over SSH.
-- [x] Use the browser terminal from the home page and the games page.
+- [x] Use the browser terminal from the home page.
 - [x] Hold eight calls at once, and sign back in after a dropped call, including one dropped during a game.
 - [x] Let guests read the boards. Refuse their posts, mail and games.
 - [x] Set up Trade Wars 2 and fix its daily upkeep.
@@ -79,13 +79,14 @@ Working in the trial:
 - [x] Add NetHack 5.0.1 and a Text Adventures section with Zork I, II and III. A dropped call saves a NetHack game.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
-Before it opens to the public:
+Opening to the public:
 
 - [x] Run each DOS game in a sandbox where it can reach only its own folder and the caller's node folder.
 - [x] Restore a BBS backup to a clean VM built with `install.sh`, and restart it.
 - [x] Give the web pages the MaineLAN look and wording.
-- [ ] Explain where public posts appear before members contribute.
-- [ ] Open the website over HTTPS and the terminal over SSH, and test both from outside.
+- [x] Explain where public posts appear before members contribute.
+- [x] Open the website over HTTPS and the terminal over SSH, and test both from outside.
+- [ ] Announce it on the website and add it to the status page.
 
 Later: RIP graphics, and legacy Telnet as a separate decision.
 

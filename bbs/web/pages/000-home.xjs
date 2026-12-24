@@ -9,6 +9,7 @@
 <div id="fTelnetContainer" class="fTelnetContainer"></div>
 <button id="ftelnet-connect" class="btn btn-primary">Connect</button>
 <p>Members can also log in at the top of the page to read and post without the terminal.</p>
+<p>To call in from your own terminal program, use SSH: <code>ssh -p 1978 bbs.mainelan.net</code>. The port is the year the first BBS opened.</p>
 <script id="fTelnetScript" src="<?xjs write(get_url()); ?>"></script>
 <script>
 	window.addEventListener('load', function () {
@@ -24,6 +25,7 @@
 		Options.Hostname = <?xjs write(JSON.stringify(String(http_request.vhost)).replace(/</g, '\\u003c')); ?>;
 		Options.LocalEcho = false;
 		Options.Port = location.protocol == 'https:' ? <?xjs write(settings.wssp || GetWebSocketServicePort(true)); ?> : <?xjs write(settings.wsp || GetWebSocketServicePort()); ?>;
+		Options.WebSocketUrlPath = '/terminal';
 		Options.ScreenColumns = 80;
 		Options.ScreenRows = 25;
 		Options.SplashScreen = '<?xjs write(get_splash()); ?>';

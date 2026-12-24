@@ -1,0 +1,18 @@
+<!--Games-->
+<?xjs
+	// Synchronet's own page logs in for the member by writing their password into the page, so this only lists the games.
+	function text(value) { return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+	var hidden = String(settings.xtrn_blacklist || '').toLowerCase().split(',');
+	function shown(item) { return item.can_access && hidden.indexOf(item.code.toLowerCase()) < 0; }
+?>
+<h1>Games</h1>
+<p class="intro">To play, connect from the <a href="./">Terminal page</a> or over SSH, log in and press X for Games.</p>
+<?xjs
+	xtrn_area.sec_list.filter(shown).forEach(function (section) {
+		var games = section.prog_list.filter(shown);
+		if (!games.length) return;
+		write('<h2>' + text(section.name) + '</h2><ul>');
+		games.forEach(function (game) { write('<li>' + text(game.name) + '</li>'); });
+		write('</ul>');
+	});
+?>

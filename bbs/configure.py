@@ -89,19 +89,29 @@ def main_ini(parts):
     # Restriction M: no mail to outside systems.
     put(parts, "newuser", questions="0xf0003", restrictions="0x1000",
         settings="0x08026a10")  # detect the terminal, accept either backspace, no file scan
+    # The stock setting writes a member's password to the system log when someone mistypes it.
+    settings = int(get(parts, "", "settings"), 16)
+    put(parts, "", settings=hex(settings & ~0x1000))
 
 
 def sbbs_ini(parts):
     # SSH_ANYAUTH brings every caller to the BBS's own login prompt, which checks passwords and
     # offers New and Guest. Without it guests can't connect, and a mistyped name logs the password.
     put(parts, "BBS", LastNode=LINES)
-    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH | ALLOW_RLOGIN", SSHPort="2222",
-        # The browser terminal reaches the BBS through these. Nothing outside the VM can.
+    # Ten wrong passwords block an address for an hour. The stock temporary ban checks the proxy's
+    # address on web pages, so this lists the visitor's own in text/ip.can instead.
+    put(parts, "Global", LoginAttemptFilterThreshold="10", LoginAttemptFilterDuration="1h")
+    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH", SSHPort="2222",
+        # Three callers from one address can wait at the login prompt, for two minutes each.
+        MaxConcurrentConnections="3", MaxLoginInactivity="2m",
+        # The browser terminal reaches the BBS through Telnet. Nothing outside the VM can.
         TelnetInterface="127.0.0.1", RLoginInterface="127.0.0.1",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
     put(parts, "Mail", AutoStart="false")
     put(parts, "FTP", AutoStart="false")
-    put(parts, "Web", Options="NO_CGI | NO_HOST_LOOKUP")
+    # The proxy in front says who each visitor is, so wrong passwords count against that visitor only.
+    put(parts, "Web", Options="NO_CGI | NO_HOST_LOOKUP | HAPROXY_PROTO",
+        MaxConcurrentConnections="30")  # A browser opens many at once through the proxy.
 
 
 def services_ini(parts):
@@ -169,7 +179,7 @@ def modopts_ini(parts):
     put(parts, "login", email_passwords="false")
     put(parts, "newuser", survey="false")
     # No side column: it lists recent visitors.
-    put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans",
+    put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans", wssp="443",
         xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
     # The BBS works out the terminal by itself, so skip those questions.
     if not any(name(h) == "logon:guest_prompts" for h, _ in parts):
@@ -258,9 +268,40 @@ def terminal(base):
     patch(web / "lib/ftelnet.js",
           ("function get_url() {\n",
            "function get_url() {\n    return './ftelnet/ftelnet.norip.noxfer.min.js?v=5eb2c51';\n"))
+    # Send the login cookie over HTTPS only.
+    patch(web / "lib/auth.js",
+          ("\t\t\t'/'\n\t\t);\n\t\tsetSessionValue", "\t\t\t'/',\n\t\t\ttrue\n\t\t);\n\t\tsetSessionValue"))
     for page, indent in (("000-home.xjs", "\t\t\t\t"), ("003-games.xjs", "\t\t")):
         line = f"{indent}Options.BareLFtoCRLF = false;\n"
         patch(web / "pages" / page, (line, f"{line}{indent}Options.SendLocation = false;\n"))
+
+
+def terminal_addresses(base):
+    """Give each browser terminal visitor a loopback address of their own, made from their real one.
+
+    Every visitor otherwise reaches the BBS from 127.0.0.1, so one person's wrong passwords slow
+    everyone's login. The changed script goes in mods/, which Synchronet reads before exec/.
+    """
+    script = (base / "exec/websocketservice.js").read_text(encoding="latin-1")
+    for old, new in (
+            ("FServerSocket = new Socket();\n",
+             "FServerSocket = new Socket();\n"
+             "\t\tvar visitor = md5_calc(FWebSocketHeader['X-Forwarded-For'] || client.ip_address, true);\n"
+             "\t\tFServerSocket.bind(0, format('127.%u.%u.%u', 64 + parseInt(visitor.substr(0, 2), 16) % 64,\n"
+             "\t\t\tparseInt(visitor.substr(2, 2), 16), 1 + parseInt(visitor.substr(4, 2), 16) % 254));\n"),
+            # A long line would otherwise be read in pieces, and a piece could pose as another header.
+            ("client.socket.recvline(512, 5)", "client.socket.recvline(16384, 5)")):
+        if script.count(old) != 1:
+            raise SystemExit("websocketservice.js has changed. Check whether it still needs this fix.")
+        script = script.replace(old, new)
+    (base / "mods/websocketservice.js").write_text(script, encoding="latin-1")
+    # Those addresses can be blocked. The rest of the VM's own addresses still can't.
+    patch(base / "ctrl/ipfilter_exempt.cfg", ("127.0.0.0/8", "127.0.0.0/10"))
+    # The stock block list has no line break at the end, which would hide the first blocked address.
+    blocked = base / "text/ip.can"
+    listed = blocked.read_text(encoding="latin-1")
+    if not listed.endswith("\n"):
+        blocked.write_text(listed + "\n", encoding="latin-1")
 
 
 def web(base):
@@ -350,6 +391,7 @@ def main(base, only=""):
     pages(base)
     print("Installed screens and pages")
     terminal(base)
+    terminal_addresses(base)
     web(base)
     doors(base)
     local_scores(base)
