@@ -1,17 +1,20 @@
 # MaineLAN BBS
 
-A Synchronet v3.21e BBS in its own Debian 13 VM. It is on trial and not open to the public.
+A Synchronet BBS in its own Debian 13 VM, open at [bbs.mainelan.net](https://bbs.mainelan.net/). [docs/sysop.md](../docs/sysop.md) covers looking after members and posts.
 
 1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors, then runs `secure.sh`. That installs the browser terminal ([fTelnet](https://github.com/rickparrish/fTelnet), AGPL-3.0, unmodified), the DOS sandbox and the VM's firewall.
 2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It keeps a `.stock` copy of each file it changes and can be run again.
 3. `update.sh` sends the current screens, pages and web files to the BBS while it is running. Run it after changing a screen, a guide, a story or anything in `web/`.
 4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives. `restore.sh` puts one on a new VM.
+5. `upgrade.sh` moves the BBS to another version of Synchronet. See [Updating](#updating).
 
 In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet. The screens go in `/sbbs/mods/text`, which Synchronet reads before its own.
 
 **G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
 
 `web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. The side column is off because it lists recent visitors.
+
+`local/` holds this BBS's own patches to Synchronet. Git leaves it out, so keep a copy with the private operations notes. `configure.py` applies them and warns if there are none.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
@@ -49,6 +52,19 @@ Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
 SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off. Mail, FTP, news, chat and Synchronet's Gopher server are off, and no outside message network is connected.
+
+## Updating
+
+`COMMIT` in `install.sh` names the version, taken from Synchronet's [daily Linux builds](https://github.com/SynchronetBBS/sbbs/tree/dailybuild_linux-x64). Read [what's new](https://github.com/SynchronetBBS/sbbs/blob/master/docs/v322_new.md) and try a new version on a copy of the BBS first. Then change `COMMIT`, copy `bbs/` to the VM with its `pages` folder and run these there as root:
+
+```sh
+bash bbs/upgrade.sh build    # callers can stay on
+bash bbs/upgrade.sh switch   # stops the BBS briefly, once nobody is on
+```
+
+Take a backup before `switch`. If something is wrong afterward, `bash bbs/upgrade.sh back` returns to the version before, but loses anything callers did since. Remove `/sbbs-before` once you're happy with the new one.
+
+`configure.py` changes a few of Synchronet's own files. It stops if a new version has changed the lines it needs, so check whether the fix is still wanted. `STALE.md` lists the ones to remove.
 
 ## Restore
 

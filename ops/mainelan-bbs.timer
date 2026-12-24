@@ -1,0 +1,10 @@
+[Unit]
+Description=Look at the MaineLAN BBS every five minutes
+
+[Timer]
+OnStartupSec=3min
+OnUnitActiveSec=5min
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

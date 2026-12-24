@@ -1,22 +1,22 @@
 #!/usr/bin/env bash
-# Install Synchronet v3.21e and dosemu2 on a fresh Debian 13 VM. Run as root.
+# Install Synchronet and dosemu2 on a fresh Debian 13 VM. Run as root.
 # Sources: wiki.synchro.net/install:nix and wiki.synchro.net/howto:dosemu
 # An "sbbs" user must exist. Then run configure.py as that user with the BBS stopped.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-TAG=sbbs321e
-# v3.21e predates dosemu2 support, so take these three files from this commit.
-DOS=b1910e78c68dfb7249191878ad0a2d4b31c656e2
-RAW=https://gitlab.synchro.net/main/sbbs/-/raw
+# The December 23, 2026 daily build of v3.22a. upgrade.sh moves a running BBS to the commit named here.
+COMMIT=6ad14b4f024ee3d75a329c17f4cd8641c631b498
 
 apt-get update
-apt-get install -y build-essential perl zip unzip wget curl gpg git gdb libarchive-dev \
+apt-get install -y build-essential cmake perl zip unzip wget curl gpg git gdb libarchive-dev \
     libncurses-dev libnspr4-dev libmosquitto-dev libsystemd-dev libcap-dev libssl-dev \
     libsqlite3-dev python3 python-is-python3 pkg-config lrzsz gkermit unar sudo
 install -d -o sbbs -g sbbs /sbbs
 cd /sbbs
-sudo -u sbbs wget -qN $RAW/master/install/install-sbbs.mk
-sudo -u sbbs -H make -f install-sbbs.mk SYMLINK=1 NOCAP=1 NO_X=1 TAG=$TAG
+[ -d repo ] || sudo -u sbbs git clone -q https://gitlab.synchro.net/main/sbbs.git repo
+sudo -u sbbs git -C repo checkout -q --detach $COMMIT
+sudo -u sbbs cp repo/install/install-sbbs.mk .
+sudo -u sbbs -H make -f install-sbbs.mk SYMLINK=1 NOCAP=1 NO_X=1 NO_GTK=1
 cp /sbbs/repo/install/systemd/sbbs.service /etc/systemd/system/
 
 curl -fsS 'https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x6D9CD73B401A130336ED0A56EBE1B5DED2AD45D6' -o /root/k.asc
@@ -29,9 +29,5 @@ printf 'Types: deb\nURIs: https://ppa.launchpadcontent.net/dosemu2/ppa/ubuntu\nS
 printf 'Package: *\nPin: release o=LP-PPA-dosemu2\nPin-Priority: 100\n' > /etc/apt/preferences.d/dosemu2
 apt-get update
 apt-get install -y dosemu2
-for file in dosemu.ini external.bat; do
-    sudo -u sbbs curl -fsSL $RAW/$DOS/ctrl/$file -o /sbbs/exec/$file
-done
-sudo -u sbbs curl -fsSL $RAW/$DOS/ctrl/dosemu.conf -o /sbbs/ctrl/dosemu.conf
 systemctl daemon-reload
 "$(dirname "$0")/secure.sh"

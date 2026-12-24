@@ -56,6 +56,12 @@ journalctl --user -u mainelan-status.service -n 10
 
 To install or update the monitor, run `./ops/install-monitor.sh` after reviewing the scripts. It copies runtime files and the sibling rns-apps fetch utility outside the checkout, installs the units and starts a check immediately. Set RNS_FETCH to override the utility path. The client uses the NomadNet pipx environment. Keep the user manager running across logout with lingering. Repeat installation after updating the monitor or its remote release code. Stop the schedule with `systemctl --user disable --now mainelan-status.timer`.
 
+The mainelan-bbs user timer checks the BBS from inside its VM every five minutes and sends private messages to `NTFY_URL` in `~/.config/mainelan/config`. It sends counts of new members and posts, and says when the BBS stops answering. [The sysop guide](sysop.md) covers what to do. Run `./ops/install-monitor.sh` again after changing `ops/bbs_watch.py` or `bbs/sysop.js`.
+
+```sh
+journalctl --user -u mainelan-bbs.service -n 10
+```
+
 ## DNS and certificates
 
 The independent mainelan-dns user timer checks the existing dynamic address every five minutes. It stops writing if the managed address differs from its saved state. Keep the FTP and mail addresses independent of the web address. For discrepancies, compare both authoritative nameservers from outside the LAN, then check internal A, MX and TXT answers separately. Preserve the domain-specific typetransparent Unbound configuration during recovery.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply MaineLAN's settings to a fresh Synchronet v3.21e install.
+"""Apply MaineLAN's settings to Synchronet, after install.sh or upgrade.sh.
 
 Run as the sbbs user with the BBS stopped: python3 configure.py /sbbs
 With --screens it installs only the screens, pages and web files, and the BBS can stay up.
@@ -94,14 +94,22 @@ def main_ini(parts):
     put(parts, "", settings=hex(settings & ~0x1000))
 
 
+def proxies():
+    """Who may say where a visitor comes from: the VM itself, for the browser terminal, and the HTTPS
+    proxy, which runs on the VM's gateway."""
+    route = subprocess.run(["ip", "route", "show", "default"], capture_output=True, text=True, check=True).stdout
+    return "127.0.0.1," + route.split(" via ")[1].split()[0]
+
+
 def sbbs_ini(parts):
     # SSH_ANYAUTH brings every caller to the BBS's own login prompt, which checks passwords and
     # offers New and Guest. Without it guests can't connect, and a mistyped name logs the password.
     put(parts, "BBS", LastNode=LINES)
-    # Ten wrong passwords block an address for an hour. The stock temporary ban checks the proxy's
-    # address on web pages, so this lists the visitor's own in text/ip.can instead.
+    # Ten wrong passwords block an address for an hour. It's listed in text/ip.can meanwhile.
     put(parts, "Global", LoginAttemptFilterThreshold="10", LoginAttemptFilterDuration="1h")
-    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH", SSHPort="2222",
+    put(parts, "BBS", Options="XTRN_MINIMIZED | ALLOW_SSH | SSH_ANYAUTH | HAPROXY_PROTO", SSHPort="2222",
+        # Browser terminal callers then have their own address here too. SSH callers connect directly.
+        TrustedProxies=proxies(),
         # Three callers from one address can wait at the login prompt, for two minutes each.
         MaxConcurrentConnections="3", MaxLoginInactivity="2m",
         # The browser terminal reaches the BBS through Telnet. Nothing outside the VM can.
@@ -111,7 +119,7 @@ def sbbs_ini(parts):
     put(parts, "FTP", AutoStart="false")
     # The proxy in front says who each visitor is, so wrong passwords count against that visitor only.
     put(parts, "Web", Options="NO_CGI | NO_HOST_LOOKUP | HAPROXY_PROTO",
-        MaxConcurrentConnections="30")  # A browser opens many at once through the proxy.
+        TrustedProxies=proxies(), MaxConcurrentConnections="30")  # A browser opens many at once through the proxy.
 
 
 def services_ini(parts):
@@ -188,6 +196,11 @@ def modopts_ini(parts):
         put(parts, section, autoterm="false", backspace="false", mouse="false", charset="false")
 
 
+def sockopts_ini(parts):
+    # Without this, Linux holds the SSH port for a minute after a call, so a restart leaves SSH off that long.
+    put(parts, "tcp", REUSEADDR="TRUE")
+
+
 def color(text):
     """{h}{w} in a screen file becomes Synchronet's Ctrl-A codes. {4} is a blue background."""
     return re.sub(r"\{([a-z0-9])\}", "\x01\\1", text)
@@ -243,6 +256,7 @@ def patch(path, *changes):
     if not path.exists():
         return
     text = fixed = path.read_text(encoding="latin-1")
+    ending = "\r\n" if b"\r\n" in path.read_bytes() else "\n"
     for old, new in changes:
         if new in fixed:
             continue
@@ -253,7 +267,7 @@ def patch(path, *changes):
         backup = path.with_suffix(path.suffix + ".stock")
         if not backup.exists():
             shutil.copy2(path, backup)
-        path.write_text(fixed, encoding="latin-1")
+        path.write_text(fixed, encoding="latin-1", newline=ending)
 
 
 def terminal(base):
@@ -276,32 +290,37 @@ def terminal(base):
         patch(web / "pages" / page, (line, f"{line}{indent}Options.SendLocation = false;\n"))
 
 
-def terminal_addresses(base):
-    """Give each browser terminal visitor a loopback address of their own, made from their real one.
-
-    Every visitor otherwise reaches the BBS from 127.0.0.1, so one person's wrong passwords slow
-    everyone's login. The changed script goes in mods/, which Synchronet reads before exec/.
-    """
-    script = (base / "exec/websocketservice.js").read_text(encoding="latin-1")
-    for old, new in (
-            ("FServerSocket = new Socket();\n",
-             "FServerSocket = new Socket();\n"
-             "\t\tvar visitor = md5_calc(FWebSocketHeader['X-Forwarded-For'] || client.ip_address, true);\n"
-             "\t\tFServerSocket.bind(0, format('127.%u.%u.%u', 64 + parseInt(visitor.substr(0, 2), 16) % 64,\n"
-             "\t\t\tparseInt(visitor.substr(2, 2), 16), 1 + parseInt(visitor.substr(4, 2), 16) % 254));\n"),
-            # A long line would otherwise be read in pieces, and a piece could pose as another header.
-            ("client.socket.recvline(512, 5)", "client.socket.recvline(16384, 5)")):
-        if script.count(old) != 1:
-            raise SystemExit("websocketservice.js has changed. Check whether it still needs this fix.")
-        script = script.replace(old, new)
-    (base / "mods/websocketservice.js").write_text(script, encoding="latin-1")
-    # Those addresses can be blocked. The rest of the VM's own addresses still can't.
-    patch(base / "ctrl/ipfilter_exempt.cfg", ("127.0.0.0/8", "127.0.0.0/10"))
+def block_list(base):
     # The stock block list has no line break at the end, which would hide the first blocked address.
     blocked = base / "text/ip.can"
     listed = blocked.read_text(encoding="latin-1")
     if not listed.endswith("\n"):
         blocked.write_text(listed + "\n", encoding="latin-1")
+
+
+def drop_old_fixes(base):
+    """Synchronet v3.22 passes on browser terminal visitors' addresses itself, so remove our way of doing it."""
+    (base / "mods/websocketservice.js").unlink(missing_ok=True)
+    exempt = base / "ctrl/ipfilter_exempt.cfg"
+    if exempt.with_suffix(".cfg.stock").exists():
+        exempt.with_suffix(".cfg.stock").replace(exempt)
+
+
+def local_fixes(base):
+    """Apply the patches in local/, which Git leaves out, to Synchronet's own files."""
+    patches = sorted((Path(__file__).resolve().parent / "local").glob("*.patch"))
+    if not patches:
+        print("WARNING: bbs/local has no patches to apply.")
+    for file in patches:
+        root = (base / "webv4").resolve().parent  # patch won't go through the links in /sbbs.
+        run = ["patch", "-p1", "--binary", "-sf", "-r", "-", "--no-backup-if-mismatch", "-d", root, "-i", file]
+        if subprocess.run([*run, "-R", "--dry-run"], capture_output=True).returncode == 0:
+            continue  # Already in place.
+        if subprocess.run([*run, "--dry-run"], capture_output=True).returncode:
+            raise SystemExit(f"{file.name} doesn't fit this version. Check whether it's still needed.")
+        for name in re.findall(r"^\+\+\+ b/(\S+)", file.read_text(encoding="latin-1"), re.M):
+            shutil.copy2(root / name, root / (name + ".stock"))
+        subprocess.run(run, check=True)
 
 
 def web(base):
@@ -327,7 +346,7 @@ def doors(base):
     The database never answers a read without a lock, so the day's first player waited 30 seconds
     and was logged off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
     """
-    patch(base / "exec" / "dosemu.ini",
+    patch(base / "ctrl" / "dosemu.ini",
           ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"),
           (" $DOSEMUBIN -q", " /opt/mainelan/dosjail.sh $CTRLDIR $NODEDIR $DOSEMUBIN -q"))
     patch(base / "xtrn" / "tw2" / "maint.js",
@@ -384,14 +403,16 @@ def main(base, only=""):
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
                          ("msgs.ini", msgs_ini),
                          ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
-                         ("modopts.ini", modopts_ini)):
+                         ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
     screens(base)
     pages(base)
     print("Installed screens and pages")
     terminal(base)
-    terminal_addresses(base)
+    drop_old_fixes(base)
+    block_list(base)
+    local_fixes(base)
     web(base)
     doors(base)
     local_scores(base)

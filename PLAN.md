@@ -116,7 +116,7 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 - [x] Build the Web, I2P, Gemini, Gopher and NomadNet editions from one commit. Preserve each network’s directories.
 - [x] Create and verify an encrypted service recovery archive.
 
-- [ ] Add Synchronet to the shared bulletin once the BBS is running.
+- [x] Add Synchronet to the shared bulletin once the BBS is running.
 - [x] Test that taking the BBS offline leaves the independent services usable.
-- [ ] Add the BBS as a way to reach the operator once it opens. Publish no email address.
+- [ ] Say on the site that people can reach the operator through the BBS. Publish no email address.
 - [ ] Treat cross-network message forwarding and account linking as separate future decisions requiring explicit participant consent.

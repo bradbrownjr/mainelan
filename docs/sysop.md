@@ -1,0 +1,54 @@
+# Looking after the BBS
+
+Run these from the MaineLAN checkout on the development machine. Callers can stay on the BBS.
+
+## Hear about it
+
+The BBS is checked every five minutes. The MaineLAN channel on ntfy gets:
+
+- how many new members and posts there are, without names or text
+- an urgent message when the BBS, SSH, the web pages or the browser terminal is down for two checks in a row, and another when it's back
+
+## See who and what is new
+
+```sh
+bbs/sysop.sh members
+bbs/sysop.sh posts
+```
+
+`posts` shows the last 30, with the board and number that `delete-post` needs. To read them, use the website or call in.
+
+## Remove a post or a member
+
+```sh
+bbs/sysop.sh delete-post retro 12
+bbs/sysop.sh delete-member "Their Name" --posts
+```
+
+With `--posts`, everything they posted goes too, along with the private mail they sent. Without it, only the account goes. Neither can be undone except from a backup. A removed member can sign up again.
+
+## Stop new sign-ups
+
+```sh
+bbs/sysop.sh signups off
+bbs/sysop.sh signups on
+```
+
+Members can still log in. The change takes effect once nobody is on.
+
+## Blocked addresses
+
+Ten wrong passwords block an address for an hour.
+
+```sh
+bbs/sysop.sh blocked
+bbs/sysop.sh unblock 192.0.2.10
+```
+
+## Backups
+
+```sh
+bbs/backup.sh
+```
+
+It waits for an empty BBS, stops it for a few seconds and saves an encrypted copy. [bbs/README.md](../bbs/README.md) covers restoring one, updating Synchronet and everything else.

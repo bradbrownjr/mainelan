@@ -9,6 +9,12 @@ mkdir -p ~/.local/lib/mainelan ~/.config/systemd/user
 install -m 600 monitor.py remote.py release.py ~/.local/lib/mainelan/
 install -m 600 "$fetch" ~/.local/lib/mainelan/rns_fetch.py
 install -m 600 mainelan-status.{timer,service} ~/.config/systemd/user/
+install -m 600 bbs_watch.py ~/.local/lib/mainelan/
+install -m 600 ../bbs/sysop.js ~/.local/lib/mainelan/bbs_sysop.js
+install -m 600 mainelan-bbs.{timer,service} ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now mainelan-status.timer
 systemctl --user start mainelan-status.service
+if grep -q '^BBS_HOST=.' ~/.config/mainelan/config; then
+    systemctl --user enable --now mainelan-bbs.timer
+fi

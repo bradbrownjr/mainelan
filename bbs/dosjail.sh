@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run one DOS game so it sees only its own folder and the caller's node folder.
-# Synchronet starts this through exec/dosemu.ini, from the game's folder:
+# Synchronet starts this through ctrl/dosemu.ini, from the game's folder:
 #   dosjail.sh CTRLDIR NODEDIR dosemu-command...
 # Drives F:, G: and H: are still there but empty, and there is no network at all.
 # bubblewrap: https://github.com/containers/bubblewrap
