@@ -37,7 +37,7 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
-The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
+The BBS can reach other boards on the Internet by FTP, IRC, Finger, active users and instant messages. It can't reach the home network, websites or mail servers. DOS games can't connect to anything. The rest of the VM can reach the Internet for updates, and only DNS on private networks. `secure.sh` sets these rules.
 
 DOS games also run inside `dosjail.sh`, a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. Each game sees its own folder and the caller's node folder. The drives for Synchronet's settings, user data and programs are empty, and there is no network. `secure.sh` installs it in `/opt/mainelan`, where the BBS can't change it.
 
@@ -62,7 +62,7 @@ These also run, and the firewall forwards them:
 | FTP | 21, and 30000 to 30019 for transfers |
 | IRC | 6667, and 6697 with TLS |
 | Hotline | 5500, and 5501 for transfers |
-| Finger and active users | 79 and 11 |
+| Finger and active users | 79 and 11. Port 11 also over UDP |
 | Instant messages | 18 |
 | Quote of the day | 17 |
 

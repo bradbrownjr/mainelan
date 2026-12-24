@@ -4,6 +4,8 @@
 {h}{y}  R{n}  IRC, with people outside the BBS too
 {h}{y}  P{n}  Chat with one caller
 {h}{y}  C{n}  Page the sysop
+{h}{y}  I{n}  Send a message to someone on another BBS
+{h}{y}  F{n}  Look up someone on another BBS
 {h}{y}  D{n}  Let others page you: @PAGER@
 {h}{y}  Q{n}  Back to the main menu
 

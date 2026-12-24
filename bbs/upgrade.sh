@@ -14,9 +14,14 @@ build() {
     DEBIAN_FRONTEND=noninteractive apt-get install -y -q cmake >/dev/null  # New since v3.21e.
     install -d "$next"
     # Root fetches the source because secure.sh keeps the sbbs user off the network.
-    [ -d "$next/repo" ] || git clone -q https://gitlab.synchro.net/main/sbbs.git "$next/repo"
-    git -c safe.directory="*" -C "$next/repo" fetch -q origin "$COMMIT"
-    git -c safe.directory="*" -C "$next/repo" checkout -q --detach "$COMMIT"
+    # Starting from the running copy's history leaves only the newest changes to download.
+    if [ ! -d "$next/repo" ]; then
+        install -d "$next/repo"
+        cp -r /sbbs/repo/.git "$next/repo/"
+    fi
+    # Synchronet's GitHub mirror answers faster than its own server. The commit ID proves the content.
+    git -c safe.directory="*" -C "$next/repo" fetch -q https://github.com/SynchronetBBS/sbbs.git "$COMMIT"
+    git -c safe.directory="*" -C "$next/repo" checkout -q --force --detach "$COMMIT"
     cp "$next/repo/install/install-sbbs.mk" "$next/"
     chown -R sbbs:sbbs "$next"
     # It has to be compiled at the path it will run from, so this job alone sees /sbbs-next as /sbbs.

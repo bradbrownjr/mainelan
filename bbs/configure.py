@@ -22,11 +22,12 @@ BOARDS = [
     ("NOTICES", "Notices", "SYSOP"),
 ]
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
-# The -UDP versions stay off, since strangers can use those to flood other people. Mail and BINKP need
-# mail records and a network to join.
-SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "QOTD", "Finger", "MSP", "IRC", "Hotline", "Hotline-TRANS"}
-# Scheduled jobs that keep this board tidy. The rest contact other systems.
-EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE"}
+# Other boards use ActiveUser-UDP to see who is here before sending an instant message. The other -UDP
+# versions stay off, since strangers can use them to flood people. Mail and BINKP need mail records and
+# a network to join.
+SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "ActiveUser-UDP", "QOTD", "Finger", "MSP", "IRC", "Hotline", "Hotline-TRANS"}
+# Scheduled jobs. GETIMLST fetches the list of boards that take instant messages, once a day.
+EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE", "GETIMLST"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
 LINES = 12
 STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: The Wizard of Frobozz",
@@ -186,6 +187,11 @@ def xtrn_ini(parts):
         put(parts, "prog:GAMES:LORDTS", name="Legend of the Red Dragon")
         parts = [(h, b) for h, b in parts
                  if name(h) not in ("prog:GAMES:LORD", "prog:OPERATOR:LORD-CFG", "prog:OPERATOR:LORD-RST")]
+    if not any(name(h) == "event:GETIMLST" for h, _ in parts):
+        model = next(b for h, b in parts if name(h) == "event:CHKSPACE")
+        parts.append(("[event:GETIMLST]", list(model)))
+    put(parts, "event:GETIMLST", code="GETIMLST", cmd="?wget.js ftp://vert.synchro.net/sbbsimsg.lst",
+        startup_dir="../ctrl/", days="255", time="0", freq="1440")
     return [(h, b) for h, b in parts
             if not name(h).startswith("event:") or name(h)[6:] in EVENTS]
 
@@ -199,8 +205,8 @@ def modopts_ini(parts):
     # No side column. The home page has its own list of who is online and who called.
     put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans", wssp="443",
         xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
-    # IRC on the Chat menu joins this BBS's own server. Finger and instant messages there would call out.
-    put(parts, "chat_sec", irc_server="127.0.0.1 6667", irc_channel="#MaineLAN", finger="false", imsg="false")
+    # IRC on the Chat menu joins this BBS's own server.
+    put(parts, "chat_sec", irc_server="127.0.0.1 6667", irc_channel="#MaineLAN", finger="true", imsg="true")
     # Finger and the active user list leave out ages, genders and real names.
     if not any(name(h) == "fingerservice" for h, _ in parts):
         parts.append(("[fingerservice]", []))
