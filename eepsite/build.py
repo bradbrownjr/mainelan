@@ -94,7 +94,7 @@ def shared_page(page):
         # The website leaves itself out, since nobody can read its status page while it is down.
         content += checks.replace('href="/reticulum/"', 'href="reticulum.html"').replace(
             '<dl class="checks">', '<dl class="checks">\n  <dt>Public website</dt><dd>Web check pending</dd>').replace(
-            "<p>From MaineLAN", "<p>A computer outside our network opens the public website. From MaineLAN")
+            "opens the BBS’s home page.", "opens the public website and the BBS’s home page.")
     title = escape(meta["title"])
     if page == "_index":
         return title, content.strip()

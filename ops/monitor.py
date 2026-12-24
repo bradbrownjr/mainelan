@@ -43,10 +43,14 @@ def small_services():
     return [gopher, gemini]
 
 
+def outside(url, marker):
+    """Load a page from a computer outside the network."""
+    return check(["ssh", "-oBatchMode=yes", "-oConnectTimeout=8", "--",
+                  os.environ["MAINELAN_PROBE"], "curl -fsS --max-time 15 " + url], marker, 28)
+
+
 def original_checks():
-    web = check(["ssh", "-oBatchMode=yes", "-oConnectTimeout=8", "--",
-                 os.environ["MAINELAN_PROBE"], "curl -fsS --max-time 15 https://mainelan.net/"],
-                b"<title>MaineLAN", 28)
+    web = outside("https://mainelan.net/", b"<title>MaineLAN")
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "config").write_text(CONFIG)
         gateway = check([HOME / ".local/share/pipx/venvs/nomadnet/bin/python",
@@ -56,9 +60,11 @@ def original_checks():
 
 
 def measure():
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor(max_workers=3) as pool:
         extra = pool.submit(small_services)
-        states = original_checks() + extra.result()
+        # Only the web page: an SSH call would look like someone on the BBS.
+        bbs = pool.submit(outside, "https://bbs.mainelan.net/", b"<h1>MaineLAN BBS")
+        states = original_checks() + extra.result() + [bbs.result()]
     return [datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), *states]
 
 

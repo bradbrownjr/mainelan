@@ -40,13 +40,12 @@ class PublishingTests(unittest.TestCase):
                     self.assertIn(title, (base / file).read_text())
 
     def test_all_states(self):
-        text = " ".join(k + " check pending" for k in ["Web", "Gateway", "Gopher", "Gemini"])
-        data = ["2026-12-22 12:30 UTC", "ok", "failed", "ok", "unknown"]
-        self.assertEqual(r.render(text, data, html=False), "Reached No response Reached Unknown")
-        self.assertTrue(r.render(text, data[:3], html=False).endswith("Unknown Unknown"))
-        # Results saved, and pages built, before the I2P check was removed.
-        self.assertEqual(r.render(text, [*data[:3], "failed", *data[3:]], html=False),
-                         "Reached No response Reached Unknown")
+        text = " ".join(k + " check pending" for k in ["Web", "Gateway", "Gopher", "Gemini", "BBS"])
+        data = ["2026-12-22 12:30 UTC", "ok", "failed", "ok", "unknown", "ok"]
+        self.assertEqual(r.render(text, data, html=False), "Reached No response Reached Unknown Reached")
+        self.assertTrue(r.render(text, data[:3], html=False).endswith("Unknown Unknown Unknown"))
+        # Results saved before the BBS check was added, and pages built before the I2P check was removed.
+        self.assertTrue(r.render(text, data[:5], html=False).endswith("Reached Unknown Unknown"))
         self.assertEqual(r.render("I2P check pending", data, html=False), "Unknown")
 
     def test_restore_editions_preserves_directory(self):

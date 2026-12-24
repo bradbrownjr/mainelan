@@ -61,7 +61,7 @@ class EepsiteTests(unittest.TestCase):
                 if anchor:
                     self.assertIn(f'id="{anchor}"', target.read_text())
         for name, text in [("reticulum", "target_port = 4242"), ("about", "bridgton.jpg"),
-                           ("community", "Synchronet"), ("gopher-gemini", "capsule"),
+                           ("community", "ssh -p 1978 bbs.mainelan.net"), ("gopher-gemini", "capsule"),
                            ("i2p", ".b32.i2p/"), ("status", "Gateway check pending"), ("status", "Web check pending"),
                            ("status", "opens the public website")]:
             self.assertIn(text, (self.out / (name + ".html")).read_text())

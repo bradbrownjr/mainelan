@@ -40,11 +40,11 @@ def render(template, snapshot, *, html=True):
     stamp, *states = snapshot
     if len(states) == 2:
         states.extend(["unknown"] * 2)
-    elif len(states) == 5:
-        del states[2]  # Saved before the I2P check was removed.
+    if len(states) == 4:
+        states.append("unknown")  # Saved before the BBS check was added.
     parsed = datetime.strptime(stamp, "%Y-%m-%d %H:%M UTC")
     result = template.replace("Awaiting first check", parsed.strftime("%Y-%m-%d %H:%M UTC"))
-    names = ["Web", "Gateway", "Gopher", "Gemini"]
+    names = ["Web", "Gateway", "Gopher", "Gemini", "BBS"]
     # Releases from before the I2P check was removed still list it after a rollback.
     result = result.replace("I2P check pending", LABELS["unknown"])
     for name, state in zip(names, states):
