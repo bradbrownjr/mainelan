@@ -63,7 +63,7 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 
 ### 4. Synchronet community hub
 
-The BBS is open at [bbs.mainelan.net](https://bbs.mainelan.net/) and over SSH on port 1978. It runs on a Debian VM and hasn't been announced yet. [bbs/README.md](bbs/README.md) covers its setup.
+The BBS is open at [bbs.mainelan.net](https://bbs.mainelan.net/) and over SSH on port 1978. It runs on a Debian VM. [bbs/README.md](bbs/README.md) covers its setup.
 
 Working in the trial:
 
@@ -86,7 +86,7 @@ Opening to the public:
 - [x] Give the web pages the MaineLAN look and wording.
 - [x] Explain where public posts appear before members contribute.
 - [x] Open the website over HTTPS and the terminal over SSH, and test both from outside.
-- [ ] Announce it on the website and add it to the status page.
+- [x] Announce it on every edition and add it to the status page.
 
 Later: RIP graphics, and legacy Telnet as a separate decision.
 
