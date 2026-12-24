@@ -267,7 +267,7 @@ def lines(base):
 
 
 def patch(path, *changes):
-    """Replace exact text in a settings file, keeping a .stock copy. Synchronet's code stays as it came."""
+    """Replace exact text in one of Synchronet's files, keeping a .stock copy. Only for settings, and Trade Wars 2."""
     if not path.exists():
         return
     text = fixed = path.read_text(encoding="latin-1")
@@ -321,10 +321,18 @@ def doors(base):
     """Start DOS games in the sandbox, and hide their start-up messages from callers.
 
     dosemu_boot.log in the node's folder has the messages.
+
+    Also fix the daily upkeep in Trade Wars 2, an old game that Synchronet rarely changes. The database
+    never answers a read without a lock, so the day's first player waited 30 seconds and was logged
+    off. Then a misspelled name stopped it once the Cabal passed 1,000 fighters.
     """
     patch(base / "ctrl" / "dosemu.ini",
           ("dosemu_boot.log $EXTLOG", "dosemu_boot.log $EXTLOG 2>/dev/null"),
           (" $DOSEMUBIN -q", " /opt/mainelan/dosjail.sh $CTRLDIR $NODEDIR $DOSEMUBIN -q"))
+    patch(base / "xtrn" / "tw2" / "maint.js",
+          ("var allplayers=db.read(Settings.DB,'players');",
+           "var allplayers=db.read(Settings.DB,'players',LOCK_READ);"),
+          ("db.write(Settings.DB,'cabals.2',cabal2);", "db.write(Settings.DB,'cabals.2',group2);"))
 
 
 def local_scores(base):

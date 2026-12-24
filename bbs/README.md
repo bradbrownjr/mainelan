@@ -14,7 +14,7 @@ In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet.
 
 `web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. Synchronet's side column is off. The home page lists who is online and the last ten members to call.
 
-Synchronet's own code stays as it came. Everything here is settings, content or files in its override folders, so an upgrade has nothing to redo. Offer code fixes to Synchronet instead of keeping them here.
+Synchronet's own code stays as it came, except for one fix to Trade Wars 2. Everything else here is settings, content or files in its override folders, so an upgrade has nothing to redo. Offer code fixes to Synchronet instead of keeping them here.
 
 Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
 
@@ -35,7 +35,7 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
-After installing Trade Wars 2, run `configure.py` again, start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
+After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
 The BBS and its DOS games can answer callers but can't connect to anything outside the VM. A game or network that has to call out needs its own rule in `secure.sh`. The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 
