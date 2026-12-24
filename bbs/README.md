@@ -51,9 +51,22 @@ Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs
 
 Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
 
-SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet listens inside the VM only, for the browser terminal. Rlogin is off, and no outside message network is connected.
+SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet (port 23) is for the browser terminal and old computers on the home network, and the firewall doesn't forward it. Rlogin is off, and no outside message network is connected.
 
-Gopher (port 7070), news (119 and 563 with TLS), FTP (21), active users (11) and quote of the day (17) run too, and the firewall forwards their ports, plus 30000 to 30019 for FTP transfers. Only the sysop can upload files. Finger, Hotline, IRC, instant messages and Internet mail are off.
+These also run, and the firewall forwards them:
+
+| Service | Port |
+|---|---|
+| Gopher | 7070 |
+| News | 119, and 563 with TLS |
+| FTP | 21, and 30000 to 30019 for transfers |
+| IRC | 6667, and 6697 with TLS |
+| Hotline | 5500, and 5501 for transfers |
+| Finger and active users | 79 and 11 |
+| Instant messages | 18 |
+| Quote of the day | 17 |
+
+**R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Only the sysop can upload files. Internet mail and FidoNet are off.
 
 ## Updating
 

@@ -1,6 +1,7 @@
 @CLEAR@{n}{4}{h}{w}  Chat                                                                      {c}  {n}
 
 {h}{y}  J{n}  Join the group chat
+{h}{y}  R{n}  IRC, with people outside the BBS too
 {h}{y}  P{n}  Chat with one caller
 {h}{y}  C{n}  Page the sysop
 {h}{y}  D{n}  Let others page you: @PAGER@

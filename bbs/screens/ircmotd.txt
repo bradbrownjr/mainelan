@@ -1,0 +1,6 @@
+Welcome to MaineLAN chat.
+
+Type /join #MaineLAN to say hello. Callers on the BBS use the same channel.
+Others here can see the address you connect from.
+
+https://bbs.mainelan.net/

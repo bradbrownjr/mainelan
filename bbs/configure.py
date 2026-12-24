@@ -22,10 +22,9 @@ BOARDS = [
     ("NOTICES", "Notices", "SYSOP"),
 ]
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
-# The rest are reachable at home. Outside callers get only what the firewall forwards.
-# Finger and Hotline stay off because they show each member's last IP address, and MSP because
-# strangers could send members messages.
-SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "QOTD"}
+# The -UDP versions stay off, since strangers can use those to flood other people. Mail and BINKP need
+# mail records and a network to join.
+SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "QOTD", "Finger", "MSP", "IRC", "Hotline", "Hotline-TRANS"}
 # Scheduled jobs that keep this board tidy. The rest contact other systems.
 EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
@@ -114,8 +113,8 @@ def sbbs_ini(parts):
         TrustedProxies=proxies(),
         # Three callers from one address can wait at the login prompt, for two minutes each.
         MaxConcurrentConnections="3", MaxLoginInactivity="2m",
-        # The browser terminal reaches the BBS through Telnet. Nothing outside the VM can.
-        TelnetInterface="127.0.0.1", RLoginInterface="127.0.0.1",
+        # Telnet is for the browser terminal and old computers at home. The firewall doesn't forward it.
+        TelnetInterface="0.0.0.0", RLoginInterface="127.0.0.1",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
     put(parts, "Mail", AutoStart="false")
     put(parts, "FTP", AutoStart="true", PasvPortLow="30000", PasvPortHigh="30019", MaxConcurrentConnections="3")
@@ -200,7 +199,9 @@ def modopts_ini(parts):
     # No side column. The home page has its own list of who is online and who called.
     put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans", wssp="443",
         xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
-    # The active user list leaves out ages, genders and real names.
+    # IRC on the Chat menu joins this BBS's own server. Finger and instant messages there would call out.
+    put(parts, "chat_sec", irc_server="127.0.0.1 6667", irc_channel="#MaineLAN", finger="false", imsg="false")
+    # Finger and the active user list leave out ages, genders and real names.
     if not any(name(h) == "fingerservice" for h, _ in parts):
         parts.append(("[fingerservice]", []))
     put(parts, "fingerservice", include_age="false", include_gender="false", include_real_name="false")
@@ -209,6 +210,15 @@ def modopts_ini(parts):
         parts.append(("[logon:guest_prompts]", []))
     for section in ("newuser_prompts", "logon:guest_prompts"):
         put(parts, section, autoterm="false", backspace="false", mouse="false", charset="false")
+
+
+def ircd_ini(parts):
+    for section in ("Info", "Port:6697"):
+        if not any(name(h) == section for h, _ in parts):
+            parts.append((f"[{section}]", []))
+    put(parts, "Info", Servername="bbs.mainelan.net", Description="MaineLAN BBS", Admin1="MaineLAN BBS",
+        Admin2="https://bbs.mainelan.net/", Admin3="Brad, KC1JMH")
+    put(parts, "Port:6697", SSL="true")
 
 
 def sockopts_ini(parts):
@@ -226,10 +236,12 @@ def screens(base):
     source = Path(__file__).resolve().parent / "screens"
     for file in source.rglob("*.txt"):
         target = base / "mods" / "text" / file.relative_to(source).with_suffix(".msg")
-        if file.name == "welcome.txt":  # exec/newuser.js mails this one from the stock folder.
-            target = base / "text" / "welcome.msg"
-            if not target.with_suffix(".msg.stock").exists():
-                shutil.copy2(target, target.with_suffix(".msg.stock"))
+        # Synchronet reads these two only from its stock folder: the new member's mail and the IRC greeting.
+        if file.name in ("welcome.txt", "ircmotd.txt"):
+            target = base / "text" / {"welcome.txt": "welcome.msg"}.get(file.name, file.name)
+            stock = target.with_name(target.name + ".stock")
+            if not stock.exists():
+                shutil.copy2(target, stock)
         target.parent.mkdir(parents=True, exist_ok=True)
         # Synchronet turns CP437 lines and corners into whatever the caller's terminal can show.
         target.write_bytes(color(file.read_text(encoding="utf-8")).replace("\n", "\r\n").encode("cp437"))
@@ -376,7 +388,8 @@ def main(base, only=""):
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
                          ("msgs.ini", msgs_ini), ("file.ini", file_ini),
                          ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
-                         ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini)):
+                         ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini),
+                         ("ircd.ini", ircd_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
     screens(base)

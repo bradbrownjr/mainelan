@@ -96,7 +96,7 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 
 - [x] Decide between Gophernicus and [Synchronet Gopher](https://github.com/SynchronetBBS/sbbs/blob/master/exec/gopherservice.js). Gophernicus stays. Synchronet's service shows anyone who is on and who called lately, and has no setting to leave that out.
 - [x] Open Gopher, news, FTP, active users and quote of the day on the BBS, and test them from outside.
-- [ ] Decide on Finger, Hotline and IRC, which show members' addresses.
+- [x] Open Finger, Hotline, IRC and instant messages, and put IRC on the BBS's Chat menu.
 
 ### 6. I2P
 
