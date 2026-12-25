@@ -77,6 +77,8 @@ Working in the trial:
 - [x] Run a real DOS game. Barren Realms Elite starts, saves, turns away a second caller and recovers from a dropped call.
 - [x] Replace Synchronet's Legend of the Red Dragon with LORD.ts, with The Grab Bag and Pickle's Magic Garden converted for it.
 - [x] Add NetHack 5.0.1 and a Text Adventures section with Zork I, II and III. A dropped call saves a NetHack game.
+- [x] Add BBS Golf and Usurper Reborn, each in a sandbox with no network. A dropped call keeps the round or the hero.
+- [x] Send the sysop a message when Synchronet, a game or a program they need has a new version.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
 Opening to the public:

@@ -27,6 +27,8 @@ to 'set -e; cd ~/bbs
     sudo bash secure.sh
     sudo bash lordts.sh ~/bbs/igm
     sudo bash nethack.sh
+    sudo bash golf.sh
+    sudo bash usurper.sh
     sudo bash adventures.sh
     sudo systemctl daemon-reload
     sudo systemctl enable --now sbbs'

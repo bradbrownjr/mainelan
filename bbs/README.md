@@ -33,6 +33,10 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 `nethack.sh` builds [NetHack](https://www.nethack.org/) 5.0.1 from its source in about a minute. Copy `bbs/` to the VM, stop the BBS and run it as root. The program goes in `/opt/nethack`, which the BBS can't change and `backup.sh` skips. Games and scores are in `/sbbs/data/nethack`, which is backed up. Callers have one game each under their BBS name and can't reach a shell, debug mode or another caller's game. A dropped call saves the game, except in the tutorial, which NetHack never saves. Run it again to update, after checking NetHack's release notes for whether old saved games still open.
 
+`golf.sh` installs [BBS Golf](https://github.com/xbit44/BBSGolf32) and `usurper.sh` installs [Usurper Reborn](https://github.com/binary-knight/usurper-reborn), both from their authors' releases. Copy `bbs/` to the VM, stop the BBS and run them as root. The programs go in `/opt/bbsgolf` and `/opt/usurper`, which the BBS can't change and `backup.sh` skips. Players are in `/sbbs/data`, which is backed up. Each game runs in its own bubblewrap sandbox with no network. A dropped call keeps every golf stroke. Eight callers can play Usurper Reborn at once, since each takes about 200 MB of memory. In that game the sysop sees `%` for its own console, whose update command doesn't work here. The first start creates its world, which takes about a minute. Later ones take about 15 seconds.
+
+To update either one, take a backup, change `TAG` and `SHA` in its script to the new release's and run it again. GitHub shows the checksum beside each download. New versions can convert the saved games, so going back means restoring the backup.
+
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
@@ -69,6 +73,8 @@ These also run, and the firewall forwards them:
 **R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Only the sysop can upload files. Internet mail and FidoNet are off.
 
 ## Updating
+
+`ops/bbs_watch.py` looks for new versions once a day and sends them to ntfy. It reads what is installed from the `release` files the scripts leave in `/opt`. Nothing updates by itself except Debian's own packages.
 
 `COMMIT` in `install.sh` names the version, taken from Synchronet's [daily Linux builds](https://github.com/SynchronetBBS/sbbs/tree/dailybuild_linux-x64). Read [what's new](https://github.com/SynchronetBBS/sbbs/blob/master/docs/v322_new.md) and try a new version on a copy of the BBS first. Then change `COMMIT`, copy `bbs/` to the VM with its `pages` folder and run these there as root:
 

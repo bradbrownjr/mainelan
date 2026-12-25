@@ -174,7 +174,7 @@ def adventures(parts, folder):
         title = STORIES.get(stem, re.sub(r"[_-]+", " ", stem).title())
         # 12 is DOOR32.SYS. The settings are the ones install-xtrn.js gave LORD.ts and NetHack.
         parts.append((f"[prog:TEXT:{code}]", [
-            f"\tcode={code}", f"\tname={title}", f"\tcmd=bash play.sh %f {file}", "\ttype=12",
+            f"\tcode=TEXT:{code}", f"\tname={title}", f"\tcmd=bash play.sh %f {file}", "\ttype=12",
             "\tsettings=1196037", "\texecution_ars=ANSI AND NOT GUEST",
             "\tstartup_dir=../xtrn/adventures/"]))
     return parts

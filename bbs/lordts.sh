@@ -32,6 +32,8 @@ chown -R root:root "$work/node" "$work/game"
 install -d /opt/lordts
 rm -rf /opt/lordts/node /opt/lordts/game
 mv "$work/node" "$work/game" /opt/lordts/
+# ops/bbs_watch.py reads this to look for newer ones.
+printf 'talisto/LORD.ts %s main\nnodejs/node %s %s.\n' $LORD $NODE ${NODE%%.*} > /opt/lordts/release
 
 install -d -o sbbs -g sbbs -m 750 /sbbs/data/lordts /sbbs/repo/xtrn/lordts
 install -o sbbs -g sbbs -m 750 "$here"/games/lordts/* /sbbs/repo/xtrn/lordts/

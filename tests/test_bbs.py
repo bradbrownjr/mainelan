@@ -32,6 +32,7 @@ class Adventures(unittest.TestCase):
         self.assertEqual(once, self.menu("zork1.z3", "my_story.z5", ini=once))
         self.assertIn("name=Zork I: The Great Underground Empire", once)
         self.assertIn("name=My Story", once)
+        self.assertIn("code=TEXT:ZORK1", once)  # Synchronet's installer needs the section here.
         self.assertIn("cmd=bash play.sh %f my_story.z5", once)
         self.assertNotIn("bad", once)
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:TEXT]"))

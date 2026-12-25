@@ -31,6 +31,7 @@ install -m 644 "$here/games/nethack/sysconf" "$work/out/sysconf"
 infocmp -x pcansi | sed 's/~\\376/~\\372/' > "$work/pcansi"
 grep -q '~\\372' "$work/pcansi"
 tic -x -o "$work/out/terminfo" "$work/pcansi"
+echo "NetHack/NetHack $TAG" > "$work/out/release"  # ops/bbs_watch.py reads this to look for newer ones.
 chown -R root:root "$work/out"
 chmod 755 "$work/out"
 rm -rf /opt/nethack
@@ -43,5 +44,6 @@ for file in perm record logfile xlogfile livelog; do
 done
 install -o sbbs -g sbbs -m 750 "$here"/games/nethack/{play.sh,install-xtrn.ini} /sbbs/repo/xtrn/nethack/
 cd /
-grep -q '^\[prog:GAMES:NETHACK\]' /sbbs/ctrl/xtrn.ini ||
-    sudo -u sbbs /sbbs/exec/jsexec -n -c /sbbs/ctrl install-xtrn.js ../xtrn/nethack -auto </dev/null
+listed() { grep -q '^\[prog:GAMES:NETHACK\]' /sbbs/ctrl/xtrn.ini; }
+listed || sudo -u sbbs /sbbs/exec/jsexec -n -c /sbbs/ctrl install-xtrn.js ../xtrn/nethack -auto </dev/null
+listed  # The installer doesn't always say when it fails.

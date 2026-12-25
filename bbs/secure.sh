@@ -19,6 +19,8 @@ chmod -R u=rwX,go=rX "$web"
 
 # DOS games run in a sandbox that shows them only their own folder. configure.py turns it on.
 install -D -o root -g root -m 755 "$(dirname "$0")/dosjail.sh" /opt/mainelan/dosjail.sh
+# ops/bbs_watch.py reads this to look for newer ones.
+echo "rickparrish/fTelnet $FTELNET master" > /opt/mainelan/release
 
 # The BBS runs as sbbs. It can reach other boards on the Internet by FTP, IRC, Finger, active users and
 # instant messages, and nothing on private networks. Web ports stay shut, so callers can't use the BBS to
