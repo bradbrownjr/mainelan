@@ -91,7 +91,7 @@ Use the [private build instructions](../eepsite/README.md) for updates. Use the 
 
 ## Combined publishing
 
-`./publish.py` in the repository root is a menu for everyday updates. It writes and edits pages, runs the tests, commits, pushes, publishes to every service including the BBS, adds and edits directory listings, opens our pages on each network, runs the backups and undoes a release. It reads server names from `~/.config/mainelan/config`, and `ops/config.example` shows the format. The steps below are what it runs.
+`./publish.py` in the repository root is a menu for everyday updates. It writes and edits pages, runs the tests, commits, pushes, publishes to every service including the BBS, adds and edits directory listings, opens our pages on each network, runs the backups, opens the BBS's setup program and undoes a release. It reads server names from `~/.config/mainelan/config`, and `ops/config.example` shows the format. The steps below are what it runs.
 
 Write one public story per file in `website/content/bulletins/`. Follow the existing story’s three front matter fields and date format. Use lowercase alphanumeric slugs with hyphens, short paragraphs and simple Markdown. Keep private drafts and destination lists outside the checkout. The publisher rejects future stories and unsupported markup. Check ASCII conversion before committing.
 

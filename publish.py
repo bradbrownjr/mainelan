@@ -263,6 +263,17 @@ def back_up():
     print(f"\nNot backed up: {', '.join(failed)}" if failed else "\nEverything is backed up.")
 
 
+def bbs_settings():
+    host = settings().get("BBS_HOST")
+    if not host:
+        raise Stop(f"Set BBS_HOST in {CONFIG}")
+    print("\nThis opens SCFG, Synchronet's own setup program. Esc backs out, and it asks before saving.\n"
+          "Upgrades put back the settings listed in bbs/configure.py, so change those there too.")
+    input("Press Enter to open it.")
+    if not run("ssh", "-t", host, "cd / && sudo -u sbbs env TERM=xterm-256color /sbbs/exec/scfg /sbbs/ctrl"):
+        raise Stop("SCFG didn't open or closed early. Check that the BBS's VM is running.")
+
+
 def show_key():
     path = CONFIG.with_name("recovery.agekey")
     if not path.exists():
@@ -301,7 +312,8 @@ MENU = [("Write a new story", new_story), ("Edit a page or BBS screen", edit_pag
         ("Edit a directory", directory), ("Visit Gopher, Gemini, NomadNet, I2P or the BBS", visit),
         ("Publish the gateway's own pages", gateway), ("See what's waiting to publish", waiting),
         ("Check the live pages", verify), ("Undo the last publish", undo),
-        ("Back everything up", back_up), ("Show the recovery key", show_key)]
+        ("Back everything up", back_up), ("Show the recovery key", show_key),
+        ("Change BBS settings", bbs_settings)]
 
 
 def main():
