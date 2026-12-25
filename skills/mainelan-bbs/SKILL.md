@@ -105,7 +105,7 @@ LORD.ts uses the commit the sibling `rns-lord` repository uses, so check that re
 
 ## Pitfalls
 
-- "The BBS is in use" or "Someone left in the last few minutes": wait and try again. Don't stop the BBS under a caller, and don't get around `idle.sh`.
+- "The BBS is in use" or "Someone left in the last few minutes": wait and try again. Don't stop the BBS under a caller, and don't get around `idle.sh`. Your own SSH call or `ssh-keyscan` to port 2222 counts as a caller too.
 - `XTRN_IO_INTS` no longer exists in Synchronet 3.22. Use `XTRN_STDIO`, and only for games that use standard input/output. A socket game must not have it.
 - This BBS leaves the real name empty in DOOR32.SYS. A game that refuses that needs the name filled in, as `games/golf/play.sh` does.
 - A changed `install-xtrn.ini` has no effect on a game that is already listed. Tell Brad if an entry in `/sbbs/ctrl/xtrn.ini` has to change.
@@ -120,5 +120,7 @@ Keep it short. Brad doesn't want long test runs.
 1. `bbs/doors.sh versions` lists the door and has no "Can't look up" line for it.
 2. `python3 -m unittest discover -s tests` passes.
 3. Ask Brad to open the game once from the Games menu, or do it over SSH if Brad gives you a login. If it doesn't open, look in `/sbbs/data/NAME/door.log` and the BBS log.
+
+After testing as a member, take the traces away: delete the test account with `bbs/sysop.sh delete-member`, remove its character from the game, and take its lines out of `/sbbs/data/logon.lst` and `logon.jsonl`, which callers see as the caller list. Copy those two files first, and remove only the test account's lines.
 
 Report what was installed, whether the check passed, and what you didn't test.
