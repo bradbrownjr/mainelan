@@ -10,7 +10,9 @@ source "$HOME/.config/mainelan/config"
 key="$HOME/.config/mainelan/recovery.agekey"
 to() { ssh -oBatchMode=yes "$host" "$@"; }
 to 'test -x /sbbs/exec/sbbs && id sbbs >/dev/null' || { echo "Run install.sh on $host first." >&2; exit 1; }
-if to 'sudo test -e /root/bbs-sysop'; then
+# A new install has at most the guest account.
+members=$(to 'sudo cat /sbbs/data/user/user.tab 2>/dev/null | wc -l')
+if [ "$members" -gt 1 ]; then
     echo "$host already holds a BBS. Restore onto a new VM." >&2
     exit 1
 fi
