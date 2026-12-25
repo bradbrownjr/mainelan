@@ -49,7 +49,7 @@ The system password in `ctrl/main.ini` also locks the SSH host key. To change it
 
 Before stopping or restarting the BBS, run `ssh "$BBS_HOST" 'sudo bash -s' < bbs/idle.sh`. It says who is on, or that the last caller's games may not be saved yet. The backup runs it by itself and won't stop the BBS under a caller.
 
-Twelve callers can be on at once. `LINES` in `configure.py` sets the number.
+Twenty-four callers can be on at once, and an idle caller is disconnected after an hour. `LINES` in `configure.py` sets the number.
 
 SSH, the website and the browser terminal are on. Callers use `ssh -p 1978 bbs.mainelan.net`, which the firewall forwards to port 2222. Telnet (port 23) is for the browser terminal and old computers on the home network, and the firewall doesn't forward it. Rlogin is off, and no outside message network is connected.
 

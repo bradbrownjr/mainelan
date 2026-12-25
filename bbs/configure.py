@@ -29,7 +29,7 @@ SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "ActiveUser-U
 # Scheduled jobs. GETIMLST fetches the list of boards that take instant messages, once a day.
 EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE", "GETIMLST"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
-LINES = 12
+LINES = 24
 STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: The Wizard of Frobozz",
            "zork3": "Zork III: The Dungeon Master"}
 
@@ -85,7 +85,8 @@ def main_ini(parts):
     if get(parts, "", "password") == "SYSPASS":
         put(parts, "", password=secrets.token_hex(8).upper())
     put(parts, "", name="MaineLAN", qwk_id="MAINELAN", location="Maine", operator="Roen",
-        min_password_length="8", autodel="0", new_install="false")
+        min_password_length="8", autodel="0", new_install="false",
+        max_getkey_inactivity="1h")
     # Ask new callers for a name or alias and a location, and keep their capitals.
     # No birth date, real name, phone, address or email (UQ_* in sbbsdefs.h).
     # Restriction M: no mail to outside systems.
@@ -114,6 +115,7 @@ def sbbs_ini(parts):
         TrustedProxies=proxies(),
         # Three callers from one address can wait at the login prompt, for two minutes each.
         MaxConcurrentConnections="3", MaxLoginInactivity="2m",
+        MaxSessionInactivity="65m",  # Longer than max_getkey_inactivity, which warns callers first.
         # Telnet is for the browser terminal and old computers at home. The firewall doesn't forward it.
         TelnetInterface="0.0.0.0", RLoginInterface="127.0.0.1",
         Pet40Port="0", Pet80Port="0", UseDOSemu="true", DOSemuPath="/usr/libexec/dosemu2/dosemu2.bin")
