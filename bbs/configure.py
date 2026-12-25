@@ -84,7 +84,7 @@ def main_ini(parts):
     body[:] = [f"\t{n}=../node{n}/" for n in range(1, LINES + 1)] + [""]
     if get(parts, "", "password") == "SYSPASS":
         put(parts, "", password=secrets.token_hex(8).upper())
-    put(parts, "", name="MaineLAN", qwk_id="MAINELAN", location="Maine", operator="Brad",
+    put(parts, "", name="MaineLAN", qwk_id="MAINELAN", location="Maine", operator="Roen",
         min_password_length="8", autodel="0", new_install="false")
     # Ask new callers for a name or alias and a location, and keep their capitals.
     # No birth date, real name, phone, address or email (UQ_* in sbbsdefs.h).
