@@ -83,7 +83,7 @@ bash bbs/upgrade.sh build    # callers can stay on
 bash bbs/upgrade.sh switch   # stops the BBS briefly, once nobody is on
 ```
 
-Take a backup before `switch`. If something is wrong afterward, `bash bbs/upgrade.sh back` returns to the version before, but loses anything callers did since. Remove `/sbbs-before` once you're happy with the new one.
+Take a backup before `switch`. If something is wrong afterward, `bash bbs/upgrade.sh back` returns to the version before, but loses anything callers did since. `/sbbs-before` holds that one version. The next `switch` replaces it once the BBS is running.
 
 After each upgrade, go through `synchronet-concerns.md` in the private operations notes. Mark what the new version fixed, and add any new flaw or data leak found in it. `configure.py` stops if a settings file has changed in a way it doesn't expect.
 

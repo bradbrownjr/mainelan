@@ -2,12 +2,13 @@
 # Move the BBS to the Synchronet commit named in install.sh. Run as root in the VM, from a copy of bbs/.
 #   upgrade.sh build    Compile it in /sbbs-next. Callers can stay on.
 #   upgrade.sh switch   Stop the BBS, keep the old copy in /sbbs-before, move to the new one and start.
+#                       The copy from the upgrade before that is deleted once the BBS is running.
 #   upgrade.sh back     Return to /sbbs-before. Loses anything callers did since the switch.
 # Steps follow wiki.synchro.net/install:nix#updating. Take a backup before switching.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 COMMIT=$(sed -n 's/^COMMIT=//p' "$here/install.sh")
-next=/sbbs-next before=/sbbs-before
+next=/sbbs-next before=/sbbs-before older=/sbbs-before-older
 as() { (cd / && sudo -u sbbs "$@"); }
 
 build() {
@@ -45,9 +46,10 @@ carried() {
 
 switch() {
     test -x "$next/repo/src/sbbs3/gcc.linux.x64.exe.release/sbbs" || { echo "Run upgrade.sh build first." >&2; exit 1; }
-    [ ! -e "$before" ] || { echo "Remove $before from the last upgrade first." >&2; exit 1; }
+    [ ! -e "$older" ] || { echo "The last switch didn't finish. Run upgrade.sh back first." >&2; exit 1; }
     bash "$here/idle.sh"
     systemctl stop sbbs
+    [ ! -e "$before" ] || mv "$before" "$older"
     install -d -o sbbs -g sbbs -m 700 "$before"
     trap 'echo "The upgrade failed. Run upgrade.sh back." >&2' ERR
     cp -a /sbbs/ctrl /sbbs/data /sbbs/mods "$before/"
@@ -73,7 +75,10 @@ switch() {
     as python3 -B /sbbs/temp/configure/configure.py /sbbs
     rm -r /sbbs/temp/configure
     systemctl start sbbs
+    sleep 10
+    systemctl is-active --quiet sbbs
     trap - ERR
+    rm -rf "$older"
     echo "Carried over $(wc -l < "$before/carried") files. The old version is in $before."
     echo "Now go through synchronet-concerns.md in the private operations notes."
 }
@@ -88,6 +93,7 @@ back() {
         mv "$before/$part" "/sbbs/$part"
     done
     rm -r "$before"
+    [ ! -e "$older" ] || mv "$older" "$before"
     cp /sbbs/repo/install/systemd/sbbs.service /etc/systemd/system/
     systemctl daemon-reload
     systemctl start sbbs
@@ -96,5 +102,5 @@ back() {
 
 case "${1:-}" in
 build | switch | back) "$1" ;;
-*) sed -n '2,6s/^# //p' "$0"; exit 1 ;;
+*) sed -n '2,7s/^# //p' "$0"; exit 1 ;;
 esac
