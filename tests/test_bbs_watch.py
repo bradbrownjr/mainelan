@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops"))
-from bbs_watch import decide, problems, updates
+from bbs_watch import SYNCHRONET, decide, problems, synchronet, updates
 
 UP = "active\n0.0.0.0:2222\n0.0.0.0:80\n[::]:1123\n127.0.0.1:23\n"
 
@@ -49,6 +49,28 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(message(33, "v3", 30), [["bbs", "has"]])
         programs[-1][2] = "3"
         self.assertEqual(message(34, "v3", 31), [["dosemu2", "has"]])
+
+    def test_lists_synchronet_changes_once(self):
+        state, bases = {}, []
+
+        def message(day, running, found):
+            def arrived(repo, base, branch):
+                bases.append(base)
+                return found
+            return synchronet(state, [[SYNCHRONET, running, "daily"]], day * 86400, arrived)
+
+        found = [("b1", "Fix a crash (CID 1)"), ("b2", "FidoNet nodelist change"), ("b3", "Better mail")]
+        (subject, text, _), = message(1, "a1", found)
+        self.assertEqual(subject, "Synchronet: 3 new changes")
+        self.assertEqual(text.splitlines()[:2], ["- Better mail", "- Fix a crash"])
+        self.assertIn("1 more for parts we don't use.", text)
+        self.assertEqual(message(1.5, "a1", found), [])  # Already looked that day.
+        self.assertEqual(message(2, "a1", []), [])
+        (_, text, _), = message(3, "a1", [(f"c{n}", "x" * 200) for n in range(90)])
+        self.assertLess(len(text.encode()), 4096)
+        self.assertIn(" others.", text)
+        message(4, "b9", found)
+        self.assertEqual(bases, ["a1", "b3", "b3", "b9"])  # An upgrade starts the list again.
 
 
 if __name__ == "__main__":

@@ -15,6 +15,10 @@ import urllib.request
 
 DAY = 86400
 STATE = Path.home() / ".local/state/mainelan/bbs-watch.json"
+SYNCHRONET = "SynchronetBBS/sbbs"
+# Parts of Synchronet that MaineLAN doesn't run, by the words its changes use for them.
+UNUSED = re.compile(r"fido|\bfts-|\bftn|\bftsc|nodelist|nodediff|netmail|tickit|binki?[tp]|sexpots|sbbsecho|echocfg|d-modem"
+                    r"|modem|voip|\bimi\b|\bitn\b|qwk|telink|win32|windows|msvc|borland|jsdocs|\btests?\b", re.I)
 PORTS = {"2222": "SSH", "80": "the web pages", "1123": "the browser terminal"}
 REMOTE = """systemctl is-active sbbs || true
 ss -ltnH | awk '{print $4}'
@@ -72,6 +76,52 @@ def changes(repo, running, branch):
     """How many changes the project has made since the commit we run."""
     # https://docs.github.com/en/rest/commits/commits#compare-two-commits
     return github(f"{repo}/compare/{running}...{branch}?per_page=1")["ahead_by"]
+
+
+def arrived(repo, base, branch):
+    """Commits on the branch since base, oldest first, as (id, title)."""
+    found = []
+    for page in range(1, 11):  # At most 1,000 changes.
+        batch = github(f"{repo}/compare/{base}...{branch}?per_page=100&page={page}")["commits"]
+        found += [(c["sha"], c["commit"]["message"].split("\n")[0]) for c in batch]
+        if len(batch) < 100:
+            break
+    return found
+
+
+def synchronet(state, programs, now, arrived=arrived):
+    """Once a day, the titles of Synchronet's changes since the last message, leaving out parts we don't run."""
+    ours = next((p for p in programs if p[0] == SYNCHRONET and len(p) == 3), None)
+    if not ours or now - state.get("synchronet_looked", 0) < DAY:
+        return []
+    state["synchronet_looked"] = now
+    _, running, branch = ours
+    told = state.get("synchronet", {})
+    # After an upgrade, start again from the version we moved to.
+    base = told["head"] if told.get("running") == running else running
+    try:
+        found = arrived(SYNCHRONET, base, branch)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"Can't look up Synchronet: {error}")
+        return []
+    if not found:
+        return []
+    state["synchronet"] = {"running": running, "head": found[-1][0]}
+    titles = [title for _, title in reversed(found) if not UNUSED.search(title)]
+    titles.sort(key=lambda title: "(CID" in title)  # Fixes from a code scanner go last.
+    end = f"\nhttps://github.com/{SYNCHRONET}/compare/{base[:10]}...{found[-1][0][:10]}"
+    if unused := len(found) - len(titles):
+        end = f"\n{unused} more for parts we don't use." + end
+    text, left = "", len(titles)
+    for title in titles:
+        line = "- " + "".join(filter(str.isprintable, title.split(" (CID")[0]))[:150] + "\n"
+        # ntfy turns a message over 4,096 bytes into a file: https://docs.ntfy.sh/publish/#limitations
+        if len((text + line + end).encode()) > 3900:
+            break
+        text, left = text + line, left - 1
+    if left:
+        text += f"And {left} others.\n"
+    return [(f"Synchronet: {len(found)} new change{'' if len(found) == 1 else 's'}", (text + end).strip(), "normal")]
 
 
 def updates(state, programs, now, newest=newest, changes=changes):
@@ -137,7 +187,9 @@ def tell(subject, text, level):
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     wrong, news, programs = look(state)
-    messages = decide(state, wrong, news) + updates(state, programs, time.time())
+    now = time.time()
+    messages = decide(state, wrong, news) + synchronet(state, programs, now)
+    messages += updates(state, [p for p in programs if p[0] != SYNCHRONET], now)
     for message in messages:
         print(*message)
         tell(*message)

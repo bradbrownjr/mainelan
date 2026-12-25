@@ -35,7 +35,7 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 `golf.sh` installs [BBS Golf](https://github.com/xbit44/BBSGolf32) and `usurper.sh` installs [Usurper Reborn](https://github.com/binary-knight/usurper-reborn), both from their authors' releases. Copy `bbs/` to the VM, stop the BBS and run them as root. The programs go in `/opt/bbsgolf` and `/opt/usurper`, which the BBS can't change and `backup.sh` skips. Players are in `/sbbs/data`, which is backed up. Each game runs in its own bubblewrap sandbox with no network. A dropped call keeps every golf stroke. Eight callers can play Usurper Reborn at once, since each takes about 200 MB of memory. In that game the sysop sees `%` for its own console, whose update command doesn't work here. The first start creates its world, which takes about a minute. Later ones take about 15 seconds.
 
-To update either one, take a backup, change `TAG` and `SHA` in its script to the new release's and run it again. GitHub shows the checksum beside each download. New versions can convert the saved games, so going back means restoring the backup.
+To update either one, change `TAG` and `SHA` in its script to the new release's and run `bbs/doors.sh install golf` or `usurper` from the development machine. It takes a backup first and stops the BBS while the script runs. GitHub shows the checksum beside each download. New versions can convert the saved games, so going back means restoring the backup.
 
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
@@ -74,7 +74,7 @@ These also run, and the firewall forwards them:
 
 ## Updating
 
-`ops/bbs_watch.py` looks for new versions once a day and sends them to ntfy. It reads what is installed from the `release` files the scripts leave in `/opt`. Nothing updates by itself except Debian's own packages.
+`ops/bbs_watch.py` looks for new versions once a day and sends them to ntfy, with a list of what changed in Synchronet. It reads what is installed from the `release` files the scripts leave in `/opt`, so a new game is watched once its script writes one. `bbs/doors.sh versions` makes the same check at any time. Nothing updates by itself except Debian's own packages.
 
 `COMMIT` in `install.sh` names the version, taken from Synchronet's [daily Linux builds](https://github.com/SynchronetBBS/sbbs/tree/dailybuild_linux-x64). Read [what's new](https://github.com/SynchronetBBS/sbbs/blob/master/docs/v322_new.md) and try a new version on a copy of the BBS first. Then change `COMMIT`, copy `bbs/` to the VM with its `pages` folder and run these there as root:
 

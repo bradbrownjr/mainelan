@@ -77,6 +77,8 @@ openssl s_client -connect mainelan.net:443 -servername mainelan.net </dev/null 2
 
 The shared source is [skills/mainelan/SKILL.md](../skills/mainelan/SKILL.md). After edits, validate the skill and refresh the local copies in ~/.agents/skills/mainelan, ~/.claude/skills/mainelan and ~/.hermes/skills/mainelan. Include agents/openai.yaml in the Codex copy. Restart clients that cache the skill list.
 
+[skills/mainelan-bbs/SKILL.md](../skills/mainelan-bbs/SKILL.md) covers the BBS and its door games. It is for Hermes, and its copy goes in ~/.hermes/skills/mainelan-bbs.
+
 ### Check the public Reticulum route
 
 Run `./ops/check-gateway.sh` from the development LXC after installing the monitor. The external SSH host must permit local port forwarding. The command opens a temporary loopback listener and the external host resolves and connects to gateway.mainelan.net on TCP 4242. An isolated client fetches the gateway home page and NODES through that route. The check prints timings, discards the page bodies and closes the tunnel. It has no effect on the public status display.
