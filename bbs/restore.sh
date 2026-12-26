@@ -30,6 +30,10 @@ to 'set -e; cd ~/bbs
     sudo bash golf.sh
     sudo bash usurper.sh
     sudo bash adventures.sh
+    sudo bash anetprism.sh
+    sudo bash dragrace.sh
+    sudo bash stradio.sh
+    sudo bash wordle.sh
     sudo systemctl daemon-reload
     sudo systemctl enable --now sbbs'
 echo "Restored. Run update.sh with BBS_HOST=$host to refresh the screens and pages."

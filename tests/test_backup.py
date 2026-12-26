@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 import unittest
@@ -22,6 +23,14 @@ class PruneTests(unittest.TestCase):
     def test_leaves_other_files_alone(self):
         others = ["mainelan-20261201T000000Z.tar.gz.age", "bbs-20261201T000000Z.tar.gz.age.part", "notes.txt"]
         self.assertEqual(old([*others, *map(name, range(1, 16))]), [name(1)])
+
+    def test_restore_rebuilds_every_program_the_backup_leaves_out(self):
+        bbs = Path(__file__).resolve().parents[1] / "bbs"
+        restore = (bbs / "restore.sh").read_text()
+        # These put a program in /opt. The build folders in /opt don't count.
+        for script in bbs.glob("*.sh"):
+            if re.search(r'^(mv .*|install .*) /opt/', script.read_text(), re.M):
+                self.assertIn(f"sudo bash {script.name}", restore)
 
 
 if __name__ == "__main__":

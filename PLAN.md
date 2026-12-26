@@ -135,4 +135,5 @@ Later: RIP graphics, and legacy Telnet as a separate decision.
 - [x] Keep accounts separate on each service. Many people will only use one.
 - [ ] Forward messages between networks only as a separate decision, with the writers' consent.
 - [x] Back up the BBS every night.
-- [ ] Keep a copy of the backups somewhere other than the Unraid server.
+- [x] Practice restoring the BBS from a backup. Do it again after big changes.
+- [ ] Keep a copy of the backups somewhere other than the Unraid server, once there is a place for it.

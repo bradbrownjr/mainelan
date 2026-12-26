@@ -117,3 +117,5 @@ The backup holds the settings, members, messages, files and games in progress. I
 2. Copy `bbs/` to it and run `sudo bash bbs/install.sh`. It compiles Synchronet, which takes about 20 minutes.
 3. From here, run `bbs/restore.sh bradb@new-vm bbs-DATE.tar.gz.age`. It needs the recovery key and the rns-lord repository beside this one.
 4. Set `BBS_HOST` to the new VM in `~/.config/mainelan/config` and run `bbs/update.sh`.
+
+The last practice restore was on December 26, 2026, on a private copy inside the BBS VM. The members, posts and games in progress came back, the game programs were rebuilt in about three minutes, and the games tried all opened. It used the Synchronet already compiled there, so step 2 wasn't tested. A script that puts a new game in `/opt` also needs a line in `restore.sh`, and `tests/test_backup.py` fails without it.
