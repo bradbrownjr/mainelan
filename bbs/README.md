@@ -41,6 +41,12 @@ Press Enter to confirm, then Escape to accept the rules. One caller can play at 
 
 To update either one, change `TAG` and `SHA` in its script to the new release's and run `bbs/doors.sh install golf` or `usurper` from the development machine. It takes a backup first and stops the BBS while the script runs. GitHub shows the checksum beside each download. New versions can convert the saved games, so going back means restoring the backup.
 
+`dragrace.sh` installs [BBS Drag Racing](https://www.bbswordle.com/bbsrace/), a freeware 2025 update of the 1993 CattyWare game. The program goes in `/opt/dragrace` and its racers are in `/sbbs/data/dragrace`. The author's site has no list of releases, so the daily check can't see a new version. If the installer's checksum fails, there is one.
+
+`stradio.sh` installs [SyncTERM Radio](https://github.com/RealDeuce/stradio), which plays music in the background while callers use the BBS. It is under Games, in Main. It needs a SyncTERM from late December 2026 or newer, and tells other callers so. The program and its four stations go in `/opt/stradio`, and each caller's choice is in `/sbbs/data/stradio`. The music is public domain or, for Silver Screen, by Tanner Helland under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station's credits are sent with it. The first time a caller picks a station, its tracks are sent to them, up to about 3 MB.
+
+Install or update either one with `bbs/doors.sh install dragrace` or `stradio`.
+
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.

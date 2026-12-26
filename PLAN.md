@@ -80,8 +80,10 @@ Working in the trial:
 - [x] Add BBS Golf and Usurper Reborn, each in a sandbox with no network. A dropped call keeps the round or the hero.
 - [x] Send the sysop a message when Synchronet, a game or a program they need has a new version.
 - [x] Draw the BBS screens for terminals with RIPscrip or sixel graphics.
-- [ ] Add doors from [CattyWare](https://github.com/xbit44/cattyware), early 1990s games by Neubauer Applications Uncorp. The compiled copies are on [x-bit.org](https://x-bit.org/info/catty/cattyware.html). Choose which ones to run first.
-- [ ] Add [SyncTERM Radio](https://github.com/RealDeuce/stradio), background music stations a caller can pick. It needs a SyncTERM build from late December 2026 or newer. Choose music MaineLAN is allowed to play.
+- [x] Add BBS Drag Racing, updated for Linux from the [CattyWare](https://github.com/xbit44/cattyware) original.
+- [ ] Choose from the other CattyWare games, which are for DOS: Backgammon, Yahtzee, Poker, Xeno-Quest and Space Quest 2112.
+- [ ] Consider [Trade Wars 2002](https://www.eisonline.com/tw-dev/). A registered copy may be hosted and customized here, but modified copies may not be shared, so keep any changes out of this repository. Its owner is building a new version for several platforms. Decide between registering the current one and waiting.
+- [x] Add [SyncTERM Radio](https://github.com/RealDeuce/stradio), background music for callers with a SyncTERM from late December 2026 or newer.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
 Opening to the public:
