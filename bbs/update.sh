@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 source "$HOME/.config/mainelan/config"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
-cp -r configure.py art.py art screens mods web "$tmp"
+cp -r configure.py art.py ripscrip.py art screens mods web "$tmp"
 python3 pages.py "$tmp/pages"
 tar -C "$tmp" -cf - . | ssh -oBatchMode=yes "$BBS_HOST" 'set -eu
     cd /; d=$(mktemp -d); trap "rm -rf $d" EXIT

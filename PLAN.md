@@ -41,7 +41,7 @@ Keep the website, Reticulum gateway, NomadNet node, and eepsite available during
 ### 1. Foundation
 
 - [x] Establish the public repository, purpose, and directory privacy rules.
-- [x] Adapt the Lakeside Maine artwork for ASCII, ANSI and Micron. RIP is a later extra for the BBS.
+- [x] Adapt the Lakeside Maine artwork for ASCII, ANSI and Micron.
 - [x] Document build and deployment procedures for maintainers and shared assistant skills. Keep machine-specific settings local.
 - [x] Automate validated releases and rollback. Monitor the public website and MaineLAN’s own NomadNet home page every five minutes.
 
@@ -79,6 +79,9 @@ Working in the trial:
 - [x] Add NetHack 5.0.1 and a Text Adventures section with Zork I, II and III. A dropped call saves a NetHack game.
 - [x] Add BBS Golf and Usurper Reborn, each in a sandbox with no network. A dropped call keeps the round or the hero.
 - [x] Send the sysop a message when Synchronet, a game or a program they need has a new version.
+- [x] Draw the BBS screens for terminals with RIPscrip or sixel graphics.
+- [ ] Add doors from [CattyWare](https://github.com/xbit44/cattyware), early 1990s games by Neubauer Applications Uncorp. The compiled copies are on [x-bit.org](https://x-bit.org/info/catty/cattyware.html). Choose which ones to run first.
+- [ ] Add [SyncTERM Radio](https://github.com/RealDeuce/stradio), background music stations a caller can pick. It needs a SyncTERM build from late December 2026 or newer. Choose music MaineLAN is allowed to play.
 - [ ] Register Barren Realms Elite or remove it by February 21, 2027.
 
 Opening to the public:

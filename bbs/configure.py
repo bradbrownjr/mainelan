@@ -295,7 +295,10 @@ def screens(base):
                 target.with_suffix(kind).write_bytes(text)
     import art  # doors.sh sends this file by itself to sort the games.
     for screen, text in art.build(source).items():
-        (base / "mods" / "text" / f"{screen}.c80.msg").write_bytes(encode(text))
+        (base / "mods" / "text" / screen).write_bytes(encode(text))
+    here = Path(__file__).resolve().parent
+    shutil.copytree(here / "art" / "sixel", base / "mods" / "text" / "sixel", dirs_exist_ok=True)
+    shutil.copyfile(here / "mods" / "picture.js", base / "mods" / "picture.js")
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
               "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
               "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}

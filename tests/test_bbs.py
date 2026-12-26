@@ -4,7 +4,12 @@ import re
 import tempfile
 import unittest
 
-from bbs import art
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
+
+import art
+import ripscrip
 from bbs.configure import adventures, by_name, join, split
 from bbs.pages import build
 from publications import stories
@@ -18,6 +23,14 @@ def plain(text):
     text = re.sub(r"\{[a-z0-9]\}|\x01.|@(CLEAR|PAUSE|POFF|PON|RESETPAUSE|BAR(ATTR)?(:\w+)?)@", "", text)
     text = re.sub(r"@[A-Z]+-L(\d+)@", lambda m: "x" * int(m[1]), text)
     return "\n".join(map(columns, text.split("\n")))
+
+
+def versions(text):
+    """The screen for terminals with sixel, then the one with block art"""
+    text = re.sub(r"@EXEC:[^@]*@|@HOME@", "", text)
+    text = re.sub(r"@GOTOXY:1,(\d+)@", lambda m: "\n" * (int(m[1]) - 1), text)
+    start, sixel, blocks, end = re.fullmatch(r"(.*)@IF:SIXEL@(.*)@ELSE@(.*)@ENDIF@(.*)", text, re.S).groups()
+    return start + sixel + end, start + blocks + end
 
 
 def columns(line):
@@ -76,22 +89,48 @@ class Screens(unittest.TestCase):
                 self.assertLess(len(line), 80, f"{path.name}: {line}")
 
     def test_screens_with_pictures_fit(self):
-        shown = art.build()
+        shown = {name.removesuffix(".c80.msg"): text for name, text in art.build().items() if name.endswith(".msg")}
+        self.assertEqual(len(shown), 7)
+        for name, both in shown.items():
+            source = ROOT / f"bbs/screens/{name}.txt"
+            self.assertTrue(source.exists(), f"{name} needs a plain version")
+            picture = re.search(r"@EXEC:picture\\x20(\w+),\d+,\d+@", both)[1]
+            self.assertTrue((ROOT / f"bbs/art/sixel/{picture}.six").read_bytes().endswith(b"\x1b\\"), name)
+            for text in versions(both):
+                text.encode("cp437")
+                lines = plain(text).splitlines()
+                self.assertLessEqual(len(lines), 22, name)
+                for line in lines:
+                    self.assertLess(len(line), 80, f"{name}: {line}")
+                # The picture versions offer the same choices as the plain one.
+                self.assertEqual(re.findall(r"@BAR:(\w)@", text), re.findall(r"@BAR:(\w)@", source.read_text(encoding="utf-8")))
+            self.assertIn("▀", both)
+
+    def test_ripscrip_screens(self):
+        shown = {name: text for name, text in art.build().items() if name.endswith(".rip")}
+        self.assertEqual(len(shown), 7)
         for name, text in shown.items():
-            self.assertTrue((ROOT / f"bbs/screens/{name}.txt").exists(), f"{name} needs a plain version")
             text.encode("cp437")
-            lines = plain(text).splitlines()
-            self.assertLessEqual(len(lines), 22, name)
-            for line in lines:
-                self.assertLess(len(line), 80, f"{name}: {line}")
-            # The picture version offers the same choices as the plain one.
-            keys = re.findall(r"@BAR:(\w)@", text)
-            self.assertEqual(keys, re.findall(r"@BAR:(\w)@", (ROOT / f"bbs/screens/{name}.txt").read_text(encoding="utf-8")))
-        for name in ("answer", "menu/main", "menu/e-mail", "menu/chat", "menu/logoff", "menu/xtrn_head"):
-            self.assertIn("▀", shown[name])
+            for line in text.splitlines():
+                self.assertFalse("!|" in line[1:], f"{name}: a command has to start its line")
+                if line.startswith("!|"):
+                    self.assertTrue(line.isascii() and len(line) < 100, f"{name}: {line}")
+            self.assertIn("\n!|#|#|#\n", text, f"{name}: buttons need this to work")
+            source = (ROOT / f"bbs/screens/{name.removesuffix('.rip')}.txt").read_text(encoding="utf-8")
+            keys = re.findall(r"@BAR:(\w)@", source)
+            self.assertEqual(sorted(re.findall(r"<>(\w)(?=[|\n])", text)), sorted(keys), name)
+
+    def test_drawings_stay_on_the_screen(self):
+        for name, draw in ripscrip.PICTURES.items():
+            for command in draw().commands:
+                if command[1] not in "BLpo":
+                    continue
+                values = [int(pair, 36) for pair in re.findall("..", command[2:])]
+                points = {"B": values, "L": values, "p": values[1:], "o": values[:2]}[command[1]]
+                self.assertTrue(all(x < 640 for x in points[::2]) and all(y < 350 for y in points[1::2]), f"{name}: {command}")
 
     def test_main_menu_boxes_line_up(self):
-        for text in ((ROOT / "bbs/screens/menu/main.txt").read_text(encoding="utf-8"), art.build()["menu/main"]):
+        for text in ((ROOT / "bbs/screens/menu/main.txt").read_text(encoding="utf-8"), *versions(art.build()["menu/main.c80.msg"])):
             lines = plain(text).splitlines()
             self.assertEqual({len(line) for line in lines if line[:1] in "┌│└" and line}, {78})
 

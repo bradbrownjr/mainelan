@@ -1,10 +1,13 @@
-"""Add the pictures in art/ to the screens in screens/, for color terminals at least 80 columns wide.
+"""Add the pictures to the screens in screens/, for color terminals at least 80 columns wide.
 
 Each letter in an art file is one square pixel, and two fit in a character. configure.py installs the
 results as NAME.c80.msg. Synchronet shows NAME.msg to narrower terminals, NAME.mon to ones without color
-and NAME.asc to ones limited to ASCII (wiki.synchro.net/custom:menu_files).
+and NAME.asc to ones limited to ASCII (wiki.synchro.net/custom:menu_files). Terminals with sixel get the
+pictures in art/sixel in place of the blocks, and ones with RIPscrip get NAME.rip.
 """
 from pathlib import Path
+
+import ripscrip
 
 HERE = Path(__file__).resolve().parent
 # Small letters are the eight dark colors and capitals are the bright ones. n is brown and Y is yellow.
@@ -45,21 +48,33 @@ def rows(name, caption=(-1, 0, "")):
     return out
 
 
-def above(art, text):
-    return "\n".join(art) + "\n" + text
+def show(name, column=1, row=1):
+    """Have mods/picture.js draw a sixel picture. A code can't have a space in it, so that's written \\x20."""
+    return f"@EXEC:picture\\x20{name},{column},{row}@"
 
 
-def beside(text, art, column, first):
+def above(name, text, **caption):
+    art = rows(name, **caption)
+    return f"@IF:SIXEL@{show(name)}@GOTOXY:1,{len(art) + 1}@@ELSE@" + "\n".join(art) + "\n@ENDIF@" + text
+
+
+def beside(text, name, column, first):
     """Put the picture to the right of a menu. @POS@ lines it up, whatever the menu text fills in."""
+    art = rows(name)
     lines = text.rstrip("\n").split("\n")
     lines += [""] * (first + len(art) - len(lines))
+    plain = "\n".join(lines)
     for n, row in enumerate(art, first):
         lines[n] += f"@POS:{column}@{row}"
-    return "\n".join(lines) + "\n"
+    clear = "@CLEAR@"
+    assert plain.startswith(clear)
+    # The frame around the sixel picture starts in the same place on both menus.
+    return (f"{clear}@IF:SIXEL@{show(name, 42, 2)}@HOME@" + plain[len(clear):] + "@ELSE@"
+            + "\n".join(lines)[len(clear):] + "@ENDIF@\n")
 
 
 def build(screens=HERE / "screens"):
-    """{file name without its ending: screen text}"""
+    """{file name: screen text}"""
     def text(name):
         return (screens / f"{name}.txt").read_text(encoding="utf-8")
 
@@ -74,11 +89,13 @@ def build(screens=HERE / "screens"):
     status = "{n}{4}{h}{w}  @ALIAS-L28@  {c}Unread mail: {w}@MAILU-L6@  {c}Time on: {w}@TUSED-L17@{n}"
     main = "@BARATTR:WH4@" + status + "\n" + opening("menu/main", "@POFF@@CLEAR@").split("\n", 2)[2]
     return {
-        "answer": "@RESETPAUSE@@CLEAR@" + above(rows("login", (7, 22, "Built in Maine, open to everyone.")), login),
-        "menu/main": "@POFF@@CLEAR@" + above(rows("main"), main),
-        "menu/e-mail": beside(text("menu/e-mail"), rows("mail"), 41, 2),
-        "menu/chat": beside(text("menu/chat"), rows("chat"), 43, 3),
-        "menu/logoff": "@CLEAR@" + above(rows("logoff"), text("menu/logoff")),
-        "menu/xtrn_head": above(rows("games"), text("menu/xtrn_head")),  # Over the games in each section
-        "menu/xtrn_sec_head": above(rows("games"), text("menu/xtrn_sec_head")),  # Over the sections
+        "answer.c80.msg": "@RESETPAUSE@@CLEAR@" + above("login", login, caption=(7, 22, "Built in Maine, open to everyone.")),
+        "menu/main.c80.msg": "@POFF@@CLEAR@" + above("main", main),
+        "menu/e-mail.c80.msg": beside(text("menu/e-mail"), "mail", 41, 2),
+        "menu/chat.c80.msg": beside(text("menu/chat"), "chat", 43, 3),
+        "menu/logoff.c80.msg": "@CLEAR@" + above("logoff", text("menu/logoff")),
+        "menu/xtrn_head.c80.msg": above("games", text("menu/xtrn_head")),  # Over the games in each section
+        "menu/xtrn_sec_head.c80.msg": above("games", text("menu/xtrn_sec_head")),  # Over the sections
+        **ripscrip.screens(login, status, text("menu/logoff").removeprefix("@CLEAR@"),
+                           text("menu/xtrn_sec_head")),
     }

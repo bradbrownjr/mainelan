@@ -2,7 +2,7 @@
 
 Read README.md, PLAN.md and docs/operations.md. This repository holds the public Hugo site. The interactive NomadNet apps live in the sibling rns-apps repository.
 
-- Keep the Lakeside Maine design responsive. Use credited public-domain Maine art or photos, local assets, and readable HTML without scripts. Keep guides usable on slow connections. The BBS block-art screens may use AI-made pictures drawn to match the theme. Sixel and RIPscrip versions use real public-domain art of a similar scene, or simple drawings that match.
+- Keep the Lakeside Maine design responsive. Use credited public-domain Maine art or photos, local assets, and readable HTML without scripts. Keep guides usable on slow connections. The BBS block-art screens may use AI-made pictures drawn to match the theme. The sixel and RIPscrip versions are drawings of the same scenes, in `bbs/ripscrip.py`.
 - Publish directions to MaineLAN’s own services. Keep third-party destination directories, activity and identities inside their respective networks. No visitor monitoring, raw check output, private endpoints or credentials in the public site or repository.
 - Keep planned services visibly labeled until verified. Preserve the site’s independence from Synchronet and the gateway.
 - Test the Hugo build, check small and large viewports, run the release tests and inspect staged files. Commit only task-related work. The deployment script builds committed website files.
