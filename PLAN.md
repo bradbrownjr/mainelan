@@ -84,7 +84,7 @@ Working in the trial:
 - [x] Add the CattyWare DOS games BBS Backgammon, BBS Yahtzee, Xeno-Quest and Space Quest 2112.
 - [ ] Add CattyWare's Poker. Only its source is published, and it needs Turbo Pascal to build. Ask for a copy that is ready to run.
 - [x] Add BBS Tournament Wordle and ANetPRISM.
-- [ ] Decide whether ANetPRISM joins the A-Net network, which shares scores and chat with other boards. That sends players' names there and needs one more address opened for the BBS.
+- [ ] Once the BBS has regular players, decide whether ANetPRISM joins the A-Net network, which shares scores and chat with other boards. That sends players' names there and needs one more address opened for the BBS.
 - [x] Add a MUDs section that connects callers to 12 worlds on other computers.
 - [x] Add Down East, a radio station of music from Maine and New England.
 - [ ] Read up on Planetary Trader and its PT-Gate door. Its site, sysops-finest.org, turns away automated visits, so its sysop guide has to be read in a browser.

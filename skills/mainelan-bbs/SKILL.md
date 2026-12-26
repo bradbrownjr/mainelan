@@ -101,7 +101,7 @@ Nothing updates itself. The message is Brad's cue to ask for the update.
 2. Change `TAG` and `SHA` in `bbs/NAME.sh`. LORD.ts and Node.js are `LORD`, `NODE` and `NODE_SHA` in `bbs/lordts.sh`. NetHack is `TAG` and `COMMIT` in `bbs/nethack.sh`.
 3. `bbs/doors.sh install NAME`
 
-LORD.ts uses the commit the sibling `rns-lord` repository uses, so check that repository before moving it. For Synchronet, follow "Updating" in `bbs/README.md`.
+LORD.ts takes The Grab Bag and Pickle's Magic Garden from the sibling `rns-lord` repository, which can run an older LORD.ts. After moving it, open both from Other Places. For Synchronet, follow "Updating" in `bbs/README.md`.
 
 ## Pitfalls
 

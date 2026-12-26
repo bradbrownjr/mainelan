@@ -6,9 +6,9 @@
 # It can be run again to update the program. Players stay.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-NODE=v24.22.3
-NODE_SHA=4f2b175a6d53a5c617a80dba2676238a0688cef28c6da4eba35c7d844e66fcfb
-LORD=1e3b30e  # talisto/LORD.ts, the commit rns-lord uses
+NODE=v24.24.0
+NODE_SHA=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
+LORD=2f8e38e  # talisto/LORD.ts, main on December 25, 2026
 addons=$(cd "${1:?Give the path to a copy of the rns-lord igm folder}" && pwd)
 
 work=$(mktemp -d /opt/lordts-build.XXXXXX)
