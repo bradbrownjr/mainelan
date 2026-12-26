@@ -9,7 +9,8 @@ The BBS is checked every five minutes. The MaineLAN channel on ntfy gets:
 - how many new members and posts there are, without names or text
 - an urgent message when the BBS, SSH, the web pages or the browser terminal is down for two checks in a row, and another when it's back
 - what changed in Synchronet, once a day when anything did. It lists the changes for parts we use and counts the rest
-- new versions of the games and the programs they need, at most once a day. BBS Golf, Usurper Reborn, SyncTERM Radio, NetHack and Node.js are mentioned once for each release. LORD.ts, fTelnet and dosemu2 change more often, so they are mentioned at most once a month. BBS Drag Racing isn't checked, because its site has no list of releases. [bbs/README.md](../bbs/README.md#updating) covers updating
+- new versions of the games and the programs they need, at most once a day. BBS Golf, Usurper Reborn, SyncTERM Radio, ANetPRISM, BBS Tournament Wordle, NetHack and Node.js are mentioned once for each release. LORD.ts, fTelnet and dosemu2 change more often, so they are mentioned at most once a month. BBS Drag Racing and the CattyWare games aren't checked. The first has no list of releases, and the others are from the 1990s. [bbs/README.md](../bbs/README.md#updating) covers updating
+- a change to the plans for the new Trade Wars 2002, checked once a day
 
 ## See who and what is new
 

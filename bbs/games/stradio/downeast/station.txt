@@ -1,0 +1,7 @@
+sequence
+name = Down East (MIDI)
+
+simple_gifts.mid
+tenth_regiment.mid
+vacant_chair.mid
+music_in_the_air.mid

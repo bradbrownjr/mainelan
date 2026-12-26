@@ -28,11 +28,28 @@ BOARDS = [
 # a network to join.
 SERVICES = {"WS", "JSON", "Gopher", "NNTP", "NNTPS", "ActiveUser", "ActiveUser-UDP", "QOTD", "Finger", "MSP", "IRC", "Hotline", "Hotline-TRANS"}
 # Scheduled jobs. GETIMLST fetches the list of boards that take instant messages, once a day.
-EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE", "GETIMLST"}
+# SQDAILY asks Space Quest 2112 to restock its planets before the day's first game.
+EVENTS = {"MSGMAINT", "DELFILES", "CHKSPACE", "GETIMLST", "SQDAILY"}
 # Callers who can be on at once, on the web terminal and SSH together. Past that, SSH hangs up.
 LINES = 24
 STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: The Wizard of Frobozz",
            "zork3": "Zork III: The Dungeon Master"}
+
+# Text worlds elsewhere that callers can play from here, by Telnet. bbs/secure.sh opens these ports.
+MUDS = {
+    "3KDOMS": ("3Kingdoms", "3k.org:3000"),
+    "AARDWOLF": ("Aardwolf", "aardmud.org:4000"),
+    "ACHAEA": ("Achaea", "achaea.com:23"),
+    "ALTERAEO": ("Alter Aeon", "alteraeon.com:3000"),
+    "ARCTIC": ("ArcticMUD (Dragonlance)", "mud.arctic.org:2700"),
+    "AVATAR": ("AVATAR", "avatar.outland.org:3000"),
+    "BATMUD": ("BatMUD", "batmud.bat.org:23"),
+    "DISCWRLD": ("Discworld (Terry Pratchett)", "discworld.starturtle.net:4242"),
+    "GENESIS": ("Genesis (the first LPMud)", "genesismud.org:3011"),
+    "LEGEND": ("LegendMUD", "legendmud.org:9999"),
+    "MUME": ("MUME (Middle-earth)", "mume.org:4242"),
+    "DESPAIR": ("Realms of Despair", "realmsofdespair.com:4000"),
+}
 
 
 def split(text):
@@ -189,6 +206,19 @@ def adventures(parts, folder):
     return parts
 
 
+def muds(parts):
+    """List the MUDs in their own section, after the others."""
+    parts = [(h, b) for h, b in parts if not name(h).startswith(("sec:MUDS", "prog:MUDS:"))]
+    spot = 1 + max(n for n, (h, _) in enumerate(parts) if name(h).startswith("sec:"))
+    parts.insert(spot, ("[sec:MUDS]", ["\tcode=MUDS", "\tname=MUDs (worlds on other computers)", "\tars="]))
+    for code, (title, address) in MUDS.items():
+        # The setting lets more than one caller in, and -m2 sends a full line ending for Enter. https://wiki.synchro.net/module:telgate
+        parts.append((f"[prog:MUDS:{code}]", [
+            f"\tcode=MUDS:{code}", f"\tname={title}", f"\tcmd=?telgate.js {address} -v -m2", "\ttype=0",
+            "\tsettings=1", "\texecution_ars=NOT GUEST"]))
+    return parts
+
+
 def by_name(parts):
     """List the games in each section alphabetically. The sections keep their order."""
     spots = {}
@@ -239,6 +269,11 @@ def modopts_ini(parts):
     put_text(parts, "xtrn_sec", titles='" "', underline='" "', header_fmt=title,
              section_header_fmt=title, section_header_title="Games", singlecolumn_fmt=entry,
              section_fmt=entry + "\\r\\n", which=ask, section_which=ask)
+    # Shown before a MUD. Telnet isn't encrypted.
+    if not any(name(h) == "telgate" for h, _ in parts):
+        parts.append(("[telgate]", []))
+    put_text(parts, "telgate", help_msg="\\r\\n{n}{h}{w}Ctrl-] then D leaves. What you type isn't encrypted, so use a new "
+             "password.{n}\\r\\n\\r\\n")
     # IRC on the Chat menu joins this BBS's own server.
     put(parts, "chat_sec", irc_server="127.0.0.1 6667", irc_channel="#MaineLAN", finger="true", imsg="true")
     # Finger and the active user list leave out ages, genders and real names.
@@ -431,7 +466,7 @@ def guest(base):
 
 def games_list(base):
     edit(base / "ctrl" / "xtrn.ini",
-         lambda p: by_name(adventures(xtrn_ini(p), base / "data/adventures/stories")))
+         lambda p: by_name(muds(adventures(xtrn_ini(p), base / "data/adventures/stories"))))
     print("Configured xtrn.ini")
 
 

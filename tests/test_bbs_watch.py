@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops"))
-from bbs_watch import SYNCHRONET, decide, problems, synchronet, updates
+from bbs_watch import SYNCHRONET, decide, problems, synchronet, trade_wars, updates
 
 UP = "active\n0.0.0.0:2222\n0.0.0.0:80\n[::]:1123\n127.0.0.1:23\n"
 
@@ -71,6 +71,21 @@ class WatchTests(unittest.TestCase):
         self.assertIn(" others.", text)
         message(4, "b9", found)
         self.assertEqual(bases, ["a1", "b3", "b3", "b9"])  # An upgrade starts the list again.
+
+    def test_tells_when_the_trade_wars_plans_change(self):
+        state = {}
+
+        def message(day, page):
+            def read(url):
+                if page is None:
+                    raise OSError("down")
+                return page
+            return len(trade_wars(state, day * 86400, read))
+
+        page = '<p>Games {}</p><h2 id="my-plans-for-x">My Plans</h2><p>Soon{}</p>'
+        pages = [page.format(1, ""), page.format(2, ""), None, page.format(2, " &amp; more"), page.format(2, " &amp; more"),
+                 "<p>Gone</p>", "<p>Gone</p>"]
+        self.assertEqual([message(day, text) for day, text in enumerate(pages, 1)], [0, 0, 0, 1, 0, 1, 0])
 
 
 if __name__ == "__main__":

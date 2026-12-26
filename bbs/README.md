@@ -43,15 +43,25 @@ To update either one, change `TAG` and `SHA` in its script to the new release's 
 
 `dragrace.sh` installs [BBS Drag Racing](https://www.bbswordle.com/bbsrace/), a freeware 2025 update of the 1993 CattyWare game. The program goes in `/opt/dragrace` and its racers are in `/sbbs/data/dragrace`. The author's site has no list of releases, so the daily check can't see a new version. If the installer's checksum fails, there is one.
 
-`stradio.sh` installs [SyncTERM Radio](https://github.com/RealDeuce/stradio), which plays music in the background while callers use the BBS. It is under Games, in Main. It needs a SyncTERM from late December 2026 or newer, and tells other callers so. The program and its four stations go in `/opt/stradio`, and each caller's choice is in `/sbbs/data/stradio`. The music is public domain or, for Silver Screen, by Tanner Helland under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station's credits are sent with it. The first time a caller picks a station, its tracks are sent to them, up to about 3 MB.
+`stradio.sh` installs [SyncTERM Radio](https://github.com/RealDeuce/stradio), which plays music in the background while callers use the BBS. It is under Games, in Main. It needs a test version of SyncTERM 2.0 from late December 2026 or newer, and tells other callers so. The program and its four stations go in `/opt/stradio`, and each caller's choice is in `/sbbs/data/stradio`. The music is public domain or, for Silver Screen, by Tanner Helland under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station's credits are sent with it. The first time a caller picks a station, its tracks are sent to them, up to about 3 MB.
 
-Install or update either one with `bbs/doors.sh install dragrace` or `stradio`.
+It also carries our own station, Down East, from `games/stradio/downeast`: "Simple Gifts", written at the Shaker village in Alfred, Maine, a march by R. B. Hall of Waterville, and two songs by George F. Root of Massachusetts. `simple_gifts.py` writes the first one. The others are public-domain editions from the [Mutopia Project](https://www.mutopiaproject.org/). To add a track, put the file there, list it in `station.txt` and `CREDITS.txt`, and install the radio again.
+
+`wordle.sh` installs [BBS Tournament Wordle](https://bbswordle.com/), freeware from the developer who updated BBS Drag Racing. Everyone gets the same word each day, and the words differ from other boards'. The program goes in `/opt/wordle`. Words and scores are in `/sbbs/data/wordle`.
+
+`anetprism.sh` installs [ANetPRISM](https://github.com/anetonline/ANetPRISM), a gem-matching adventure with a daily puzzle. It has graphics, mouse play and music in SyncTERM. The program goes in `/opt/anetprism` and players are in `/sbbs/data/anetprism`. It runs with no network, so its shared scores and chat with other boards are off.
+
+`cattyware.sh` installs four DOS games from the early 1990s by [CattyWare](https://github.com/xbit44/cattyware): BBS Backgammon, BBS Yahtzee, Xeno-Quest and Space Quest 2112. The author's downloads come with registration codes made out to "freeware" and "32-BIT BBS", which the games show on their title screens. One caller at a time can play each one. Players are in the games' own folders in `/sbbs/xtrn`, and installing again keeps them. The first install creates a new universe for Space Quest 2112, which takes about 40 seconds. Its planets are restocked once a day, before the first game.
+
+Install or update any of these with `bbs/doors.sh install` and `dragrace`, `stradio`, `wordle`, `anetprism` or `cattyware`.
+
+The MUDs section connects callers to text worlds on other computers by Telnet, through Synchronet's own `telgate.js`. `MUDS` in `configure.py` lists them. A new one may also need its port opened in `secure.sh`, and `tests/test_bbs.py` checks that the two agree. Run `secure.sh` as root, then `configure.py --games` and restart the BBS. Leave out worlds with adult themes.
 
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
-The BBS can reach other boards on the Internet by FTP, IRC, Finger, active users and instant messages. It can't reach the home network, websites or mail servers. DOS games can't connect to anything. The rest of the VM can reach the Internet for updates, and only DNS on private networks. `secure.sh` sets these rules.
+The BBS can reach other boards on the Internet by FTP, IRC, Finger, active users and instant messages, and the MUDs in the games menu. It can't reach the home network, websites or mail servers. DOS games can't connect to anything. The rest of the VM can reach the Internet for updates, and only DNS on private networks. `secure.sh` sets these rules.
 
 DOS games also run inside `dosjail.sh`, a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. Each game sees its own folder and the caller's node folder. The drives for Synchronet's settings, user data and programs are empty, and there is no network. `secure.sh` installs it in `/opt/mainelan`, where the BBS can't change it.
 

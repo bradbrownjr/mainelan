@@ -15,6 +15,17 @@ The MaineLAN BBS has message boards, chat and door games such as Legend of the R
 
 Type **New** to join or **Guest** to look around. Guests can read the boards, and so can anyone on the Web, so leave out anything you want kept private.
 
+### Use SyncTERM for the full show
+
+We recommend [SyncTERM](https://sourceforge.net/projects/syncterm/files/syncterm/), a free terminal program made for calling bulletin boards. It's ready to install on Windows and macOS, and Linux users can build it from its source. It draws our lakeside pictures in full color, and a few games add graphics, a mouse or music.
+
+1. Get the newest version from [its download page](https://sourceforge.net/projects/syncterm/files/syncterm/). Version 1.9 came out in September 2026.
+2. Add an entry to its directory for `bbs.mainelan.net`.
+3. Set the connection type to **SSH (no auth)** and the port to **1978**.
+4. Connect, then type your BBS name, **New** or **Guest**.
+
+SyncTERM Radio, in the games menu, plays music while you use the BBS. It needs a test version of SyncTERM 2.0, from [SyncTERM’s own site](https://syncterm.bbsdev.net/) or [its GitHub page](https://github.com/RealDeuce/SyncTERM). Test versions can have bugs, so stay with 1.9 if you don’t need the music.
+
 ## Find a page someone made
 
 On [I2P](/i2p/), open MaineLAN’s eepsite and choose **Directory**. On [NomadNet](/reticulum/), open MaineLAN Gateway and choose **NODES**. Each directory stays on its own network.

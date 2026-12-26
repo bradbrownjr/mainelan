@@ -7,7 +7,7 @@ data=/sbbs/data/stradio
 # Line 10 is the version of the terminal inside SyncTERM, or nothing. The music channel came with 2.2.
 IFS=. read -r major minor _ < <(sed -n 10p "$2" | tr -cd '0-9.')
 if ((10#0$major * 1000 + 10#0$minor < 2002)); then
-    printf '\r\n  The radio needs SyncTERM, in a version from late December 2026 or newer.\r\n\r\n' >&"$3"
+    printf '\r\n  The radio needs a test version of SyncTERM 2.0, from late December 2026 or newer.\r\n\r\n' >&"$3"
     sleep 4
     exit
 fi

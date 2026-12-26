@@ -15,6 +15,7 @@ trap 'rm -rf "$work"' EXIT
 curl -fsSL "https://github.com/$REPO/releases/download/$TAG/stradio-$TAG-linux-x64.tar.gz" -o "$work/radio.tar.gz"
 echo "$SHA  $work/radio.tar.gz" | sha256sum -c --quiet
 tar -xzf "$work/radio.tar.gz" -C "$work" --no-same-owner
+cp -r "$here/games/stradio/downeast" "$work/stradio/stations/"  # Our own station.
 echo "$REPO $TAG" > "$work/stradio/release"  # ops/bbs_watch.py reads this to look for newer ones.
 chown -R root:root "$work/stradio"
 chmod -R u=rwX,go=rX "$work/stradio"

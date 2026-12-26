@@ -23,8 +23,9 @@ install -D -o root -g root -m 755 "$(dirname "$0")/dosjail.sh" /opt/mainelan/dos
 echo "rickparrish/fTelnet $FTELNET master" > /opt/mainelan/release
 
 # The BBS runs as sbbs. It can reach other boards on the Internet by FTP, IRC, Finger, active users and
-# instant messages, and nothing on private networks. Web ports stay shut, so callers can't use the BBS to
-# reach the home's public address as if they were at home. DOS games have no network at all.
+# instant messages, and the MUDs in the games menu, but nothing on private networks. Web ports stay shut, so
+# callers can't use the BBS to reach the home's public address as if they were at home. DOS games have no
+# network at all.
 # The rest of the VM can reach the Internet for updates, and only DNS on private networks.
 dns=$(resolvectl dns | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u | paste -sd, -)
 [ -n "$dns" ]
@@ -45,6 +46,8 @@ table inet mainelan {
         meta skuid sbbs tcp dport 21 ct helper set "ftp" accept
         meta skuid sbbs tcp dport { 18, 79, 6667 } accept
         meta skuid sbbs udp dport 11 accept
+        # The MUDs in configure.py. The menu gives their addresses, so callers can't enter one.
+        meta skuid sbbs tcp dport { 23, 2700, 3000, 3011, 4000, 4242, 9999 } accept
         meta skuid sbbs counter reject
         ip daddr { $dns } meta l4proto { tcp, udp } th dport 53 accept
         ip daddr { 10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4 } counter reject

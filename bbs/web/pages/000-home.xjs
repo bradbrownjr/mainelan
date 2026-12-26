@@ -10,6 +10,7 @@
 <button id="ftelnet-connect" class="btn btn-primary">Connect</button>
 <p>Members can also log in at the top of the page to read and post without the terminal.</p>
 <p>To call in from your own terminal program, use SSH: <code>ssh -p 1978 bbs.mainelan.net</code>. The port is the year the first BBS opened.</p>
+<p>We recommend <a href="https://sourceforge.net/projects/syncterm/files/syncterm/">SyncTERM</a>, a free program made for calling bulletin boards. It shows our pictures in full color. Use the connection type <strong>SSH (no auth)</strong> and port 1978.</p>
 <?xjs
 	// Who's here and who called lately. Names and locations are what members typed, so encode them.
 	(function () {

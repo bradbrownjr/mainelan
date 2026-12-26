@@ -3,6 +3,8 @@
 Private. Sends counts only, no names or posts, since notifications can pass through other companies.
 It looks at the BBS from inside the VM. Calling in would look like someone on the BBS.
 """
+import hashlib
+import html
 import json
 import os
 from pathlib import Path
@@ -16,6 +18,8 @@ import urllib.request
 DAY = 86400
 STATE = Path.home() / ".local/state/mainelan/bbs-watch.json"
 SYNCHRONET = "SynchronetBBS/sbbs"
+WORDLE = "bbswordle.com/wordle"
+TRADE_WARS = "https://www.eisonline.com/tw-dev/"
 # Parts of Synchronet that MaineLAN doesn't run, by the words its changes use for them.
 UNUSED = re.compile(r"fido|\bfts-|\bftn|\bftsc|nodelist|nodediff|netmail|tickit|binki?[tp]|sexpots|sbbsecho|echocfg|d-modem"
                     r"|modem|voip|\bimi\b|\bitn\b|qwk|telink|win32|windows|msvc|borland|jsdocs|\btests?\b", re.I)
@@ -66,6 +70,11 @@ def github(path):
 
 def newest(repo, line=""):
     """The latest release's name, within one line of versions such as v24. if given."""
+    if repo == WORDLE:  # The game reads this address to look for a newer version of itself.
+        found = read("https://www.bbswordle.com/wordleversion.txt").strip()
+        if not re.fullmatch(r"[0-9.]{5,20}", found):
+            raise ValueError("no version there")
+        return found
     # Counts test releases, since a game may have nothing else.
     # https://docs.github.com/en/rest/releases/releases#list-releases
     found = [r for r in github(f"{repo}/releases?per_page=50") if r["published_at"] and r["tag_name"].startswith(line)]
@@ -149,11 +158,42 @@ def updates(state, programs, now, newest=newest, changes=changes):
                     lines.append(f"{title} has {count} changes since ours: https://github.com/{name}/commits/{follow}")
                     told[name] = now
             elif (latest := newest(name, follow)) not in (running, last):
-                lines.append(f"{title} {latest} is out, and we run {running}: https://github.com/{name}/releases")
+                page = "bbswordle.com/downloads.html" if name == WORDLE else f"github.com/{name}/releases"
+                lines.append(f"{title} {latest} is out, and we run {running}: https://{page}")
                 told[name] = latest
         except (OSError, ValueError, KeyError) as error:
             print(f"Can't look up {name}: {error}")
     return [("BBS updates", "\n".join(lines), "normal")] if lines else []
+
+
+def plans(page):
+    """The words under "My Plans for Trade Wars 2002" on its owner's page."""
+    text = re.search(r'<h2 id="my-plans[^>]*>(.*)', page, re.S)[1]
+    text = re.sub(r"(?s)<(script|style)\b.*?</\1>|<[^>]*>", " ", text)
+    return " ".join(html.unescape(text).split())
+
+
+def read(url):
+    with urllib.request.urlopen(url, timeout=15) as reply:
+        return reply.read().decode(errors="replace")
+
+
+def trade_wars(state, now, read=read):
+    """Once a day, whether the owner of Trade Wars 2002 has changed what he says about the new version."""
+    if now - state.get("trade_wars_looked", 0) < DAY:
+        return []
+    state["trade_wars_looked"] = now
+    try:
+        found = hashlib.sha256(plans(read(TRADE_WARS)).encode()).hexdigest()
+    except (OSError, TypeError) as error:  # TypeError means the heading is gone.
+        print(f"Can't look up Trade Wars: {error}")
+        if isinstance(error, OSError):
+            return []
+        found = "moved"
+    last, state["trade_wars"] = state.get("trade_wars", found), found
+    if found == last:
+        return []
+    return [("Trade Wars news", f"The plans for the new Trade Wars 2002 have changed: {TRADE_WARS}", "normal")]
 
 
 def look(state):
@@ -188,7 +228,7 @@ def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     wrong, news, programs = look(state)
     now = time.time()
-    messages = decide(state, wrong, news) + synchronet(state, programs, now)
+    messages = decide(state, wrong, news) + synchronet(state, programs, now) + trade_wars(state, now)
     messages += updates(state, [p for p in programs if p[0] != SYNCHRONET], now)
     for message in messages:
         print(*message)

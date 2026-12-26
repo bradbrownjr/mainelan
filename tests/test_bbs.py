@@ -9,8 +9,9 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
 
 import art
+import simple_gifts
 import ripscrip
-from bbs.configure import adventures, by_name, join, split
+from bbs.configure import MUDS, adventures, by_name, join, muds, split
 from bbs.pages import build
 from publications import stories
 
@@ -68,6 +69,26 @@ class Adventures(unittest.TestCase):
         heads = [h for h, _ in by_name(split(text)) if h]
         self.assertEqual(heads, ["[sec:B]", "[sec:A]", "[prog:B:5]", "[prog:A:4]", "[prog:B:3]", "[event:X]",
                                  "[prog:A:2]", "[prog:B:1]"])
+
+    def test_muds_have_their_own_section(self):
+        once = join(muds(split(self.INI)))
+        self.assertEqual(once, join(muds(split(once))))
+        self.assertLess(once.index("[sec:OPERATOR]"), once.index("[sec:MUDS]"))
+        self.assertLess(once.index("[sec:MUDS]"), once.index("[prog:"))
+        self.assertEqual(once.count("[prog:MUDS:"), len(MUDS))
+        self.assertTrue(all(re.fullmatch("[A-Z0-9]{1,8}", code) for code in MUDS))
+        # The firewall has to let the BBS reach each one, and nothing more.
+        rules = (ROOT / "bbs/secure.sh").read_text()
+        opened = re.search(r"dport \{ ([0-9, ]+) \} accept", rules.split("The MUDs in configure.py")[1])[1]
+        self.assertEqual(set(opened.split(", ")), {address.split(":")[1] for _, address in MUDS.values()})
+
+    def test_simple_gifts_is_up_to_date(self):
+        self.assertTrue(all(sum(int(n or 1) for _, n in re.findall(r"([A-Ga-g])(\d?)", bar)) == 8
+                            for bar in re.split(r"[|\n]+", simple_gifts.TUNE)))
+        saved = ROOT / "bbs/games/stradio/downeast"
+        self.assertEqual((saved / "simple_gifts.mid").read_bytes(), simple_gifts.song())
+        for track in (saved / "station.txt").read_text().split("\n\n")[1].split():
+            self.assertTrue((saved / track).is_file())
 
     def test_no_stories_means_no_section(self):
         self.assertNotIn("TEXT", self.menu(ini=self.menu("zork1.z3")))
