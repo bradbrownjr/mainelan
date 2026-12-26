@@ -24,7 +24,7 @@ We recommend [SyncTERM](https://sourceforge.net/projects/syncterm/files/syncterm
 3. Set the connection type to **SSH (no auth)** and the port to **1978**.
 4. Connect, then type your BBS name, **New** or **Guest**.
 
-SyncTERM Radio, in the games menu, plays music while you use the BBS. It needs a test version of SyncTERM 2.0, from [SyncTERM’s own site](https://syncterm.bbsdev.net/) or [its GitHub page](https://github.com/RealDeuce/SyncTERM). Test versions can have bugs, so stay with 1.9 if you don’t need the music.
+SyncTERM Radio, in the games menu, plays music while you use the BBS. It needs a test version of SyncTERM 2.0. On [the author’s project page](https://gitlab.synchro.net/Deuce/syncterm), follow “binary-only ZIPs from the latest successful pipeline” and pick Windows, macOS or Linux. Test versions can have bugs, so stay with 1.9 if you don’t need the music.
 
 ## Find a page someone made
 
