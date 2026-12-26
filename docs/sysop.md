@@ -54,4 +54,4 @@ bbs/sysop.sh unblock 192.0.2.10
 bbs/backup.sh
 ```
 
-It waits for an empty BBS, stops it for a few seconds and saves an encrypted copy. [bbs/README.md](../bbs/README.md) covers restoring one, updating Synchronet and everything else.
+This runs by itself every night at 4:30 a.m. Eastern, and `doors.sh` runs it before each install. If the BBS is in use it tries again every 20 minutes until about 8:30, then alerts you if it still can't. It stops the BBS for a few seconds and saves an encrypted copy. The newest 14 are kept, plus the newest from each of the last 14 days that have one. They are all on the Unraid server, with no copy elsewhere yet. [bbs/README.md](../bbs/README.md) covers restoring one, updating Synchronet and everything else.

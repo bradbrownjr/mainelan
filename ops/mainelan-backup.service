@@ -1,0 +1,11 @@
+[Unit]
+Description=Back up the MaineLAN BBS and clear out old backups
+
+[Service]
+Type=oneshot
+# age is in the home folder, which timers don't search.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/usr/bin/bash %h/.local/lib/mainelan/bbs_nightly.sh
+TimeoutStartSec=5h
+UMask=0077
+NoNewPrivileges=true

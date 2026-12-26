@@ -394,14 +394,6 @@ def block_list(base):
         blocked.write_text(listed + "\n", encoding="latin-1")
 
 
-def drop_old_fixes(base):
-    """Synchronet v3.22 passes on browser terminal visitors' addresses itself, so remove our way of doing it."""
-    (base / "mods/websocketservice.js").unlink(missing_ok=True)
-    exempt = base / "ctrl/ipfilter_exempt.cfg"
-    if exempt.with_suffix(".cfg.stock").exists():
-        exempt.with_suffix(".cfg.stock").replace(exempt)
-
-
 def web(base):
     """Give the web pages MaineLAN's look. Synchronet reads webv4/mods and custom.css before its own."""
     here, webv4 = Path(__file__).resolve().parent / "web", base / "webv4"
@@ -493,7 +485,6 @@ def main(base, only=""):
     screens(base)
     pages(base)
     print("Installed screens and pages")
-    drop_old_fixes(base)
     block_list(base)
     web(base)
     doors(base)

@@ -56,6 +56,8 @@ journalctl --user -u mainelan-status.service -n 10
 
 To install or update the monitor, run `./ops/install-monitor.sh` after reviewing the scripts. It copies runtime files and the sibling rns-apps fetch utility outside the checkout, installs the units and starts a check immediately. Set RNS_FETCH to override the utility path. The client uses the NomadNet pipx environment. Keep the user manager running across logout with lingering. Repeat installation after updating the monitor or its remote release code. Stop the schedule with `systemctl --user disable --now mainelan-status.timer`.
 
+The mainelan-backup user timer runs `bbs/backup.sh` every night through `ops/bbs_nightly.sh`, then `ops/prune.py` clears out old BBS backups. [The sysop guide](sysop.md) says when and how many are kept. See the last run with `journalctl --user -u mainelan-backup`. Run `./ops/install-monitor.sh` again after changing those files, `bbs/backup.sh` or `bbs/idle.sh`. Service and settings backups are still made by hand.
+
 The mainelan-bbs user timer checks the BBS from inside its VM every five minutes and sends private messages to `NTFY_URL` in `~/.config/mainelan/config`. It sends counts of new members and posts, and says when the BBS stops answering. Once a day it also asks GitHub for new versions of what the BBS runs. [The sysop guide](sysop.md) covers what to do. Run `./ops/install-monitor.sh` again after changing `ops/bbs_watch.py` or `bbs/sysop.js`.
 
 ```sh
