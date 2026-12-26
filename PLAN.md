@@ -87,7 +87,6 @@ Working in the trial:
 - [ ] Once the BBS has regular players, decide whether ANetPRISM joins the A-Net network, which shares scores and chat with other boards. That sends players' names there and needs one more address opened for the BBS.
 - [x] Add a MUDs section that connects callers to 12 worlds on other computers.
 - [x] Add Down East, a radio station of music from Maine and New England.
-- [ ] Read up on Planetary Trader and its PT-Gate door. Its site, sysops-finest.org, turns away automated visits, so its sysop guide has to be read in a browser.
 - [x] Recommend SyncTERM in the guide to calling the BBS, on every network.
 - [ ] Consider [Trade Wars 2002](https://www.eisonline.com/tw-dev/). A registered copy may be hosted and customized here, but modified copies may not be shared, so keep any changes out of this repository. Its owner is building a new version for several platforms. Wait for it. The daily check says when the owner's plans change.
 - [x] Add [SyncTERM Radio](https://github.com/RealDeuce/stradio), background music for callers with a SyncTERM from late December 2026 or newer.
