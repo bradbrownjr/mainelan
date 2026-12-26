@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
-# Install four CattyWare games from the 1990s: BBS Backgammon, BBS Yahtzee, Xeno-Quest and Space Quest 2112.
+# Install five CattyWare games from the 1990s: BBS Backgammon, BBS Poker, BBS Yahtzee, Xeno-Quest and
+# Space Quest 2112.
 # Run as root in the VM with the BBS stopped, then run configure.py. Games already installed keep their players.
 # Christine Neubauer's games are free to pass on unmodified. The registration codes come with the downloads:
 # https://x-bit.org/info/catty/cattyware.html and https://github.com/xbit44/cattyware
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 xtrn=/sbbs/repo/xtrn
-SOURCE=https://raw.githubusercontent.com/xbit44/cattyware/3db1678fddabc8a3b83567919af67650410579b9/all_compiled
+SOURCE=https://raw.githubusercontent.com/xbit44/cattyware/3db1678fddabc8a3b83567919af67650410579b9
 
 work=$(mktemp -d /sbbs/data/cattyware-install.XXXXXX)
-trap 'rm -rf "$work"' EXIT
+build=$(mktemp -d /opt/poker-build.XXXXXX)
+trap 'rm -rf "$work" "$build"' EXIT
 chown sbbs:sbbs "$work"
 
 # These talk to a modem themselves, so each folder has an external.bat that leaves out the FOSSIL driver.
@@ -20,7 +22,7 @@ config() {  # code, sysop, BBS, then any more lines
 game() {  # folder, program, checksum, archive, files that hold other people's scores
     local dir=$xtrn/$1 program=$2
     if [ ! -e "$dir/$program" ]; then
-        curl -fsSL "$SOURCE/$4" -o "$work/$1.zip"
+        curl -fsSL "$SOURCE/all_compiled/$4" -o "$work/$1.zip"
         echo "$3  $work/$1.zip" | sha256sum -c --quiet
         mkdir "$work/$1"
         unzip -q "$work/$1.zip" -d "$work/$1"
@@ -52,6 +54,58 @@ door yahtzee
 game xenoq XQ.EXE 625df0e6bdaaa39ba61b1daaf5ca511ff193c216c7da14efba885642f67c8e2b xq165.zip XQ.HOF XQNEWS.DTA USER.MSG
 config NfLL6DfL freeware freeware 0 0 | setting xenoq/XQ.CFG
 door xenoq
+
+# Poker comes only as Turbo Pascal source, so build it here with Free Pascal's compiler for DOS. The compiler
+# isn't kept. https://www.freepascal.org/_new/docs/download/binary/i8086/msdos/
+build_poker() {
+    local fpc=fpc-3.2.2.x86_64-linux.cross.i8086-msdos.tar.xz units=./lib/fpc/3.2.2/units/msdos/80286-large file
+    mkdir "$build/fpc" "$build/src"
+    curl -fsSL "https://downloads.freepascal.org/fpc/dist/3.2.2/x86_64-linux/$fpc" -o "$build/$fpc"
+    echo "fda88f39548993df9b7345110a6b90e7bd64018e42c1ab51723fa16705b7f671  $build/$fpc" | sha256sum -c --quiet
+    tar -xJf "$build/$fpc" -C "$build/fpc" ./lib/fpc/3.2.2/ppcross8086 $units/rtl $units/rtl-console
+    cat > "$build/sums" <<'SUMS'
+764f4d3dc20ec20e5ff14ba30713c18679fe5f8c404624fbcb655ecfc7908813  poker/POKER.PAS
+9cc96a579eae3a9ee98f3522f61813c2944b1f37083dfb96407efa17acc4d4c3  xeno-quest/BBSGAM.PAS
+ac4fd87f7a0596ba41d9888a95ad3e833165d0485581f6488e9396f0703068fb  yahtzee/ANSI_X.PAS
+e69a236b1607a71af0d0ae6515ee6b17f8a6f11e97bcde3a4d4f92a1c97994b4  yahtzee/BBSSCRN.PAS
+ac3315d017d7c52d48ec156307a4992b602964cc777b26f00682b00ea4affa41  yahtzee/COMMROUT.PAS
+d9d012a2612c59824c88d88c67dfa9ed2408da1afc681ab18287be8635790b9c  yahtzee/EMULATE.PAS
+db334bd56b525e1a09ee1daf1dd0e6f927b14fb0a58e21434296227ad3a4cb81  yahtzee/NODES.PAS
+414e4092981373b01f16721ae81392c7d6592442d35b6cbf6f778572479d5c43  poker/POKER.EMU
+0e1c3869555845455d23e09af1c7f6904055fee6b26984e14b674bf1f359e6bf  poker/POKER.SCR
+SUMS
+    while read -r _ file; do
+        curl -fsSL --create-dirs "$SOURCE/$file" -o "$build/src/$file"
+    done < "$build/sums"
+    (cd "$build/src" && sha256sum -c --quiet "$build/sums")
+    # Free Pascal looks for names in lower case.
+    for file in "$build"/src/*/*.PAS; do
+        mv "$file" "$build/src/$(basename "$file" | tr A-Z a-z)"
+    done
+    # Free Pascal takes these two as assembler instead of bytes.
+    sed -i 's/INLINE ( \$FA {CLI} );/assembler; asm cli end;/; s/INLINE ( \$FB {STI} );/assembler; asm sti end;/' "$build/src/commrout.pas"
+    # A name with no space in it made the game read past the end of the name. The last line it shows named
+    # the BBS its code was made for.
+    sed -i "s/while FirstName\[I\]<>' ' do/while (I<=length(FirstName)) and (FirstName[I]<>' ') do/
+        s/'Returning to '+XXX.Brec.BBSNAME/'Returning to the BBS'/" "$build/src/poker.pas"
+    # This copy of bbsgam.pas is from a later game and makes names 21 letters long. Poker's score file needs 25.
+    sed -i 's/Fname:=Copy(Fname,1,21)/Fname:=Copy(Fname,1,25)/' "$build/src/bbsgam.pas"
+    [ "$(cat "$build"/src/{bbsgam,commrout,poker}.pas |
+        grep -c "asm cli end\|asm sti end\|(I<=length(FirstName))\|to the BBS'\|Copy(Fname,1,25)")" = 5 ]
+    chown -R nobody "$build/src"
+    chmod 755 "$build"
+    (cd "$build/src" && sudo -u nobody "$build/fpc/lib/fpc/3.2.2/ppcross8086" -n -Tmsdos -Mtp -WmLarge -Cp80286 -XX \
+        -Fu"$build/fpc/$units/rtl" -Fu"$build/fpc/$units/rtl-console" -oPOKER.EXE poker.pas) >"$build/build.log" ||
+        { tail "$build/build.log" >&2; return 1; }
+}
+if [ ! -e $xtrn/poker/POKER.EXE ]; then
+    build_poker
+    install -d -o sbbs -g sbbs -m 750 $xtrn/poker
+    install -o sbbs -g sbbs -m 640 "$build"/src/POKER.EXE "$build"/src/poker/POKER.{EMU,SCR} $xtrn/poker/
+fi
+install -o sbbs -g sbbs -m 640 "$here"/games/cattyware/{external.bat,poker/*} $xtrn/poker/
+config '5m92=dVhcc^6j;' 'Chris Neubauer' 'Virtual Reality' 0 0 | setting poker/POKER.CFG
+door poker
 
 game sq2112 SQ2112.EXE 189a3e24927cacad8532253a0a3e4991b666fc711a2484a2d07bd870ae6d089d Sq_v339.zip MY.BBS JUSTDIED.USR
 config 'QH[S=^XNN' 'Rob McGee' '32-BIT BBS' 0 0 | setting sq2112/SQ2112.CFG

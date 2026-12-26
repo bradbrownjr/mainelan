@@ -82,7 +82,7 @@ Working in the trial:
 - [x] Draw the BBS screens for terminals with RIPscrip or sixel graphics.
 - [x] Add BBS Drag Racing, updated for Linux from the [CattyWare](https://github.com/xbit44/cattyware) original.
 - [x] Add the CattyWare DOS games BBS Backgammon, BBS Yahtzee, Xeno-Quest and Space Quest 2112.
-- [ ] Add CattyWare's Poker. Only its source is published, and it needs Turbo Pascal to build. Ask for a copy that is ready to run.
+- [x] Build and add CattyWare's BBS Poker, which is published only as Turbo Pascal source.
 - [x] Add BBS Tournament Wordle and ANetPRISM.
 - [ ] Once the BBS has regular players, decide whether ANetPRISM joins the A-Net network, which shares scores and chat with other boards. That sends players' names there and needs one more address opened for the BBS.
 - [x] Add a MUDs section that connects callers to 12 worlds on other computers.

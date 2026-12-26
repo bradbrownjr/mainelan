@@ -51,7 +51,9 @@ It also carries our own station, Down East, from `games/stradio/downeast`: "Simp
 
 `anetprism.sh` installs [ANetPRISM](https://github.com/anetonline/ANetPRISM), a gem-matching adventure with a daily puzzle. It has graphics, mouse play and music in SyncTERM. The program goes in `/opt/anetprism` and players are in `/sbbs/data/anetprism`. It runs with no network, so its shared scores and chat with other boards are off.
 
-`cattyware.sh` installs four DOS games from the early 1990s by [CattyWare](https://github.com/xbit44/cattyware): BBS Backgammon, BBS Yahtzee, Xeno-Quest and Space Quest 2112. The author's downloads come with registration codes made out to "freeware" and "32-BIT BBS", which the games show on their title screens. One caller at a time can play each one. Players are in the games' own folders in `/sbbs/xtrn`, and installing again keeps them. The first install creates a new universe for Space Quest 2112, which takes about 40 seconds. Its planets are restocked once a day, before the first game.
+`cattyware.sh` installs five DOS games from the early 1990s by [CattyWare](https://github.com/xbit44/cattyware): BBS Backgammon, BBS Poker, BBS Yahtzee, Xeno-Quest and Space Quest 2112. They come with registration codes made out to "freeware", "32-BIT BBS" and the author's own Virtual Reality BBS, which the games show on their title screens. One caller at a time can play each one. Players are in the games' own folders in `/sbbs/xtrn`, and installing again keeps them. The first install creates a new universe for Space Quest 2112, which takes about 40 seconds. Its planets are restocked once a day, before the first game.
+
+Poker is published only as Turbo Pascal source, so the script builds it with [Free Pascal](https://www.freepascal.org/)'s DOS compiler, a 168 MB download it deletes afterward. A few small edits let it compile, make it read names and scores correctly, and take another BBS's name off the goodbye line. The instructions page is ours, since the original wasn't published.
 
 Install or update any of these with `bbs/doors.sh install` and `dragrace`, `stradio`, `wordle`, `anetprism` or `cattyware`.
 
