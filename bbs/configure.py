@@ -3,6 +3,7 @@
 
 Run as the sbbs user with the BBS stopped: python3 configure.py /sbbs
 With --screens it installs only the screens, pages and web files, and the BBS can stay up.
+With --games it only sets up the games list. The BBS reads that when it starts.
 Option names: wiki.synchro.net/config:sbbs.ini and the stock ctrl/*.ini files.
 """
 from pathlib import Path
@@ -178,6 +179,20 @@ def adventures(parts, folder):
             "\tsettings=1196037", "\texecution_ars=ANSI AND NOT GUEST",
             "\tstartup_dir=../xtrn/adventures/"]))
     return parts
+
+
+def by_name(parts):
+    """List the games in each section alphabetically. The sections keep their order."""
+    spots = {}
+    for n, (h, _) in enumerate(parts):
+        if name(h).startswith("prog:"):
+            spots.setdefault(name(h).split(":")[1], []).append(n)
+    out = list(parts)
+    for places in spots.values():
+        games = sorted((parts[n] for n in places), key=lambda p: get([p], name(p[0]), "name").lower())
+        for n, game in zip(places, games):
+            out[n] = game
+    return out
 
 
 def xtrn_ini(parts):
@@ -383,8 +398,17 @@ def guest(base):
                    stdout=subprocess.DEVNULL)
 
 
+def games_list(base):
+    edit(base / "ctrl" / "xtrn.ini",
+         lambda p: by_name(adventures(xtrn_ini(p), base / "data/adventures/stories")))
+    print("Configured xtrn.ini")
+
+
 def main(base, only=""):
     base = Path(base)
+    if only == "--games":
+        games_list(base)
+        return
     if only == "--screens":  # Safe while the BBS is running.
         screens(base)
         pages(base)
@@ -395,11 +419,11 @@ def main(base, only=""):
     lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
                          ("msgs.ini", msgs_ini), ("file.ini", file_ini),
-                         ("xtrn.ini", lambda p: adventures(xtrn_ini(p), base / "data/adventures/stories")),
                          ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini),
                          ("ircd.ini", ircd_ini)):
         edit(ctrl / file, change)
         print("Configured", file)
+    games_list(base)
     screens(base)
     pages(base)
     print("Installed screens and pages")

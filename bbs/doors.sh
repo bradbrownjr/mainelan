@@ -41,11 +41,11 @@ install)
     fi
     ./backup.sh
     # The BBS starts again even if the install fails.
-    tar --exclude=__pycache__ -cf - "$name.sh" idle.sh games "${extra[@]}" | ssh -oBatchMode=yes "$BBS_HOST" "set -eu
+    tar --exclude=__pycache__ -cf - "$name.sh" idle.sh configure.py games "${extra[@]}" | ssh -oBatchMode=yes "$BBS_HOST" "set -eu
         d=\$(mktemp -d); trap 'rm -rf \"\$d\"' EXIT
         tar -xf - -C \"\$d\"; chmod -R a+rX \"\$d\"; cd \"\$d\"
         sudo bash idle.sh
-        sudo bash -c 'trap \"systemctl start sbbs\" EXIT; systemctl stop sbbs; bash $name.sh $argument'
+        sudo bash -c 'trap \"systemctl start sbbs\" EXIT; systemctl stop sbbs; bash $name.sh $argument && sudo -u sbbs python3 configure.py /sbbs --games'
         sleep 5; systemctl is-active sbbs"
     echo "Installed $name."
     ;;

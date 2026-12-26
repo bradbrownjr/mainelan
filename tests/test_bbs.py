@@ -4,7 +4,7 @@ import re
 import tempfile
 import unittest
 
-from bbs.configure import adventures, join, split
+from bbs.configure import adventures, by_name, join, split
 from bbs.pages import build
 from publications import stories
 
@@ -37,6 +37,13 @@ class Adventures(unittest.TestCase):
         self.assertNotIn("bad", once)
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:TEXT]"))
         self.assertLess(once.index("[sec:TEXT]"), once.index("[sec:OPERATOR]"))
+
+    def test_games_are_listed_by_name(self):
+        text = ("[sec:B]\nname=B\n[sec:A]\nname=A\n[prog:B:1]\nname=Zork\n[prog:A:2]\n\tname=beta\n"
+                "[prog:B:3]\nname=LORD II\n[event:X]\n[prog:A:4]\nname=Alpha\n[prog:B:5]\nname=Legend\n")
+        heads = [h for h, _ in by_name(split(text)) if h]
+        self.assertEqual(heads, ["[sec:B]", "[sec:A]", "[prog:B:5]", "[prog:A:4]", "[prog:B:3]", "[event:X]",
+                                 "[prog:A:2]", "[prog:B:1]"])
 
     def test_no_stories_means_no_section(self):
         self.assertNotIn("TEXT", self.menu(ini=self.menu("zork1.z3")))

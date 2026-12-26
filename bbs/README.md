@@ -3,7 +3,7 @@
 A Synchronet BBS in its own Debian 13 VM, open at [bbs.mainelan.net](https://bbs.mainelan.net/). [docs/sysop.md](../docs/sysop.md) covers looking after members and posts.
 
 1. `install.sh` builds Synchronet and installs dosemu2 for DOS doors, then runs `secure.sh`. That installs the browser terminal ([fTelnet](https://github.com/rickparrish/fTelnet), AGPL-3.0, unmodified), the DOS sandbox and the VM's firewall.
-2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It keeps a `.stock` copy of each file it changes and can be run again.
+2. `configure.py` applies the boards, sign-up questions, guest limits, service list and the screens in `screens/`. It needs the pages `pages.py` builds in a `pages` folder beside it. It lists the games in each section alphabetically. It keeps a `.stock` copy of each file it changes and can be run again.
 3. `update.sh` sends the current screens, pages and web files to the BBS while it is running. Run it after changing a screen, a guide, a story or anything in `web/`.
 4. `backup.sh` stops the BBS for a few seconds, then saves an encrypted copy beside the other MaineLAN recovery archives. `restore.sh` puts one on a new VM.
 5. `upgrade.sh` moves the BBS to another version of Synchronet. See [Updating](#updating).
