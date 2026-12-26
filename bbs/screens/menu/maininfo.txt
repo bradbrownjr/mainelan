@@ -1,8 +1,19 @@
-@CLEAR@{n}{4}{h}{w}  About this BBS                                                            {c}  {n}
+@CLEAR@@BARATTR:WH4@{n}{4}{h}{w}  About this BBS                                                            {c}  {n}
 
-{h}{y}  I{n}  Members, messages and uptime
-{h}{y}  Y{n}  Your calls and posts
-{h}{y}  S{n}  About this board
-{h}{y}  V{n}  Synchronet version
-{h}{y}  Q{n}  Back to the main menu
-
+{h}{y}  I{n}  @BAR:I@Members, messages and uptime@BAR@@POS:46@{h}{g}         ##  ####{n}
+{h}{y}  Y{n}  @BAR:Y@Your calls and posts@BAR@@POS:46@{h}{g}       ###########{n}
+{h}{y}  S{n}  @BAR:S@About this board@BAR@@POS:46@{h}{g}     #############{n}
+{h}{y}  V{n}  @BAR:V@Synchronet version@BAR@@POS:46@{h}{g}     #############{n}
+{h}{y}  Q{n}  @BAR:Q@Back to the main menu@BAR@@POS:46@{h}{g}    ##############{n}
+@POS:46@{h}{g}    ##############{n}
+@POS:46@{h}{g}  ##################{n}
+@POS:46@{h}{g}####################{n}
+@POS:46@{h}{g}######################{n}
+@POS:46@{h}{g}#######################{n}
+@POS:46@{h}{g}#####################{n}
+@POS:46@{h}{g}#################{n}
+@POS:46@{h}{g}###########{n}
+@POS:46@{h}{g}#########{n}
+@POS:46@{h}{g}#####{n}
+@POS:46@{h}{g} ##{n}
+@POS:46@{h}{g}  #{n}

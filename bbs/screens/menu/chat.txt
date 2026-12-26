@@ -1,11 +1,11 @@
-@CLEAR@{n}{4}{h}{w}  Chat                                                                      {c}  {n}
+@CLEAR@@BARATTR:WH4@{n}{4}{h}{w}  Chat                                                                      {c}  {n}
 
-{h}{y}  J{n}  Join the group chat
-{h}{y}  R{n}  IRC, with people outside the BBS too
-{h}{y}  P{n}  Chat with one caller
-{h}{y}  C{n}  Page the sysop
-{h}{y}  I{n}  Send a message to someone on another BBS
-{h}{y}  F{n}  Look up someone on another BBS
-{h}{y}  D{n}  Let others page you: @PAGER@
-{h}{y}  Q{n}  Back to the main menu
+{h}{y}  J{n}  @BAR:J@Join the group chat@BAR@
+{h}{y}  R{n}  @BAR:R@IRC, with people outside the BBS too@BAR@
+{h}{y}  P{n}  @BAR:P@Chat with one caller@BAR@
+{h}{y}  C{n}  @BAR:C@Page the sysop@BAR@
+{h}{y}  I{n}  @BAR:I@Message someone on another BBS@BAR@
+{h}{y}  F{n}  @BAR:F@Look up someone on another BBS@BAR@
+{h}{y}  D{n}  @BAR:D@Let others page you: @PAGER@@BAR@
+{h}{y}  Q{n}  @BAR:Q@Back to the main menu@BAR@
 

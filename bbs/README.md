@@ -10,6 +10,8 @@ A Synchronet BBS in its own Debian 13 VM, open at [bbs.mainelan.net](https://bbs
 
 In a screen file, `{h}{w}` sets a color and `@NAME@` is filled in by Synchronet. The screens go in `/sbbs/mods/text`, which Synchronet reads before its own.
 
+Callers with color and at least 80 columns see pictures as well. `art.py` adds them to the screens from the files in `art/`, where each letter is one pixel. Everyone else gets the screen without its picture. The pictures were made with an AI image tool, turned into 16-color pixels and edited by hand. Text between `@BAR:X@` and `@BAR@` is a choice the arrow keys can highlight, and X is its key.
+
 **G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
 
 `web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. Synchronet's side column is off. The home page lists who is online and the last ten members to call.

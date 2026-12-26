@@ -66,6 +66,14 @@ def put(parts, section, **values):
             body[spot] = line
 
 
+def put_text(parts, section, **values):
+    """Set options whose text has escape codes, which Synchronet reads only after a colon."""
+    body = next(b for h, b in parts if name(h) == section)
+    for key, value in values.items():
+        body[:] = [line for line in body if not re.match(rf"\s*{key}\s*[:=]", line, re.IGNORECASE)]
+        body.insert(0, f"\t{key}: " + color(value).replace("\x01", "\\x01"))
+
+
 def get(parts, section, key):
     body = next(b for h, b in parts if name(h) == section)
     return next(line.split("=", 1)[1].strip() for line in body if line.strip().startswith(key + "="))
@@ -222,6 +230,15 @@ def modopts_ini(parts):
     # No side column. The home page has its own list of who is online and who called.
     put(parts, "web", layout_sidebar_off="true", darkmode_off="true", ftelnet_splash="../text/mainelan.ans", wssp="443",
         xtrn_blacklist="scfg,oneliner,bullseye,avatchoo,sbbslist")
+    # The games menu: a title bar under the picture, then a list with a bar the arrow keys move.
+    # singlecolumn_margin is the lines used by everything but the list. Synchronet trims spaces from the
+    # ends of an option, so the entries start and end with a color code.
+    title = "{n}{4}{h}{w}  %-77s{n}\\r\\n"
+    entry, ask = "{n}  {h}{y}%3u  {n}%s {n}", "\\r\\n{n}{h}{w}type a number, or Q to go back: {n}"
+    put(parts, "xtrn_sec", singlecolumn_margin="13", selected_item_attr="WH4", highlight_line="true")
+    put_text(parts, "xtrn_sec", titles='" "', underline='" "', header_fmt=title,
+             section_header_fmt=title, section_header_title="Games", singlecolumn_fmt=entry,
+             section_fmt=entry + "\\r\\n", which=ask, section_which=ask)
     # IRC on the Chat menu joins this BBS's own server.
     put(parts, "chat_sec", irc_server="127.0.0.1 6667", irc_channel="#MaineLAN", finger="true", imsg="true")
     # Finger and the active user list leave out ages, genders and real names.
@@ -254,6 +271,10 @@ def color(text):
     return re.sub(r"\{([a-z0-9])\}", "\x01\\1", text)
 
 
+def encode(text):
+    return color(text).replace("\n", "\r\n").encode("cp437")
+
+
 def screens(base):
     """Install our screens in mods/, which Synchronet reads before its stock text."""
     source = Path(__file__).resolve().parent / "screens"
@@ -267,7 +288,14 @@ def screens(base):
                 shutil.copy2(target, stock)
         target.parent.mkdir(parents=True, exist_ok=True)
         # Synchronet turns CP437 lines and corners into whatever the caller's terminal can show.
-        target.write_bytes(color(file.read_text(encoding="utf-8")).replace("\n", "\r\n").encode("cp437"))
+        text = encode(file.read_text(encoding="utf-8"))
+        target.write_bytes(text)
+        if target.is_relative_to(base / "mods"):  # Without color or block characters, in place of the picture
+            for kind in (".mon", ".asc"):
+                target.with_suffix(kind).write_bytes(text)
+    import art  # doors.sh sends this file by itself to sort the games.
+    for screen, text in art.build(source).items():
+        (base / "mods" / "text" / f"{screen}.c80.msg").write_bytes(encode(text))
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
               "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
               "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}
