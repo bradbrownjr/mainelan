@@ -57,6 +57,8 @@ Poker is published only as Turbo Pascal source, so the script builds it with [Fr
 
 Install or update any of these with `bbs/doors.sh install` and `dragrace`, `stradio`, `wordle`, `anetprism` or `cattyware`.
 
+The MaineLAN Games section holds the games written for this BBS, and its header says they're pre-release and get reset. `OURS` in `configure.py` lists them. The first is Hahd Tellin, from the hahd-tellin repository beside this one. `bbs/doors.sh install tellin` sends what is committed there on `main`, and running it again updates the game. The program goes in `/opt/tellin`, with the commit it came from in `version`. Its world is in `/sbbs/data/tellin`. To start the game over, stop the BBS and delete `world.db` there. To add another game, list it in `ours.sh`, `doors.sh`, `restore.sh` and `OURS`, and copy `tellin.sh`.
+
 The MUDs section connects callers to text worlds on other computers by Telnet, through Synchronet's own `telgate.js`. `MUDS` in `configure.py` lists them. A new one may also need its port opened in `secure.sh`, and `tests/test_bbs.py` checks that the two agree. Run `secure.sh` as root, then `configure.py --games` and restart the BBS. Leave out worlds with adult themes.
 
 `adventures.sh` installs Zork I, II and III, which Microsoft released under the MIT License, in their own Text Adventures section. Run it as root with the BBS stopped, then `configure.py`. Callers type `SAVE` before they leave. To add another game, put its story file (`.z3`, `.z5` or `.z8`) in `/sbbs/data/adventures/stories` and run `configure.py` again. The file name becomes the title: `my_story.z5` is listed as My Story. Keep story files without a free license out of this repository.
@@ -115,7 +117,7 @@ The backup holds the settings, members, messages, files and games in progress. I
 
 1. Make a Debian 13 VM with a sudo user for you and a user named `sbbs`. Turn the old VM off if the new one takes over its address.
 2. Copy `bbs/` to it and run `sudo bash bbs/install.sh`. It compiles Synchronet, which takes about 20 minutes.
-3. From here, run `bbs/restore.sh bradb@new-vm bbs-DATE.tar.gz.age`. It needs the recovery key and the rns-lord repository beside this one.
+3. From here, run `bbs/restore.sh bradb@new-vm bbs-DATE.tar.gz.age`. It needs the recovery key and the rns-lord and hahd-tellin repositories beside this one.
 4. Set `BBS_HOST` to the new VM in `~/.config/mainelan/config` and run `bbs/update.sh`.
 
 The last practice restore was on December 26, 2026, on a private copy inside the BBS VM. The members, posts and games in progress came back, the game programs were rebuilt in about three minutes, and the games tried all opened. It used the Synchronet already compiled there, so step 2 wasn't tested. A script that puts a new game in `/opt` also needs a line in `restore.sh`, and `tests/test_backup.py` fails without it.

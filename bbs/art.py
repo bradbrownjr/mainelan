@@ -96,6 +96,7 @@ def build(screens=HERE / "screens"):
         "menu/logoff.c80.msg": "@CLEAR@" + above("logoff", text("menu/logoff")),
         "menu/xtrn_head.c80.msg": above("games", text("menu/xtrn_head")),  # Over the games in each section
         "menu/xtrn_sec_head.c80.msg": above("games", text("menu/xtrn_sec_head")),  # Over the sections
+        "menu/xtrnmainelan_head.c80.msg": above("harbor", text("menu/xtrnmainelan_head")),  # Over the games written here
         **ripscrip.screens(login, status, text("menu/logoff").removeprefix("@CLEAR@"),
-                           text("menu/xtrn_sec_head")),
+                           text("menu/xtrn_sec_head"), text("menu/xtrnmainelan_head")),
     }

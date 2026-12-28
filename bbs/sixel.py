@@ -13,7 +13,8 @@ import ripscrip
 
 ART = Path(__file__).resolve().parent / "art"
 # The part of the 640 by 350 drawing to use: left, top, right, bottom. The menu text goes around it.
-PARTS = {"login": (0, 0, 640, 266), "main": (0, 0, 640, 84), "games": (0, 0, 640, 112), "mail": (328, 14, 640, 294),
+PARTS = {"login": (0, 0, 640, 266), "main": (0, 0, 640, 84), "games": (0, 0, 640, 112), "harbor": (0, 0, 640, 112),
+         "mail": (328, 14, 640, 294),
          "chat": (328, 14, 640, 294), "logoff": (0, 0, 640, 252)}
 # Black, blue, green, cyan, red, purple, brown and gray, then the bright ones
 COLORS = ((0, 0, 0), (26, 52, 128), (30, 122, 62), (0, 140, 150), (176, 38, 34), (150, 40, 130), (138, 88, 44), (176, 180, 186),

@@ -35,6 +35,9 @@ LINES = 24
 STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: The Wizard of Frobozz",
            "zork3": "Zork III: The Dungeon Master"}
 
+# Games written for MaineLAN, in their own section. Take "pre-release" off when they stop being reset.
+OURS = {"TELLIN": "Hahd Tellin (pre-release)"}
+
 # Text worlds elsewhere that callers can play from here, by Telnet. bbs/secure.sh opens these ports.
 MUDS = {
     "3KDOMS": ("3Kingdoms", "3k.org:3000"),
@@ -216,6 +219,25 @@ def muds(parts):
         parts.append((f"[prog:MUDS:{code}]", [
             f"\tcode=MUDS:{code}", f"\tname={title}", f"\tcmd=?telgate.js {address} -v -m2", "\ttype=0",
             "\tsettings=1", "\texecution_ars=NOT GUEST"]))
+    return parts
+
+
+def ours(parts):
+    """Move the games written here to their own section, under a header that says they're unfinished.
+
+    Synchronet's installer puts them with the other games. The header is screens/menu/xtrnmainelan_head.txt.
+    """
+    parts = [(h, b) for h, b in parts if name(h) != "sec:MAINELAN"]
+    found = False
+    for n, (head, body) in enumerate(parts):
+        code = name(head).split(":")[-1]
+        if name(head).startswith("prog:") and code in OURS:
+            parts[n] = (f"[prog:MAINELAN:{code}]", body)
+            put(parts, f"prog:MAINELAN:{code}", code=f"MAINELAN:{code}", name=OURS[code])
+            found = True
+    if found:
+        spot = 1 + max(n for n, (h, _) in enumerate(parts) if name(h) == "sec:GAMES")
+        parts.insert(spot, ("[sec:MAINELAN]", ["\tcode=MAINELAN", "\tname=MaineLAN Games", "\tars="]))
     return parts
 
 
@@ -458,7 +480,7 @@ def guest(base):
 
 def games_list(base):
     edit(base / "ctrl" / "xtrn.ini",
-         lambda p: by_name(muds(adventures(xtrn_ini(p), base / "data/adventures/stories"))))
+         lambda p: by_name(muds(ours(adventures(xtrn_ini(p), base / "data/adventures/stories")))))
     print("Configured xtrn.ini")
 
 

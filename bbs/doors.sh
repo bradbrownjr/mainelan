@@ -33,11 +33,17 @@ idle) ssh -oBatchMode=yes "$BBS_HOST" 'sudo bash -s' < idle.sh ;;
 install)
     name=${2:-}
     [[ $# = 2 && $name =~ ^[a-z0-9]+$ ]] || usage 1
-    [ -f "$name.sh" ] && [ -d "games/$name" ] || { echo "There is no $name.sh with a games/$name folder." >&2; exit 1; }
+    [ -f "$name.sh" ] && { [ -d "games/$name" ] || [ "$name" = tellin ]; } ||
+        { echo "There is no $name.sh with a games/$name folder." >&2; exit 1; }
     bash -n "$name.sh"
     extra=() argument=
     if [ "$name" = lordts ]; then
         extra=(-C "$PWD/../../rns-lord" igm) argument=igm
+    elif [ "$name" = tellin ]; then
+        source=$(mktemp -d)
+        trap 'rm -rf "$source"' EXIT
+        ./ours.sh tellin "$source/tellin-source"
+        extra=(-C "$source" tellin-source) argument=tellin-source
     fi
     ./backup.sh
     # The BBS starts again even if the install fails.

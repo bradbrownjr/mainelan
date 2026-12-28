@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
 import art
 import simple_gifts
 import ripscrip
-from bbs.configure import MUDS, adventures, by_name, join, muds, split
+from bbs.configure import MUDS, adventures, by_name, join, muds, ours, split
 from bbs.pages import build
 from publications import stories
 
@@ -82,6 +82,17 @@ class Adventures(unittest.TestCase):
         opened = re.search(r"dport \{ ([0-9, ]+) \} accept", rules.split("The MUDs in configure.py")[1])[1]
         self.assertEqual(set(opened.split(", ")), {address.split(":")[1] for _, address in MUDS.values()})
 
+    def test_games_written_here_have_their_own_section(self):
+        installed = self.INI + "[prog:GAMES:TELLIN]\n\tcode=GAMES:TELLIN\n\tname=Hahd Tellin\n\tcmd=bash play.sh\n"
+        once = join(ours(split(installed)))
+        self.assertEqual(once, join(ours(split(once))))
+        self.assertNotIn("GAMES:TELLIN", once)
+        self.assertIn("[prog:MAINELAN:TELLIN]\n\tcode=MAINELAN:TELLIN\n\tname=Hahd Tellin (pre-release)\n\tcmd=bash play.sh", once)
+        self.assertIn("[prog:GAMES:NETHACK]", once)
+        self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:MAINELAN]"))
+        self.assertLess(once.index("[sec:MAINELAN]"), once.index("[sec:OPERATOR]"))
+        self.assertNotIn("MAINELAN", join(ours(split(self.INI))))
+
     def test_simple_gifts_is_up_to_date(self):
         self.assertTrue(all(sum(int(n or 1) for _, n in re.findall(r"([A-Ga-g])(\d?)", bar)) == 8
                             for bar in re.split(r"[|\n]+", simple_gifts.TUNE)))
@@ -111,7 +122,7 @@ class Screens(unittest.TestCase):
 
     def test_screens_with_pictures_fit(self):
         shown = {name.removesuffix(".c80.msg"): text for name, text in art.build().items() if name.endswith(".msg")}
-        self.assertEqual(len(shown), 7)
+        self.assertEqual(len(shown), 8)
         for name, both in shown.items():
             source = ROOT / f"bbs/screens/{name}.txt"
             self.assertTrue(source.exists(), f"{name} needs a plain version")
@@ -129,7 +140,7 @@ class Screens(unittest.TestCase):
 
     def test_ripscrip_screens(self):
         shown = {name: text for name, text in art.build().items() if name.endswith(".rip")}
-        self.assertEqual(len(shown), 7)
+        self.assertEqual(len(shown), 8)
         for name, text in shown.items():
             text.encode("cp437")
             for line in text.splitlines():

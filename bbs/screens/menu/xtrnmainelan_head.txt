@@ -1,0 +1,6 @@
+{n}{4}{h}{w}  MaineLAN Games                                                {y}Pre-release  {n}
+
+  We wrote these games, and we're still working on them. We'll start them
+  over now and then, which erases everyone's progress.
+  Found a problem? Choose Mail, then F, to write to the sysop.
+

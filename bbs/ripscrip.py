@@ -286,6 +286,61 @@ def games():
     return p
 
 
+def harbor():
+    """Over the games written here: a lobster boat heading out, and a log truck on the shore road"""
+    p = Picture(bottom=111)
+    night(p, 0, 64)
+    p.stars((40, 12), (130, 26), (238, 8), (300, 24), (372, 10), (452, 20), (520, 6), (606, 14))
+    p.oval(YELLOW, 214, 72, 26, 20, edge=YELLOW)
+    p.shape(BLUE, (0, 74), (0, 56), (70, 48), (150, 60), (260, 64), (360, 58), (639, 50), (639, 74), shade=MOST)
+    for n, x in enumerate(range(6, 150, 12)):
+        p.pine(x, 74, 15 + n * 7 % 11, far=True)
+    p.box(BLUE, 0, 74, 639, 111)
+    p.glow(214, 77, 110, 22)
+    # The shore, with a road along it
+    p.shape(GREEN, (352, 76), (400, 66), (470, 62), (639, 60), (639, 84), (400, 84))
+    for x, foot, tall in ((408, 70, 40), (432, 69, 54), (624, 66, 58), (604, 67, 42)):
+        p.pine(x, foot, tall)
+    p.shape(GRAY, (340, 100), (356, 82), (420, 76), (639, 74), (639, 111), (350, 111))
+    p.shape(DARK, (340, 100), (350, 111), (639, 111), (639, 96), (520, 92), (400, 94))
+    p.path(BLACK, (450, 93), (440, 102), (452, 111))
+    p.path(BLACK, (560, 93), (572, 103), (566, 111))
+    p.box(BLACK, 424, 78, 639, 82)
+    # The log truck: logs, stakes, cab and wheels
+    for y, first in ((70, 0), (63, 0), (56, 6)):
+        p.shape(BROWN, (446 + first, y - 6), (552 - first, y - 6), (552 - first, y), (446 + first, y))
+        p.oval(YELLOW, 446 + first, y - 3, 4, 3, edge=BROWN)
+    p.lines(GRAY, *((x, 48, x, 72) for x in (460, 498, 538)), thick=3)
+    p.box(GRAY, 442, 71, 566, 74)
+    p.shape(RED, (558, 74), (558, 46), (578, 46), (584, 58), (600, 60), (602, 74))
+    p.shape(WATER, (564, 57), (564, 50), (575, 50), (579, 57))
+    p.box(YELLOW, 600, 64, 603, 68)
+    for x in (456, 474, 526, 544, 588):
+        p.oval(BLACK, x, 76, 8, 6, edge=DARK)
+        p.oval(GRAY, x, 76, 3, 2, edge=GRAY)
+    # The lobster boat, bow to the right
+    p.shape(WHITE, (54, 82), (150, 82), (196, 74), (184, 98), (62, 98))
+    p.shape(RED, (59, 94), (186, 94), (184, 99), (62, 99))
+    p.path(BLUE, (54, 85), (150, 85), (193, 78))
+    p.shape(WHITE, (108, 82), (108, 58), (142, 58), (150, 82))
+    p.shape(GRAY, (102, 58), (104, 54), (146, 54), (148, 58))
+    p.shape(YELLOW, (114, 74), (114, 63), (124, 63), (124, 74))
+    p.shape(YELLOW, (129, 74), (129, 63), (139, 63), (143, 74))
+    p.lines(GRAY, (118, 54, 118, 48), (136, 54, 136, 34), thick=3)
+    p.oval(WHITE, 118, 45, 9, 4)
+    for x, y in ((62, 81), (82, 81), (70, 71)):
+        p.shape(YELLOW, (x, y), (x, y - 9), (x + 18, y - 9), (x + 18, y))
+        p.lines(BROWN, (x + 6, y - 9, x + 6, y), (x + 12, y - 9, x + 12, y), (x, y - 5, x + 18, y - 5))
+    for x, wide in ((40, 40), (24, 26), (196, 26)):
+        p.path(WHITE, (x, 100), (x + wide // 4, 97), (x + wide // 2, 100), (x + wide * 3 // 4, 97), (x + wide, 100), thick=3)
+    # Buoys
+    for x, y, color in ((272, 96, RED), (314, 88, YELLOW)):
+        p.lines(WHITE, (x, y - 14, x, y - 6), thick=3)
+        p.shape(color, (x - 5, y - 6), (x + 5, y - 6), (x + 5, y + 3), (x, y + 7), (x - 5, y + 3))
+    p.ripples((4, 90, 34), (90, 106, 60), (262, 104, 30), (300, 98, 34), (232, 86, 30), (6, 106, 40), (284, 80, 40), (170, 108, 30))
+    return p
+
+
 def mail():
     p = Picture(342, 34, 624, 284)
     night(p, 34, 214)
@@ -409,7 +464,7 @@ def logoff():
     return p
 
 
-PICTURES = {"login": login, "main": main, "games": games, "mail": mail, "chat": chat, "logoff": logoff}
+PICTURES = {"login": login, "main": main, "games": games, "harbor": harbor, "mail": mail, "chat": chat, "logoff": logoff}
 MAIN = [("N", "New messages"), ("J", "Jump to another board"), ("R", "Read this board"), ("P", "Post a message"),
         ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS")]
 MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("X", "Games"), ("D", "Your settings"),
@@ -429,7 +484,7 @@ def screen(name, row, text="", *buttons):
     return START + picture.text() + END + f"@GOTOXY:1,{row}@" + text + "@RESETPAUSE@"
 
 
-def screens(login_text, status, logoff_text, sections_text):
+def screens(login_text, status, logoff_text, sections_text, ours_text):
     """{file name: contents}, for the text folder in mods/. The texts come from the other screens."""
     def title(words, right=""):
         return "@GOTOXY:1,1@{n}{4}{h}{w}" + f"  {words:<{75 - len(right)}}" + "{c}" + right + "  {n}@GOTOXY:1,23@"
@@ -443,4 +498,5 @@ def screens(login_text, status, logoff_text, sections_text):
         "menu/logoff.rip": screen("logoff", 19, logoff_text),
         "menu/xtrn_head.rip": screen("games", 9),
         "menu/xtrn_sec_head.rip": screen("games", 9, sections_text),
+        "menu/xtrnmainelan_head.rip": screen("harbor", 9, ours_text),
     }

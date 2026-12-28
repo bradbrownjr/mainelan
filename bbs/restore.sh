@@ -21,7 +21,10 @@ to 'sudo systemctl stop sbbs 2>/dev/null || true'
 ssh -oBatchMode=yes "$MAINELAN_HOST" "cat '/mnt/user/backups/MaineLAN/$(basename "$archive")'" |
     age -d -i "$key" | to 'sudo tar -C / -xpzf -'
 # The backup leaves out the programs in /opt, so build them again.
-tar -C "$here" --exclude=__pycache__ -cf - . -C "$here/../../rns-lord" igm |
+source=$(mktemp -d)
+trap 'rm -rf "$source"' EXIT
+"$here/ours.sh" tellin "$source/tellin-source"
+tar -C "$here" --exclude=__pycache__ -cf - . -C "$here/../../rns-lord" igm -C "$source" tellin-source |
     to 'rm -rf ~/bbs; mkdir ~/bbs; tar -C ~/bbs -xf -'
 to 'set -e; cd ~/bbs
     sudo bash secure.sh
@@ -34,6 +37,7 @@ to 'set -e; cd ~/bbs
     sudo bash dragrace.sh
     sudo bash stradio.sh
     sudo bash wordle.sh
+    sudo bash tellin.sh ~/bbs/tellin-source
     sudo systemctl daemon-reload
     sudo systemctl enable --now sbbs'
 echo "Restored. Run update.sh with BBS_HOST=$host to refresh the screens and pages."
