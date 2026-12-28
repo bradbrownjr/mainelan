@@ -86,6 +86,7 @@ Working in the trial:
 - [x] Add BBS Tournament Wordle and ANetPRISM.
 - [ ] Once the BBS has regular players, decide whether ANetPRISM joins the A-Net network, which shares scores and chat with other boards. That sends players' names there and needs one more address opened for the BBS.
 - [x] Add a MUDs section that connects callers to 12 worlds on other computers.
+- [x] Add a MaineLAN Games section for the games written here, starting with a pre-release of Hahd Tellin.
 - [x] Add Down East, a radio station of music from Maine and New England.
 - [x] Recommend SyncTERM in the guide to calling the BBS, on every network.
 - [ ] Wait for the new version of [Trade Wars 2002](https://www.eisonline.com/tw-dev/). The daily check says when the owner's plans change. The current one, Trade Wars Game Server 2.20b, is a Windows program with its own window, so it's ruled out. The last DOS version, 3.09, may work in the sandbox but needs a registration for the full game. [Registering the game server](https://wiki.classictw.com/index.php?title=Special:TWGSReg) for $15 or more includes a code for it. Keep any changes to the game out of this repository, since modified copies may not be shared.
