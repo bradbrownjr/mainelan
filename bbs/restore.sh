@@ -24,7 +24,8 @@ ssh -oBatchMode=yes "$MAINELAN_HOST" "cat '/mnt/user/backups/MaineLAN/$(basename
 source=$(mktemp -d)
 trap 'rm -rf "$source"' EXIT
 "$here/ours.sh" tellin "$source/tellin-source"
-tar -C "$here" --exclude=__pycache__ -cf - . -C "$here/../../rns-lord" igm -C "$source" tellin-source |
+"$here/ours.sh" theya "$source/theya-source"
+tar -C "$here" --exclude=__pycache__ -cf - . -C "$here/../../rns-lord" igm -C "$source" tellin-source theya-source |
     to 'rm -rf ~/bbs; mkdir ~/bbs; tar -C ~/bbs -xf -'
 to 'set -e; cd ~/bbs
     sudo bash secure.sh
@@ -35,9 +36,11 @@ to 'set -e; cd ~/bbs
     sudo bash adventures.sh
     sudo bash anetprism.sh
     sudo bash dragrace.sh
+    sudo bash cattyware.sh
     sudo bash stradio.sh
     sudo bash wordle.sh
     sudo bash tellin.sh ~/bbs/tellin-source
+    sudo bash theya.sh ~/bbs/theya-source
     sudo systemctl daemon-reload
     sudo systemctl enable --now sbbs'
 echo "Restored. Run update.sh with BBS_HOST=$host to refresh the screens and pages."

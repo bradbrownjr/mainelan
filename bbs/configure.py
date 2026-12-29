@@ -36,7 +36,7 @@ STORIES = {"zork1": "Zork I: The Great Underground Empire", "zork2": "Zork II: T
            "zork3": "Zork III: The Dungeon Master"}
 
 # Games written for MaineLAN, in their own section. Take "pre-release" off when they stop being reset.
-OURS = {"TELLIN": "Hahd Tellin (pre-release)"}
+OURS = {"TELLIN": "Hahd Tellin (pre-release)", "THEYA": "Can't Get Theya (pre-release)"}
 
 # Text worlds elsewhere that callers can play from here, by Telnet. bbs/secure.sh opens these ports.
 MUDS = {

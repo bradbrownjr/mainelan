@@ -84,9 +84,12 @@ class Adventures(unittest.TestCase):
 
     def test_games_written_here_have_their_own_section(self):
         installed = self.INI + "[prog:GAMES:TELLIN]\n\tcode=GAMES:TELLIN\n\tname=Hahd Tellin\n\tcmd=bash play.sh\n"
+        installed += "[prog:GAMES:THEYA]\n\tcode=GAMES:THEYA\n\tname=Can't Get Theya\n\tcmd=bash play.sh\n"
         once = join(ours(split(installed)))
         self.assertEqual(once, join(ours(split(once))))
         self.assertNotIn("GAMES:TELLIN", once)
+        self.assertNotIn("GAMES:THEYA", once)
+        self.assertIn("[prog:MAINELAN:THEYA]\n\tcode=MAINELAN:THEYA\n\tname=Can't Get Theya (pre-release)", once)
         self.assertIn("[prog:MAINELAN:TELLIN]\n\tcode=MAINELAN:TELLIN\n\tname=Hahd Tellin (pre-release)\n\tcmd=bash play.sh", once)
         self.assertIn("[prog:GAMES:NETHACK]", once)
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:MAINELAN]"))
