@@ -11,6 +11,7 @@ from gopher.build import plain
 from publications import stories
 
 GUIDES = ("community", "reticulum", "i2p", "gopher-gemini")
+NEWS = "What's new on the BBS"
 WIDTH = 76
 HERE = """
 ## This BBS
@@ -85,9 +86,10 @@ def page(title, body, stamp="", art=()):
 
 def build(out):
     about = source("about")[1].split("## Maine in pictures")[0] + HERE
-    groups = [("MaineLAN", [("About MaineLAN", page("About MaineLAN", about, art=picture()))]),
+    groups = [("MaineLAN", [("About MaineLAN", page("About MaineLAN", about, art=picture())),
+                            (NEWS, page(NEWS, (ROOT / "bbs/whatsnew.md").read_text(encoding="utf-8")))]),
               ("Community bulletin", [(title, page(title, body, stamp))
-                                      for stamp, _, title, body in stories()[:4]]),
+                                      for stamp, _, title, body in stories()[:3]]),
               ("Guides", [])]
     for name in GUIDES:
         title, body = source(name)

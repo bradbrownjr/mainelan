@@ -14,7 +14,7 @@ Callers with color and at least 80 columns see pictures as well. `art.py` adds t
 
 Two kinds of terminal get drawings of the same scenes in place of the blocks. `ripscrip.py` draws them in RIPscrip, with a button for each menu choice, for terminals with RIP turned on. In SyncTERM that is a setting for each BBS in its list. `sixel.py` turns the same drawings into the sixel files in `art/sixel`, and `mods/picture.js` shows them. After changing a drawing, run `python3 bbs/sixel.py`, which needs Pillow. The drawings are original.
 
-**G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section.
+**G** on the main menu opens the website's About page, bulletins and guides. `pages.py` builds them from `website/content`, and `mods/text_sec.js` shows them in place of Synchronet's text file section, with paging and search. What's new on the BBS is `whatsnew.md`. Add an entry there with each change callers would notice, newest first, and run `update.sh`.
 
 `web/` holds the browser pages: a stylesheet, the header and footer, and the home page with the terminal. They go in Synchronet's override folders, so its own pages stay as they came. Synchronet's side column is off. The home page lists who is online and the last ten members to call.
 

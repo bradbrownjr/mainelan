@@ -200,7 +200,7 @@ class Screens(unittest.TestCase):
             pages = [plain(p.read_text(encoding="cp437")) for p in Path(td).glob("[0-9]*.msg")]
         self.assertLessEqual(len(menu.splitlines()), 22)
         self.assertLess(len(pages), 10)  # One keypress picks a page.
-        for name in ("About MaineLAN", "Community & BBS", "Reticulum & NomadNet",
+        for name in ("About MaineLAN", "What's new on the BBS", "From The Dog House to MaineLAN", "Community & BBS", "Reticulum & NomadNet",
                      "I2P & eepsites", "Gopher & Gemini", stories()[0][2]):
             self.assertIn(name, menu)
         self.assertEqual(sum("\u2588" in text for text in pages), 1)  # The lake house, on About.
