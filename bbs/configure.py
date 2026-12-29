@@ -94,9 +94,9 @@ def put_text(parts, section, **values):
         body.insert(0, f"\t{key}: " + color(value).replace("\x01", "\\x01"))
 
 
-def get(parts, section, key):
+def get(parts, section, key, *default):
     body = next(b for h, b in parts if name(h) == section)
-    return next(line.split("=", 1)[1].strip() for line in body if line.strip().startswith(key + "="))
+    return next((line.split("=", 1)[1].strip() for line in body if line.strip().startswith(key + "=")), *default)
 
 
 def edit(path, change):
@@ -255,6 +255,16 @@ def by_name(parts):
     return out
 
 
+def members_only(parts):
+    """Guests can look through the lists, but only members can start anything."""
+    for head, _ in parts:
+        if name(head).startswith("prog:"):
+            rule = get(parts, name(head), "execution_ars", "")
+            if "NOT GUEST" not in rule:
+                put(parts, name(head), execution_ars=f"({rule}) AND NOT GUEST" if rule else "NOT GUEST")
+    return parts
+
+
 def xtrn_ini(parts):
     # Keep the bulletin list and avatar editor out of the way of logging in and signing up.
     for prog in ("BULLSEYE", "AVATCHOO"):
@@ -363,8 +373,12 @@ def screens(base):
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
               "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
               "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}
+    # Shown when a program won't start for this caller: guests, and members without ANSI where it's needed.
+    refusal = ("\\r\\n{n}{h}{w}You need an account to use the apps and games.{n}\\r\\n"
+               "To join, log off and type {h}{w}New{n} at the login prompt.\\r\\n\\r\\n"
+               "Already a member? This one needs a terminal with ANSI color.\\r\\n\\r\\n{p}")
     (base / "ctrl" / "text.ini").write_text(
-        "[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
+        "CantRunThatProgram: " + color(refusal).replace("\x01", "\\x01") + "\n[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
 
 
 def pages(base):
@@ -474,13 +488,14 @@ def local_scores(base):
 
 
 def guest(base):
-    """Guests read the boards. Games need an account, since all guests would share one player.
+    """Guests read the boards and see the lists of games. Playing needs an account, since all guests would
+    share one player, so members_only() has to run first.
 
     E stops mail to members and S stops mail to the sysop. U stops uploads, which FTP allows otherwise.
     """
     script = """load("userdefs.js"); var u = new User(system.matchuser("guest"));
         if (u.number) {
-            u.security.restrictions |= UFLAG_X | UFLAG_E | UFLAG_S | UFLAG_U;
+            u.security.restrictions = (u.security.restrictions | UFLAG_E | UFLAG_S | UFLAG_U) & ~UFLAG_X;
             u.settings |= USER_AUTOTERM | USER_SWAP_DELETE;
         }"""
     subprocess.run([base / "exec" / "jsexec", "-n", "-c", base / "ctrl", "-r", script], check=True,
@@ -489,7 +504,7 @@ def guest(base):
 
 def games_list(base):
     edit(base / "ctrl" / "xtrn.ini",
-         lambda p: by_name(muds(ours(adventures(xtrn_ini(p), base / "data/adventures/stories")))))
+         lambda p: by_name(members_only(muds(ours(adventures(xtrn_ini(p), base / "data/adventures/stories"))))))
     print("Configured xtrn.ini")
 
 

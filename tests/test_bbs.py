@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
 import art
 import simple_gifts
 import ripscrip
-from bbs.configure import MUDS, adventures, by_name, join, muds, ours, preview, split
+from bbs.configure import MUDS, adventures, by_name, join, members_only, muds, ours, preview, split
 from bbs.pages import build
 from publications import stories
 
@@ -95,6 +95,12 @@ class Adventures(unittest.TestCase):
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:MAINELAN]"))
         self.assertLess(once.index("[sec:MAINELAN]"), once.index("[sec:OPERATOR]"))
         self.assertNotIn("MAINELAN", join(ours(split(self.INI))))
+
+    def test_guests_cannot_start_anything(self):
+        rules = {"A": "", "B": "\texecution_ars=\n", "C": "\texecution_ars=ANSI OR SYSOP\n", "D": "execution_ars=ANSI AND NOT GUEST\n"}
+        once = join(members_only(split("".join(f"[prog:GAMES:{code}]\n{rule}" for code, rule in rules.items()))))
+        self.assertEqual(once, join(members_only(split(once))))
+        self.assertEqual(re.findall("execution_ars=(.*)", once), ["NOT GUEST", "NOT GUEST", "(ANSI OR SYSOP) AND NOT GUEST", "ANSI AND NOT GUEST"])
 
     def test_browser_preview_is_the_block_art(self):
         lines = re.sub(r"\x1b\[\d+m", "", preview()).split("\r\n")

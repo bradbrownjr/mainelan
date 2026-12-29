@@ -24,7 +24,7 @@
 					nav_item('000-home.xjs', 'Terminal');
 					nav_item('001-forum.ssjs', 'Boards', '&amp;group=0');
 					if (files) nav_item('002-files.xjs', 'Files');
-					if (member) nav_item('003-games.xjs', 'Apps &amp; Games');
+					nav_item('003-games.xjs', 'Apps &amp; Games');
 				?>
 				<li><a href="https://mainelan.net/">Website</a></li>
 			</ul>

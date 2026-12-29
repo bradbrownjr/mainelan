@@ -20,7 +20,7 @@ Two kinds of terminal get drawings of the same scenes in place of the blocks. `r
 
 Synchronet's own code stays as it came, except for one fix to Trade Wars 2. Everything else here is settings, content or files in its override folders, so an upgrade has nothing to redo. Offer code fixes to Synchronet instead of keeping them here.
 
-Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards. Posting, chat, mail and games need an account.
+Every caller reaches the BBS login prompt, where they enter a name, `New` or `Guest`. Guests can read the boards and see the lists of apps and games. Posting, chat, mail and starting an app or game need an account. `configure.py` adds that rule to every program, so run it with `--games` after adding one by hand.
 
 Trade Wars 2, Minesweeper and HAM Test were added in the VM with `jsexec install-xtrn.js ../xtrn/NAME -auto`. `games.sh` adds LORD II, Thirstyville and Barren Realms Elite. Run it as root with the BBS stopped, run `configure.py`, then start the BBS.
 
