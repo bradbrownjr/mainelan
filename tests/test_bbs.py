@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
 import art
 import simple_gifts
 import ripscrip
-from bbs.configure import MUDS, adventures, by_name, join, muds, ours, split
+from bbs.configure import MUDS, adventures, by_name, join, muds, ours, preview, split
 from bbs.pages import build
 from publications import stories
 
@@ -95,6 +95,13 @@ class Adventures(unittest.TestCase):
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:MAINELAN]"))
         self.assertLess(once.index("[sec:MAINELAN]"), once.index("[sec:OPERATOR]"))
         self.assertNotIn("MAINELAN", join(ours(split(self.INI))))
+
+    def test_browser_preview_is_the_block_art(self):
+        lines = re.sub(r"\x1b\[\d+m", "", preview()).split("\r\n")
+        self.assertIn("▀", preview())
+        self.assertNotRegex(preview(), "[@{}]")
+        self.assertLess(max(map(len, lines)), 80)
+        self.assertLessEqual(len(lines), 25)
 
     def test_simple_gifts_is_up_to_date(self):
         self.assertTrue(all(sum(int(n or 1) for _, n in re.findall(r"([A-Ga-g])(\d?)", bar)) == 8

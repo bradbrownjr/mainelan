@@ -259,6 +259,7 @@ def xtrn_ini(parts):
     # Keep the bulletin list and avatar editor out of the way of logging in and signing up.
     for prog in ("BULLSEYE", "AVATCHOO"):
         put(parts, f"prog:MAIN:{prog}", event="0")
+    put(parts, "sec:MAIN", name="Applications")  # Synchronet calls it Main.
     # LORD.ts replaces the stock Legend of the Red Dragon, whose files stay in xtrn/lord.
     if any(name(h) == "prog:GAMES:LORDTS" for h, _ in parts):
         put(parts, "prog:GAMES:LORDTS", name="Legend of the Red Dragon")
@@ -289,7 +290,7 @@ def modopts_ini(parts):
     entry, ask = "{n}  {h}{y}%3u  {n}%s {n}", "\\r\\n{n}{h}{w}type a number, or Q to go back: {n}"
     put(parts, "xtrn_sec", singlecolumn_margin="13", selected_item_attr="WH4", highlight_line="true")
     put_text(parts, "xtrn_sec", titles='" "', underline='" "', header_fmt=title,
-             section_header_fmt=title, section_header_title="Games", singlecolumn_fmt=entry,
+             section_header_fmt=title, section_header_title="Apps & Games", singlecolumn_fmt=entry,
              section_fmt=entry + "\\r\\n", which=ask, section_which=ask)
     # Shown before a MUD. Telnet isn't encrypted.
     if not any(name(h) == "telgate" for h, _ in parts):
@@ -353,6 +354,9 @@ def screens(base):
     import art  # doors.sh sends this file by itself to sort the games.
     for screen, text in art.build(source).items():
         (base / "mods" / "text" / screen).write_bytes(encode(text))
+    # Synchronet shows one of its random*.msg pictures at each login unless there's one here. This one is empty.
+    for kind in (".msg", ".mon", ".asc"):
+        (base / "mods" / "text" / "menu" / "random_mainelan").with_suffix(kind).write_bytes(b"")
     here = Path(__file__).resolve().parent
     shutil.copytree(here / "art" / "sixel", base / "mods" / "text" / "sixel", dirs_exist_ok=True)
     shutil.copyfile(here / "mods" / "picture.js", base / "mods" / "picture.js")
@@ -416,6 +420,15 @@ def block_list(base):
         blocked.write_text(listed + "\n", encoding="latin-1")
 
 
+def preview():
+    """The login screen in ANSI. The browser terminal shows it until the caller connects."""
+    import art
+    blocks = art.build()["answer.c80.msg"].split("@ELSE@")[1]  # What comes before it is for sixel.
+    codes = {"n": 0, "h": 1, **{letter: 30 + n for n, letter in enumerate("krgybmcw")}, **{str(n): 40 + n for n in range(8)}}
+    screen = re.sub(r"\{([a-z0-7])\}", lambda m: f"\x1b[{codes[m[1]]}m", re.sub(r"@[A-Z]+@", "", blocks))
+    return screen.strip("\n").replace("\n", "\r\n")
+
+
 def web(base):
     """Give the web pages MaineLAN's look. Synchronet reads webv4/mods and custom.css before its own."""
     here, webv4 = Path(__file__).resolve().parent / "web", base / "webv4"
@@ -425,11 +438,7 @@ def web(base):
         shutil.copyfile(file, target)
     shutil.copyfile(here / "custom.css", webv4 / "root/css/custom.css")
     shutil.copyfile(here / "mark.svg", webv4 / "root/images/mark.svg")
-    # The browser terminal shows the login screen's map until the caller connects.
-    screen = (here.parent / "screens/answer.txt").read_text(encoding="utf-8")
-    codes = {"n": "0", "h": "1", "g": "32", "c": "36", "w": "37"}
-    screen = re.sub(r"\{([a-z])\}", lambda m: f"\x1b[{codes[m[1]]}m", re.sub(r"@[A-Z]+@", "", screen))
-    (base / "text" / "mainelan.ans").write_bytes(screen.strip("\n").replace("\n", "\r\n").encode("cp437"))
+    (base / "text" / "mainelan.ans").write_bytes(preview().encode("cp437"))
 
 
 def doors(base):

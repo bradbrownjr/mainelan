@@ -467,7 +467,7 @@ def logoff():
 PICTURES = {"login": login, "main": main, "games": games, "harbor": harbor, "mail": mail, "chat": chat, "logoff": logoff}
 MAIN = [("N", "New messages"), ("J", "Jump to another board"), ("R", "Read this board"), ("P", "Post a message"),
         ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS")]
-MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("X", "Games"), ("D", "Your settings"),
+MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("X", "Apps & Games"), ("D", "Your settings"),
               ("O", "Log off")]
 MAIL = [("R", "Read your mail"), ("U", "Read unread mail only"), ("S", "Write to a member"), ("F", "Write to the sysop"),
         ("K", "Review mail you've sent"), ("Q", "Back to the main menu")]

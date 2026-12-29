@@ -43,7 +43,7 @@ To update either one, change `TAG` and `SHA` in its script to the new release's 
 
 `dragrace.sh` installs [BBS Drag Racing](https://www.bbswordle.com/bbsrace/), a freeware 2025 update of the 1993 CattyWare game. The program goes in `/opt/dragrace` and its racers are in `/sbbs/data/dragrace`. The author's site has no list of releases, so the daily check can't see a new version. If the installer's checksum fails, there is one.
 
-`stradio.sh` installs [SyncTERM Radio](https://github.com/RealDeuce/stradio), which plays music in the background while callers use the BBS. It is under Games, in Main. It needs a test version of SyncTERM 2.0 from late December 2026 or newer, and tells other callers so. The program and its four stations go in `/opt/stradio`, and each caller's choice is in `/sbbs/data/stradio`. The music is public domain or, for Silver Screen, by Tanner Helland under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station's credits are sent with it. The first time a caller picks a station, its tracks are sent to them, up to about 3 MB.
+`stradio.sh` installs [SyncTERM Radio](https://github.com/RealDeuce/stradio), which plays music in the background while callers use the BBS. It is under Apps & Games, in Applications. It needs a test version of SyncTERM 2.0 from late December 2026 or newer, and tells other callers so. The program and its four stations go in `/opt/stradio`, and each caller's choice is in `/sbbs/data/stradio`. The music is public domain or, for Silver Screen, by Tanner Helland under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each station's credits are sent with it. The first time a caller picks a station, its tracks are sent to them, up to about 3 MB.
 
 It also carries our own station, Down East, from `games/stradio/downeast`: "Simple Gifts", written at the Shaker village in Alfred, Maine, a march by R. B. Hall of Waterville, and two songs by George F. Root of Massachusetts. `simple_gifts.py` writes the first one. The others are public-domain editions from the [Mutopia Project](https://www.mutopiaproject.org/). To add a track, put the file there, list it in `station.txt` and `CREDITS.txt`, and install the radio again.
 
@@ -65,13 +65,13 @@ The MUDs section connects callers to text worlds on other computers by Telnet, t
 
 After installing Trade Wars 2, run `configure.py` again, which fixes two faults in its daily upkeep. Then start the BBS and create the game's universe: in `/sbbs/xtrn/tw2`, run `jsexec twint500.js` as the sbbs user, press Escape and choose Yes to reset the game.
 
-The BBS can reach other boards on the Internet by FTP, IRC, Finger, active users and instant messages, and the MUDs in the games menu. It can't reach the home network, websites or mail servers. DOS games can't connect to anything. The rest of the VM can reach the Internet for updates, and only DNS on private networks. `secure.sh` sets these rules.
+The BBS can reach other boards on the Internet by FTP, IRC, Finger, active users and instant messages, and the MUDs in the Apps & Games menu. It can't reach the home network, websites or mail servers. DOS games can't connect to anything. The rest of the VM can reach the Internet for updates, and only DNS on private networks. `secure.sh` sets these rules.
 
 DOS games also run inside `dosjail.sh`, a [bubblewrap](https://github.com/containers/bubblewrap) sandbox. Each game sees its own folder and the caller's node folder. The drives for Synchronet's settings, user data and programs are empty, and there is no network. `secure.sh` installs it in `/opt/mainelan`, where the BBS can't change it.
 
 The website is behind an HTTPS proxy, which must send the PROXY protocol header (version 2) to port 80 and pass `/terminal` to port 1123. The BBS drops web connections without that header. Ten wrong passwords block that caller's address for an hour, on the web, the browser terminal and SSH. Blocked addresses are in `/sbbs/text/ip.can`.
 
-The Games page only lists the games. Synchronet's own page logs in by writing the member's password into the page.
+The Apps & Games page only lists them. Synchronet's own page logs in by writing the member's password into the page.
 
 The system password in `ctrl/main.ini` also locks the SSH and TLS keys. To change it, stop the BBS and use Synchronet's own setup program, `sudo -u sbbs env SBBSCTRL=/sbbs/ctrl /sbbs/exec/scfg`, which locks the keys again with the new password. Callers see no warning, because the SSH key itself stays the same. Don't edit the password in `main.ini` by hand: the keys won't open, and SSH stays off.
 
