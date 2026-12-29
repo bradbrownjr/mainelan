@@ -8,7 +8,7 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 NODE=v24.24.0
 NODE_SHA=e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17
-LORD=2f8e38e  # talisto/LORD.ts, main on December 25, 2026
+LORD=fe575dc  # talisto/LORD.ts, main on December 27, 2026
 addons=$(cd "${1:?Give the path to a copy of the rns-lord igm folder}" && pwd)
 
 work=$(mktemp -d /opt/lordts-build.XXXXXX)

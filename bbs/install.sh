@@ -4,8 +4,8 @@
 # An "sbbs" user must exist. Then run configure.py as that user with the BBS stopped.
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
-# The December 27, 2026 daily build of v3.22a. upgrade.sh moves a running BBS to the commit named here.
-COMMIT=0af314b4f01e481824ce7fa87f05364ffb595ceb
+# The December 28, 2026 daily build of v3.22a. upgrade.sh moves a running BBS to the commit named here.
+COMMIT=a1aa577b6ec20b7f72b2ca01c4b95a346e1414e4
 
 apt-get update
 apt-get install -y build-essential cmake perl zip unzip wget curl gpg git gdb libarchive-dev \

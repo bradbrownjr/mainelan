@@ -6,8 +6,8 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 REPO=anetonline/ANetPRISM
-TAG=v1.1.1
-SHA=c6b5e42c5295987e56cd76d6cdd4b0b200b621e74a2e965cfb86f9aafb3c875e
+TAG=v1.1.4
+SHA=57b553c9fb998c472c125c77c9c73718c4d300abf6900a732883d0eb704154e6
 data=/sbbs/data/anetprism
 
 work=$(mktemp -d /opt/anetprism-install.XXXXXX)

@@ -7,7 +7,8 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 xtrn=/sbbs/repo/xtrn
-SOURCE=https://raw.githubusercontent.com/xbit44/cattyware/3db1678fddabc8a3b83567919af67650410579b9
+COMMIT=3db1678fddabc8a3b83567919af67650410579b9
+SOURCE=https://raw.githubusercontent.com/xbit44/cattyware/$COMMIT
 
 work=$(mktemp -d /sbbs/data/cattyware-install.XXXXXX)
 build=$(mktemp -d /opt/poker-build.XXXXXX)
@@ -121,3 +122,5 @@ if [ "$new" ]; then  # A new universe for our players. It takes about 40 seconds
     fi
 fi
 door sq2112
+install -d /opt/cattyware
+echo "xbit44/cattyware $COMMIT main" > /opt/cattyware/release  # ops/bbs_watch.py reads this to look for changes.
