@@ -4,7 +4,7 @@
 set -euo pipefail
 case "$1" in
 tellin) repo=hahd-tellin branch=main ;;
-theya) repo=cant-get-theya branch=simulator ;;
+theya) repo=cant-get-theya branch=main ;;
 *) echo "No repository is listed for $1." >&2; exit 1 ;;
 esac
 repo=$(cd "$(dirname "$0")/../../$repo" && pwd)
