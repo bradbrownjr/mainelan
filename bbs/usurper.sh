@@ -6,8 +6,8 @@
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 REPO=binary-knight/usurper-reborn
-TAG=v1.3.23
-SHA=a5228de193484d93639ac6400502ce97766a1417fc9b8dc93a25e46b9b210a87
+TAG=v1.3.24
+SHA=213afe239d9a20f42db65b42e80a7cd4d1422de400d273378594dce5ba7eb594
 data=/sbbs/data/usurper
 
 work=$(mktemp -d /opt/usurper-install.XXXXXX)
