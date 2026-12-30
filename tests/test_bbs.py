@@ -13,7 +13,7 @@ import art
 import holidays
 import simple_gifts
 import ripscrip
-from bbs.configure import MUDS, adventures, by_name, join, members_only, muds, ours, preview, split
+from bbs.configure import MUDS, OURS, adventures, by_name, join, members_only, muds, ours, preview, split
 from bbs.pages import build
 from publications import stories
 
@@ -91,8 +91,9 @@ class Adventures(unittest.TestCase):
         self.assertEqual(once, join(ours(split(once))))
         self.assertNotIn("GAMES:TELLIN", once)
         self.assertNotIn("GAMES:THEYA", once)
-        self.assertIn("[prog:MAINELAN:THEYA]\n\tcode=MAINELAN:THEYA\n\tname=Can't Get Theya (pre-release)", once)
-        self.assertIn("[prog:MAINELAN:TELLIN]\n\tcode=MAINELAN:TELLIN\n\tname=Hahd Tellin (pre-release)\n\tcmd=bash play.sh", once)
+        self.assertLessEqual(max(map(len, OURS.values())), 40)  # Synchronet cuts off the rest.
+        self.assertIn("[prog:MAINELAN:THEYA]\n\tcode=MAINELAN:THEYA\n\tname=Can't Get Theya - Maine transport tycoon", once)
+        self.assertIn("[prog:MAINELAN:TELLIN]\n\tcode=MAINELAN:TELLIN\n\tname=Hahd Tellin - Run a lobster boat\n\tcmd=bash play.sh", once)
         self.assertIn("[prog:GAMES:NETHACK]", once)
         self.assertLess(once.index("[sec:GAMES]"), once.index("[sec:MAINELAN]"))
         self.assertLess(once.index("[sec:MAINELAN]"), once.index("[sec:OPERATOR]"))
