@@ -1,9 +1,11 @@
+from datetime import datetime
+import json
 import sys
 from pathlib import Path
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ops"))
-from bbs_watch import SYNCHRONET, decide, problems, synchronet, trade_wars, updates
+from bbs_watch import SYNCHRONET, decide, holidays, problems, synchronet, trade_wars, updates
 
 UP = "active\n0.0.0.0:2222\n0.0.0.0:80\n[::]:1123\n127.0.0.1:23\n"
 
@@ -86,6 +88,23 @@ class WatchTests(unittest.TestCase):
         pages = [page.format(1, ""), page.format(2, ""), None, page.format(2, " &amp; more"), page.format(2, " &amp; more"),
                  "<p>Gone</p>", "<p>Gone</p>"]
         self.assertEqual([message(day, text) for day, text in enumerate(pages, 1)], [0, 0, 0, 1, 0, 1, 0])
+
+    def test_reminds_before_holiday_dates_run_out(self):
+        calendar = json.dumps({"2027-5-20": ["vesak"], "2029-5-27": ["vesak", "easter"], "2046-4-1": ["easter"]})
+        state = {}
+
+        def message(*day, calendar=calendar):
+            return holidays(state, calendar, datetime(*day).timestamp())
+
+        self.assertEqual(message(2027, 11, 1), [])
+        (_, text, _), = message(2027, 12, 15)
+        self.assertIn("vesak (last date 2029-05-27).", text)
+        self.assertNotIn("easter", text)
+        self.assertEqual(message(2027, 12, 20), [])  # Once a month
+        self.assertEqual(len(message(2028, 1, 20)), 1)
+        self.assertIn("easter", message(2045, 12, 1)[0][1])
+        self.assertEqual(holidays({}, None, 1e9), [])  # The BBS didn't answer.
+        self.assertIn("no readable", holidays({}, "\n", 1e9)[0][1])
 
 
 if __name__ == "__main__":

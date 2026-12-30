@@ -186,7 +186,7 @@ source = "Balle-à-leunettes 10.jpg"
 
 [hanukkah]
 title = "Hanukkah begins tonight"
-when = [2026-12-04, 2027-12-24, 2028-12-12, 2029-12-01, 2030-12-20, 2031-12-09]
+when = "hanukkah -1"
 brief = "The eight-day Jewish festival of lights begins at sundown."
 article = "Hanukkah"
 quote = "It commemorates the rededication of the Jerusalem Temple and its altar by the Maccabees in 164 BCE, during their revolt against the Seleucid Empire."
@@ -883,7 +883,10 @@ source = "Bounty-Split.jpg"
 
 [lunar]
 title = "Lunar New Year"
-when = [2027-02-06, 2028-01-26, 2029-02-13, 2030-02-03, 2031-01-23]
+when = [  # hko.gov.hk/en/gts/time/conversion.htm
+    2027-02-06, 2028-01-26, 2029-02-13, 2030-02-03, 2031-01-23, 2032-02-11, 2033-01-31,
+    2034-02-19, 2035-02-08, 2036-01-28, 2037-02-15, 2038-02-04, 2039-01-24, 2040-02-12,
+    2041-02-01, 2042-01-22, 2043-02-10, 2044-01-30, 2045-02-17, 2046-02-06]
 brief = "A new year begins in China, Korea, Vietnam and beyond."
 article = "Lunar New Year"
 quote = "Lunar New Year marks the beginning of a new year according to lunar calendars or, informally but commonly, to lunisolar calendars."
@@ -934,7 +937,7 @@ source = "Sagemont Church Cross -- Houston.jpg"
 
 [passover]
 title = "Passover begins tonight"
-when = [2027-04-21, 2028-04-10, 2029-03-30, 2030-04-17, 2031-04-07]
+when = "passover -1"
 brief = "The Jewish festival of freedom begins at sundown."
 article = "Passover"
 quote = "It celebrates the Exodus of the Israelites from slavery in Egypt."
@@ -977,7 +980,7 @@ source = "Buddha in Sarnath Museum (Dhammajak Mutra).jpg"
 
 [rosh]
 title = "Rosh Hashanah"
-when = [2027-10-02, 2028-09-21, 2029-09-10, 2030-09-28, 2031-09-18]
+when = "rosh"
 brief = "The Jewish New Year."
 article = "Rosh Hashanah"
 quote = "The best-known ritual of Rosh Hashanah is the blowing of the shofar, a musical instrument made from an animal horn."
@@ -988,7 +991,7 @@ source = "Shofar-16-Zachi-Evenor.jpg"
 
 [kippur]
 title = "Yom Kippur"
-when = [2027-10-11, 2028-09-30, 2029-09-19, 2030-10-07, 2031-09-27]
+when = "rosh 9"
 brief = "The Jewish day of atonement."
 article = "Yom Kippur"
 quote = "Yom Kippur [...] is the holiest day of the year in Judaism."

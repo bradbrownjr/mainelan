@@ -3,6 +3,7 @@
 Private. Sends counts only, no names or posts, since notifications can pass through other companies.
 It looks at the BBS from inside the VM. Calling in would look like someone on the BBS.
 """
+from datetime import date
 import hashlib
 import html
 import json
@@ -30,6 +31,9 @@ echo VERSIONS
 cat /opt/*/release 2>/dev/null || true
 echo SynchronetBBS/sbbs $(sudo git -c safe.directory='*' -C /sbbs/repo rev-parse HEAD) dailybuild_linux-x64
 apt-cache policy dosemu2 | awk '/Installed:/ {i = $2} /Candidate:/ {print "dosemu2", i, $2}'
+echo HOLIDAYS
+sudo cat /sbbs/mods/text/holidays/calendar.json || true
+echo
 echo NEWS
 f=$(mktemp /tmp/watch.XXXXXX.js); trap 'rm -f $f' EXIT; cat > $f; chmod a+r $f; cd /
 sudo -u sbbs /sbbs/exec/jsexec -n -c /sbbs/ctrl $f news %s </dev/null
@@ -196,6 +200,34 @@ def trade_wars(state, now, read=read):
     return [("Trade Wars news", f"The plans for the new Trade Wars 2002 have changed: {TRADE_WARS}", "normal")]
 
 
+def holidays(state, calendar, now):
+    """Once a month, the holiday screens whose dates on the BBS run out within 18 months.
+
+    Some religious dates come from calendars published a few years ahead, so holidays.toml needs more of them.
+    A test there fails with a year to go. This comes first.
+    """
+    if calendar is None or now - state.get("holidays_told", 0) < 30 * DAY:
+        return []
+    last = {}
+    try:
+        for day, names in json.loads(calendar).items():
+            for name in names:
+                last[name] = max(last.get(name, date.min), date(*map(int, day.split("-"))))
+    except (ValueError, TypeError, AttributeError):
+        last = {}
+    limit = date.fromtimestamp(now + 548 * DAY)
+    ending = [f"{name} (last date {day})" for name, day in sorted(last.items(), key=lambda pair: pair[1]) if day < limit]
+    if last and not ending:
+        return []
+    state["holidays_told"] = now
+    if not last:
+        return [("Holiday screens", "The BBS has no readable holiday calendar. Run bbs/update.sh in the mainelan repository.", "normal")]
+    text = ", ".join(ending[:20]) + (f" and {len(ending) - 20} more" if len(ending) > 20 else "")
+    return [("Holiday dates are running out", f"These need more years: {text}.\nIn the mainelan repository, add dates to "
+             "bbs/holidays.toml (Claude Code can look them up), commit, then run bbs/update.sh for the BBS and ./deploy.sh --all "
+             "for the gateway. If nearly everything is listed, raise the last year in bbs/holidays.py instead.", "normal")]
+
+
 def look(state):
     script = Path(__file__).with_name("bbs_sysop.js").read_bytes()
     seen = [str(state.get("member", 0)), json.dumps(state.get("boards", {}))]
@@ -204,17 +236,19 @@ def look(state):
         result = subprocess.run(["ssh", "-oBatchMode=yes", "-oConnectTimeout=8", os.environ["BBS_HOST"], command],
                                 input=script, capture_output=True, timeout=40)
     except subprocess.TimeoutExpired:
-        return ["The BBS computer doesn't answer."], None, []
+        return ["The BBS computer doesn't answer."], None, [], None
     shown, _, news = result.stdout.decode(errors="replace").partition("NEWS\n")
     if not shown:
-        return ["The BBS computer doesn't answer."], None, []
+        return ["The BBS computer doesn't answer."], None, [], None
     shown, _, versions = shown.partition("VERSIONS\n")
+    versions, found, calendar = versions.partition("HOLIDAYS\n")
+    calendar = calendar if found else None
     programs = [line.split() for line in versions.splitlines() if len(line.split()) in (2, 3)]
     wrong = problems(shown)
     try:
-        return wrong, json.loads(news.strip().splitlines()[-1]), programs
+        return wrong, json.loads(news.strip().splitlines()[-1]), programs, calendar
     except (IndexError, ValueError):
-        return wrong or ["The BBS can't read its members and boards."], None, programs
+        return wrong or ["The BBS can't read its members and boards."], None, programs, calendar
 
 
 def tell(subject, text, level):
@@ -226,10 +260,11 @@ def tell(subject, text, level):
 
 def main():
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    wrong, news, programs = look(state)
+    wrong, news, programs, calendar = look(state)
     now = time.time()
     messages = decide(state, wrong, news) + synchronet(state, programs, now) + trade_wars(state, now)
     messages += updates(state, [p for p in programs if p[0] != SYNCHRONET], now)
+    messages += holidays(state, calendar, now)
     for message in messages:
         print(*message)
         tell(*message)

@@ -50,6 +50,30 @@ def orthodox_easter(year):
     return date(year, (d + e + 114) // 31, (d + e + 114) % 31 + 1) + timedelta(13)
 
 
+def rosh_hashanah(year):
+    """Hebrew calendar arithmetic: en.wikipedia.org/wiki/Hebrew_calendar. Checked against hebcal.com for 2026 to 2046."""
+    def days(hebrew):
+        months = (235 * hebrew - 234) // 19
+        parts = 12084 + 13753 * months
+        count = months * 29 + parts // 25920
+        return count + 1 if 3 * (count + 1) % 7 < 3 else count
+
+    before, start, after = (days(year + 3761 + n) for n in (-1, 0, 1))
+    late = 2 if after - start == 356 else 1 if start - before == 382 else 0
+    return date.fromordinal(start + late - 1373427)
+
+
+def hebrew(name, year):
+    """The first full day. These holidays begin at sundown the evening before."""
+    rosh = rosh_hashanah(year)
+    if name == "rosh":
+        return rosh
+    if name == "passover":
+        return rosh - ONE * 163
+    long_fall = (rosh_hashanah(year + 1) - rosh).days % 10 == 5  # The second month has 30 days in some years.
+    return rosh + ONE * (84 if long_fall else 83)
+
+
 def nth(year, words):
     """3rd mon jan, or last sat jun"""
     which, weekday, name = words
@@ -72,6 +96,8 @@ def dates(rule, year):
         words = part.split()
         if words[0] == "easter":
             found.append([easter(year) + ONE * int(words[1] if len(words) > 1 else 0)])
+        elif words[0] in ("rosh", "passover", "hanukkah"):
+            found.append([hebrew(words[0], year) + ONE * int(words[1] if len(words) > 1 else 0)])
         elif words[0] == "orthodox":
             found.append([orthodox_easter(year)])
         elif words[0] == "month":
@@ -199,7 +225,7 @@ def calendar_json(days=None, years=range(2026, 2047)):
     return json.dumps({f"{d.year}-{d.month}-{d.day}": names for year in years for d, names in schedule(days, year).items()})
 
 
-def names(days=None, years=range(2026, 2032)):
+def names(days=None, years=range(2026, 2047)):
     """The name, short description and dates of each day, for the gateway's home page. The BBS's anniversary stays here."""
     days = {name: day for name, day in (days or load()).items() if name != "anniversary"}
     about = {name: [ascii_marks(day["title"]), re.sub(r"@JS:(\w+)@", r"{\1}", ascii_marks(day["brief"]))] for name, day in days.items()}

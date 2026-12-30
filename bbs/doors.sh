@@ -20,7 +20,7 @@ versions)
     PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$HOME/.local/lib/mainelan" python3 - <<'PY'
 import sys, time
 import bbs_watch
-wrong, _, programs = bbs_watch.look({})
+wrong, _, programs, _ = bbs_watch.look({})
 print(*wrong, sep="\n", end="\n" if wrong else "")
 if not programs:
     sys.exit("Couldn't read the versions.")

@@ -187,7 +187,8 @@ class Screens(unittest.TestCase):
         for name, when in {"mlk": (1, 18), "patriots": (4, 19), "memorial": (5, 31), "labor": (9, 6), "indigenous": (10, 11),
                            "thanksgiving": (11, 25),  # courts.maine.gov/courts/schedules/holidays.html
                            "easter": (3, 28), "orthodox": (5, 2), "ashwednesday": (2, 10), "goodfriday": (3, 26), "maple": (3, 28),
-                           "alewife": (5, 29), "reunion": (8, 9), "rbhall": (6, 26), "birthday": (4, 26)}.items():
+                           "alewife": (5, 29), "reunion": (8, 9), "rbhall": (6, 26), "birthday": (4, 26),
+                           "hanukkah": (12, 24), "passover": (4, 21)}.items():
             self.assertEqual((year[name].month, year[name].day), when, name)
         # Dark Sky Week begins on Mother's Day in 2027, and Arbor Week on Eid al-Adha, so they move.
         self.assertEqual((year["mothers"].day, year["arbor"].day), (9, 17))
@@ -197,6 +198,12 @@ class Screens(unittest.TestCase):
             shown = {n for names in holidays.schedule(days, number).values() for n in names}
             dated = {n for n, day in days.items() if isinstance(day["when"], list) or day.get("since", 0) > number}
             self.assertEqual(set(days) - dated - shown, set(), number)
+
+    def test_hebrew_dates(self):
+        for year, rosh, passover, hanukkah in ((2026, "09-12", "04-02", "12-05"), (2029, "09-10", "03-31", "12-02"),
+                                               (2031, "09-18", "04-08", "12-10")):  # hebcal.com
+            for name, when in (("rosh", rosh), ("passover", passover), ("hanukkah", hanukkah)):
+                self.assertEqual(str(holidays.hebrew(name, year)), f"{year}-{when}")
 
     def test_holiday_calendars_are_current(self):
         """Some religious days come from published calendars. Add more years to holidays.toml when this fails."""
