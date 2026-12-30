@@ -20,6 +20,9 @@ for removing it.
 **Unsaved changes:** `new` is a copy of the Synchronet source with 10 changed or added
 files: the web forum, mail and user list pages, `text/ip.can` and `webv4/root/ftelnet`.
 Compare them with `bbs/` here and with the BBS itself before deleting that folder.
+**Do this first:** the folder dates from 2026-12-24, so the 10-day cleanup could start
+deleting it around 2027-01-03. Nobody has checked whether these changes are saved
+anywhere else.
 
 **Before removing:** follow "Housekeeping" in the global `CLAUDE.md`. Look inside
 each folder for unsaved work and anything worth keeping, check that no program or
