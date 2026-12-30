@@ -364,10 +364,16 @@ def screens(base):
     import art  # doors.sh sends this file by itself to sort the games.
     for screen, text in art.build(source).items():
         (base / "mods" / "text" / screen).write_bytes(encode(text))
-    # Synchronet shows one of its random*.msg pictures at each login unless there's one here. This one is empty.
+    # Synchronet shows one of its random*.msg pictures at each login unless there's one here. This one runs holiday.js,
+    # which shows nothing on most days.
     for kind in (".msg", ".mon", ".asc"):
-        (base / "mods" / "text" / "menu" / "random_mainelan").with_suffix(kind).write_bytes(b"")
+        (base / "mods" / "text" / "menu" / "random_mainelan").with_suffix(kind).write_bytes(b"@EXEC:holiday@")
     here = Path(__file__).resolve().parent
+    pictures = base / "mods" / "text" / "holidays"
+    pictures.mkdir(parents=True, exist_ok=True)
+    for file in (here / "art" / "holidays").glob("*.txt"):
+        (pictures / f"{file.stem}.msg").write_bytes(encode("\n".join(art.rows(f"holidays/{file.stem}")) + "\n"))
+    shutil.copyfile(here / "mods" / "holiday.js", base / "mods" / "holiday.js")
     shutil.copytree(here / "art" / "sixel", base / "mods" / "text" / "sixel", dirs_exist_ok=True)
     shutil.copyfile(here / "mods" / "picture.js", base / "mods" / "picture.js")
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",

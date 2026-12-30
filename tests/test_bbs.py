@@ -1,6 +1,9 @@
 """Check that the BBS screens and pages fit any 80-column terminal."""
 from pathlib import Path
+import json
 import re
+import shutil
+import subprocess
 import tempfile
 import unittest
 
@@ -153,6 +156,31 @@ class Screens(unittest.TestCase):
                 # The picture versions offer the same choices as the plain one.
                 self.assertEqual(re.findall(r"@BAR:(\w)@", text), re.findall(r"@BAR:(\w)@", source.read_text(encoding="utf-8")))
             self.assertIn("▀", both)
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
+    def test_holidays(self):
+        """Run holiday.js for every day of 30 years, and check that each day it shows has a picture that fits."""
+        script = (ROOT / "bbs/mods/holiday.js").read_text(encoding="utf-8")
+        days = script[script.index("function holidays"):script.index("(function () {")]
+        run = days + """
+            var shown = {};
+            for (var day = new Date(2026, 11, 30, 12); day.getFullYear() < 2057; day.setDate(day.getDate() + 1))
+                holidays(day).forEach(function (h) {
+                    var date = [day.getFullYear(), day.getMonth() + 1, day.getDate()].join("-");
+                    (shown[h.name] = shown[h.name] || {})[date] = h.greeting;
+                });
+            console.log(JSON.stringify(shown));"""
+        shown = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
+        self.assertEqual(set(shown), {file.stem for file in (ROOT / "bbs/art/holidays").glob("*.txt")})
+        self.assertEqual(shown["newyearseve"]["2026-12-31"], "Happy New Year's Eve! See you in 2027.")
+        self.assertEqual(shown["newyear"]["2027-1-1"], "Happy New Year! Welcome to 2027.")
+        self.assertEqual(len(shown["birthday"]), 30)
+        self.assertIn("2027-4-26", shown["birthday"])
+        for name, dates in shown.items():
+            lines = plain("\n".join(art.rows(f"holidays/{name}"))).splitlines()
+            self.assertLessEqual(len(lines), 19, name)  # Leaves room for the greeting and the pause
+            self.assertEqual({len(line) for line in lines}, {79}, name)
+            self.assertTrue(all(len(greeting) < 79 for greeting in dates.values()), name)
 
     def test_ripscrip_screens(self):
         shown = {name: text for name, text in art.build().items() if name.endswith(".rip")}

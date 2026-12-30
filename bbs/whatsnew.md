@@ -1,3 +1,7 @@
+## December 30, 2026
+
+- Pictures now appear after login on some holidays, starting with New Year's Eve.
+
 ## December 29, 2026
 
 - New game: Can't Get Theya, in MaineLAN Games. It's a pre-release and will be reset.
