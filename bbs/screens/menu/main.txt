@@ -6,10 +6,10 @@
 {n}{g}│ {h}{y}J{n}  @BAR:J@Jump to another board@BAR@           {g}│  {n}{g}│ {h}{y}C{n}  @BAR:C@Chat@BAR@                            {g}│
 {n}{g}│ {h}{y}R{n}  @BAR:R@Read this board@BAR@                 {g}│  {n}{g}│ {h}{y}W{n}  @BAR:W@Who's online@BAR@                    {g}│
 {n}{g}│ {h}{y}P{n}  @BAR:P@Post a message@BAR@                  {g}│  {n}{g}│ {h}{y}U{n}  @BAR:U@Members@BAR@                         {g}│
-{n}{g}│ {h}{y}F{n}  @BAR:F@Find text in messages@BAR@           {g}│  {n}{g}│                                    │
+{n}{g}│ {h}{y}F{n}  @BAR:F@Find text in messages@BAR@           {g}│  {n}{g}│ {h}{y}D{n}  @BAR:D@Your settings@BAR@                   {g}│
 {n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘
-{n}{g}┌─ {h}{w}About MaineLAN{n}{g} ───────────────────┐  {n}{g}┌─ {h}{w}Apps, games and settings{n}{g} ─────────┐
+{n}{g}┌─ {h}{w}Library{n}{g} ──────────────────────────┐  {n}{g}┌─ {h}{w}Games and files{n}{g} ──────────────────┐
 {n}{g}│ {h}{y}G{n}  @BAR:G@Our story, news and guides@BAR@      {g}│  {n}{g}│ {h}{y}X{n}  @BAR:X@Apps & Games@BAR@                    {g}│
-{n}{g}│ {h}{y}I{n}  @BAR:I@About this BBS@BAR@                  {g}│  {n}{g}│ {h}{y}D{n}  @BAR:D@Your settings@BAR@                   {g}│
-{n}{g}│ {h}{y}T{n}  @BAR:T@Files to download@BAR@               {g}│  {n}{g}│ {h}{y}O{n}  @BAR:O@Log off@BAR@                         {g}│
-{n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘{n}@PON@@RESETPAUSE@
+{n}{g}│ {h}{y}I{n}  @BAR:I@About this BBS@BAR@                  {g}│  {n}{g}│ {h}{y}T{n}  @BAR:T@Files to share@BAR@                  {g}│
+{n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘
+                                  {h}{y}O{n}  @BAR:O@Log off@BAR@{n}@PON@@RESETPAUSE@

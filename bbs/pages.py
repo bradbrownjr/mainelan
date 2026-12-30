@@ -1,11 +1,15 @@
 """Build the BBS copies of the website's guides and stories."""
+from itertools import zip_longest
 from pathlib import Path
 import re
 import sys
 import textwrap
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "bbs")]
+import art
+import ripscrip
+from configure import encode
 from gemini.build import render, source
 from gopher.build import plain
 from publications import stories
@@ -96,17 +100,27 @@ def build(out):
         if name == "community":  # The plans for this BBS, which the reader has already found.
             body = body.split("## A new bulletin board")[0]
         groups[2][1].append((title, page(title, body)))
-    bar = "  Our story, news and guides"
-    menu = [f"@CLEAR@\x01n\x014\x01h\x01w{bar:<78}\x01n"]
+    top = "@CLEAR@{n}{4}{h}{w}" + f"  {'Library':<48}" + "{c}Our story, news and guides  {n}"
+    menu, columns, listed = [top], [[], []], []
     number = 0
     out.mkdir(parents=True, exist_ok=True)
     for heading, entries in groups:
-        menu += ["", f"\x01h\x01g  {heading}\x01n"]
+        side = columns[heading == "Guides"]
+        for lines in (menu, side):
+            lines += ["", f"{{h}}{{g}}  {heading}{{n}}"]
         for title, text in entries:
             number += 1
-            menu.append(f"\x01h\x01y  {number}\x01n  {plain(title)}")
+            for lines in (menu, side):
+                lines.append(f"{{h}}{{y}}  {number}{{n}}  {plain(title)}")
+            listed.append((str(number), plain(title)))
             (out / f"{number}.msg").write_bytes(text.replace("\n", "\r\n").encode("cp437"))
-    (out / "menu.msg").write_bytes(("\r\n".join(menu) + "\r\n\r\n").encode("ascii"))
+    # Two columns leave room for the picture. mods/text_sec.js shows whichever version suits the caller.
+    pairs = zip_longest(*columns, fillvalue="")
+    beside = "\n".join([top.removeprefix("@CLEAR@")] + [left + (f"@POS:41@{right}" if right else "") for left, right in pairs])
+    split = len(columns[0]) - 4  # Each heading takes two lines.
+    (out / "menu.msg").write_bytes(encode("\n".join(menu) + "\n\n"))
+    (out / "menu.c80.msg").write_bytes(encode("@CLEAR@" + art.above("library", beside + "\n\n", caption=(2, 22, "LIBRARY        MUSEUM       ARCHIVES", "b", "w"))))
+    (out / "menu.rip").write_bytes(encode(ripscrip.library_screen(top.removeprefix("@CLEAR@"), listed[:split], listed[split:])))
 
 
 if __name__ == "__main__":

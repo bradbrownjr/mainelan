@@ -286,6 +286,185 @@ def games():
     return p
 
 
+def pier():
+    """Over the games: the pier at Old Orchard Beach at night, from the sand by Palace Playland's Ferris wheel"""
+    p = Picture(bottom=111)
+    night(p, 0, 78)
+    p.stars((14, 8), (132, 20), (176, 8), (236, 18), (300, 6), (368, 14), (430, 6), (520, 12), (604, 8), (628, 28), (466, 24))
+    p.box(BLUE, 150, 78, 639, 111)
+    p.lines(SKY, (150, 78, 639, 78))
+    # The pilings stand in the sand, then in the water.
+    p.shape(BROWN, (0, 111), (0, 82), (150, 80), (250, 86), (330, 97), (392, 111), edge=None)
+    p.shape(YELLOW, (0, 111), (0, 84), (146, 82), (240, 88), (312, 99), (356, 111), edge=None, shade=HALF)
+    p.path(WHITE, (222, 83), (262, 87), (342, 98), (404, 111), thick=3)
+    p.path(WHITE, (300, 86), (372, 95), (440, 107))
+    for n, x in enumerate(range(156, 614, 7)):
+        foot = 84 + max(0, 4 - abs(x - 300) // 40) + n % 3 * 2
+        p.lines((BROWN, DARK)[n % 2], (x, 62, x - 2 + n % 3 * 2, foot), thick=3)
+    p.lines(BROWN, *((x, 64, x + 22, 80) for x in range(160, 590, 66)))
+    p.box(BROWN, 128, 57, 616, 62)
+    p.lines(YELLOW, (128, 57, 616, 57))
+    # Snack bars and shops with blue roofs, and the little square towers
+    for left, right, roof, wall in ((130, 184, SKY, GRAY), (252, 318, RED, BROWN), (322, 384, SKY, GRAY), (386, 424, RED, BROWN)):
+        p.shape(wall, (left, 56), (left, 46), (right, 46), (right, 56))
+        p.shape(roof, (left - 3, 46), (left + 5, 38), (right - 5, 38), (right + 3, 46))
+        for x in range(left + 5, right - 8, 13):
+            p.box(YELLOW, x, 48, x + 7, 54)
+    for x, top in ((248, 18), (286, 27), (404, 28)):
+        p.shape(GRAY, (x - 7, 44), (x - 7, top + 10), (x + 7, top + 10), (x + 7, 44))
+        p.shape(BROWN, (x - 11, top + 11), (x, top), (x + 11, top + 11))
+        p.box(YELLOW, x - 3, top + 14, x + 3, top + 19)
+    p.shape(WHITE, (186, 56), (186, 40), (240, 40), (240, 56))
+    p.shape(SKY, (180, 40), (194, 30), (232, 30), (246, 40))
+    for x in range(191, 234, 12):
+        p.box(YELLOW, x, 43, x + 7, 51)
+    # The tall gray one with the steep roof, then the restaurant at the end
+    p.shape(GRAY, (432, 58), (432, 34), (452, 14), (472, 34), (472, 58))
+    p.path(CYAN, (426, 38), (452, 13), (478, 38), thick=3)
+    p.box(YELLOW, 447, 28, 457, 36)
+    p.box(YELLOW, 440, 45, 446, 52)
+    p.box(YELLOW, 458, 45, 464, 52)
+    p.shape(WHITE, (482, 57), (482, 26), (596, 26), (596, 57))
+    p.shape(CYAN, (476, 27), (488, 17), (586, 17), (602, 27))
+    for x in range(490, 588, 13):
+        p.box(YELLOW, x, 30, x + 8, 37)
+    p.words(RED, 499, 42, "RESTAURANT")
+    p.lines(WHITE, (596, 52, 616, 52), *((x, 52, x, 56) for x in (602, 609, 616)))
+    # Lights along the deck, and on the water below
+    p.lines(YELLOW, *((x, 65, x + 2, 65) for x in range(134, 614, 12)), thick=3)
+    p.lines(YELLOW, *((x, y, x + 16, y) for x, y in ((452, 94), (506, 92), (548, 97), (580, 92), (520, 103), (470, 104), (562, 107))))
+    p.ripples((420, 88, 40), (600, 100, 34), (486, 99, 40), (606, 86, 30), (430, 100, 20), (590, 108, 44))
+    # The round building beside the wheel, where the pier meets the street
+    p.shape(YELLOW, (98, 84), (98, 60), (152, 60), (152, 84), edge=BROWN)
+    p.shape(BROWN, (90, 61), (108, 47), (142, 47), (160, 61))
+    p.box(RED, 98, 62, 152, 66)
+    p.shape(BLUE, (106, 82), (106, 69), (144, 69), (144, 82))
+    p.lines(WHITE, *((x, 71, x, 81) for x in (115, 125, 135)))
+    # The wheel's frame, rim, spokes, lights and cars
+    p.lines(GRAY, (54, 42, 28, 88), (54, 42, 80, 88), thick=3)
+    rim = ((0, -36), (15, -33), (28, -25), (37, -14), (40, 0), (37, 14), (28, 25), (15, 33),
+           (0, 36), (-15, 33), (-28, 25), (-37, 14), (-40, 0), (-37, -14), (-28, -25), (-15, -33))
+    p.lines(SKY, *((54, 42, 54 + x, 42 + y) for x, y in rim))
+    p.lines(PINK, *((54 + x // 3, 42 + y // 3, 54 + x * 2 // 3, 42 + y * 2 // 3) for x, y in rim))
+    for size in (1, 0.88):
+        around = [(round(54 + x * size), round(42 + y * size)) for x, y in rim]
+        p.path(WHITE, *around, around[0])
+    for n, (x, y) in enumerate(rim):
+        p.box((WHITE, RED)[n % 2], 52 + x, 41 + y, 57 + x, 45 + y)
+    p.oval(YELLOW, 54, 42, 6, 5, edge=WHITE)
+    # The fence at the edge of the beach, with dune grass
+    p.shape(GRAY, (0, 92), (0, 80), (100, 80), (100, 90))
+    p.lines(DARK, *((x, 81, x, 90) for x in range(6, 100, 8)))
+    for x in range(8, 184, 16):
+        p.lines(GREEN, *((x, 98, x + lean, 90 + abs(lean) // 2) for lean in (-7, -3, 0, 4, 8)))
+    return p
+
+
+def library():
+    """Over the stories and guides: the Maine State Library in Augusta, in the evening"""
+    p = Picture(bottom=111)
+    night(p, 0, 84)
+    p.stars((40, 10), (110, 22), (176, 8), (238, 14), (438, 10), (500, 18), (560, 8), (622, 22), (330, 6))
+    p.moon(82, 26, 14)
+    p.box(GREEN, 0, 86, 639, 111, shade=HALF)
+    for n, x in enumerate((8, 30, 54, 588, 610, 632)):
+        p.pine(x, 90, 34 + n * 13 % 26, far=n % 2 == 1)
+    # The long stone walls on each side, and the peak of the skylight behind
+    p.shape(DARK, (300, 20), (320, 9), (340, 20))
+    for left, right in ((64, 168), (472, 576)):
+        p.shape(GRAY, (left, 92), (left, 46), (right, 46), (right, 92))
+        p.lines(DARK, (left, 61, right, 61), (left, 76, right, 76), *((x, 47, x, 91) for x in range(left + 26, right, 26)))
+    # Tall lit windows, set back behind stone pillars that widen at the foot
+    p.box(YELLOW, 158, 40, 482, 92)
+    p.lines(BROWN, (158, 52, 482, 52), (158, 72, 482, 72), *((x, 40, x, 92) for x in range(164, 482, 12)))
+    for left, right in ((248, 282), (358, 392)):
+        p.shape(GRAY, (left, 66), (left, 60), (right, 60), (right, 66))
+        p.shape(BLACK, (left + 2, 92), (left + 2, 67), (right - 2, 67), (right - 2, 92), edge=BROWN)
+        p.lines(YELLOW, ((left + right) // 2, 70, (left + right) // 2, 91), (left + 8, 76, left + 8, 84), (right - 8, 76, right - 8, 84))
+    for x in (160, 187, 214, 241, 288, 352, 399, 426, 453, 480):
+        lean = 0 if 280 < x < 360 else (-3 if x < 320 else 3)
+        p.shape(GRAY, (x - 5, 38), (x + 5, 38), (x + 7 + lean, 93), (x - 7 + lean, 93))
+        p.lines(WHITE, (x - 4, 40, x - 6 + lean, 92))
+    # The heavy granite band with the names cut in it
+    p.shape(WHITE, (132, 18), (508, 18), (504, 22), (136, 22))
+    p.shape(GRAY, (132, 20), (508, 20), (494, 41), (146, 41))
+    p.lines(DARK, (147, 41, 493, 41), thick=3)
+    for x, name in ((160, "LIBRARY"), (296, "MUSEUM"), (416, "ARCHIVES")):
+        p.words(BLUE, x, 24, name)
+    # The walk, the drive and the lamps
+    p.shape(GRAY, (120, 94), (520, 94), (540, 99), (100, 99), edge=None)
+    p.shape(DARK, (0, 111), (60, 101), (580, 101), (639, 111), edge=None)
+    p.shape(GRAY, (296, 99), (344, 99), (352, 111), (288, 111), edge=None)
+    for x in (112, 528):
+        p.lines(BLACK, (x, 100, x, 60), thick=3)
+        p.shape(YELLOW, (x - 5, 50), (x + 5, 50), (x + 3, 61), (x - 3, 61))
+        p.shape(BLACK, (x - 7, 50), (x, 44), (x + 7, 50))
+    return p
+
+
+def swap():
+    """Over the files: the swap shop at a Maine town's transfer station"""
+    p = Picture(bottom=111)
+    night(p, 0, 80)
+    p.stars((20, 12), (96, 8), (148, 26), (200, 10), (478, 10), (540, 22), (600, 8), (632, 30), (66, 30), (420, 16))
+    for n, x in enumerate(range(4, 640, 14)):
+        p.pine(x, 86, 28 + n * 11 % 19, far=True)
+    p.box(BROWN, 0, 86, 639, 111, shade=HALF)
+    # A roll-off container, with a chair and a lamp on their way out
+    p.shape(BLUE, (24, 102), (14, 60), (190, 60), (180, 102), edge=SKY)
+    p.lines(SKY, (14, 61, 190, 61), *((x, 65, x, 100) for x in range(36, 180, 18)), thick=3)
+    p.lines(BROWN, (52, 59, 52, 32), (78, 59, 78, 47), (52, 47, 78, 47), (53, 36, 53, 46), thick=3)
+    p.shape(PINK, (120, 46), (127, 33), (143, 33), (150, 46))
+    p.lines(BROWN, (135, 47, 135, 59), thick=3)
+    # A small shed with its doors open and a light on
+    p.shape(RED, (252, 104), (252, 44), (320, 6), (388, 44), (388, 104))
+    p.lines(BLACK, *((x, 46, x, 103) for x in (259, 265, 375, 381)))
+    p.shape(DARK, (238, 50), (320, 3), (402, 50), (396, 54), (320, 11), (244, 54))
+    p.shape(WHITE, (278, 42), (278, 26), (362, 26), (362, 42), edge=BLACK)
+    p.words(BLUE, 284, 28, "SWAP SHOP")
+    p.shape(YELLOW, (272, 104), (272, 47), (368, 47), (368, 104), edge=BROWN)
+    for left, right in ((228, 270), (370, 412)):  # The doors, folded back
+        p.shape(RED, (left, 106), (left, 50), (right, 50), (right, 106), edge=WHITE)
+        p.lines(WHITE, (left, 51, right, 105), (left, 78, right, 78), thick=3)
+    # On the shelves: books, a radio, a clock, dishes and a lamp
+    p.box(BROWN, 273, 65, 367, 67)
+    p.box(BROWN, 273, 84, 367, 86)
+    for n, x in enumerate(range(277, 320, 6)):
+        p.box((RED, GREEN, BLUE, BROWN, CYAN, RED, BLUE, GREEN)[n], x, 52 + n % 3 * 2, x + 4, 64)
+    p.shape(BROWN, (328, 64), (328, 53), (360, 53), (360, 64))
+    p.oval(DARK, 336, 59, 5, 4)
+    p.box(YELLOW, 344, 56, 357, 59)
+    p.shape(WHITE, (278, 78), (300, 78), (296, 83), (282, 83))
+    p.oval(WHITE, 314, 76, 8, 6)
+    p.lines(BLACK, (314, 76, 314, 72), (314, 76, 318, 76))
+    p.shape(PINK, (338, 76), (343, 69), (353, 69), (358, 76))
+    p.lines(BROWN, (348, 77, 348, 83), thick=3)
+    p.shape(GREEN, (280, 103), (280, 91), (314, 91), (314, 103))
+    p.shape(GRAY, (324, 103), (324, 90), (358, 90), (358, 103))
+    # A folding table with an old computer, and a carton of floppy disks lying loose
+    p.lines(GRAY, (426, 84, 426, 107), (514, 84, 514, 107), (426, 106, 440, 85), (514, 106, 500, 85), thick=3)
+    p.shape(WHITE, (420, 80), (520, 80), (520, 84), (420, 84))
+    p.shape(GRAY, (426, 79), (426, 73), (470, 73), (470, 79))
+    p.shape(GRAY, (430, 72), (430, 50), (466, 50), (466, 72))
+    p.shape(BLACK, (434, 68), (434, 54), (458, 54), (458, 68))
+    p.lines(LIME, (437, 57, 451, 57), (437, 60, 455, 60), (437, 63, 446, 63))
+    for x, y, color in ((482, 60, BLACK), (490, 57, BLUE), (499, 61, RED)):
+        p.shape(color, (x, y + 9), (x + 4, y), (x + 14, y + 3), (x + 10, y + 12), edge=DARK)
+        p.shape(WHITE, (x + 5, y + 2), (x + 12, y + 4), (x + 11, y + 7), (x + 4, y + 5))
+    p.shape(BROWN, (478, 79), (476, 66), (516, 66), (514, 79), edge=YELLOW)
+    # A pickup backing in with more
+    p.shape(RED, (534, 96), (534, 72), (586, 72), (591, 50), (618, 50), (629, 72), (639, 74), (639, 96))
+    p.shape(WATER, (593, 70), (597, 54), (615, 54), (622, 70))
+    p.lines(PINK, (534, 76, 586, 76))
+    p.shape(BROWN, (540, 71), (540, 55), (562, 55), (562, 71))
+    p.shape(GRAY, (566, 71), (566, 60), (582, 60), (582, 71))
+    p.box(YELLOW, 531, 80, 535, 86)
+    for x in (554, 624):
+        p.oval(BLACK, x, 97, 13, 10, edge=DARK)
+        p.oval(GRAY, x, 97, 5, 4)
+    return p
+
+
 def harbor():
     """Over the games written here: a lobster boat heading out, and a log truck on the shore road"""
     p = Picture(bottom=111)
@@ -435,13 +614,13 @@ def logoff():
     p.box(BLUE, 0, 118, 639, 251)
     p.box(BLUE, 0, 118, 639, 126, shade=HALF)
     p.glow(262, 130, 190, 14)
-    p.shape(RED, (48, 132), (74, 146), (216, 146), (242, 132), (236, 160), (212, 174), (80, 174), (56, 160))
-    p.shape(RED, (55, 158), (237, 158), (212, 174), (80, 174), shade=HALF)
-    p.path(YELLOW, (50, 134), (74, 147), (216, 147), (240, 134))
-    p.shape(BROWN, (104, 146), (114, 146), (114, 151), (104, 151))
-    p.shape(BROWN, (176, 146), (186, 146), (186, 151), (176, 151))
-    p.shape(BROWN, (150, 150), (186, 122), (189, 125), (153, 153))
-    p.oval(BROWN, 191, 119, 8, 5)
+    # The canoe: long and low, with ends that curve up, and its reflection
+    p.shape(RED, (44, 157), (70, 165), (146, 168), (222, 165), (248, 157), (238, 171), (216, 178), (146, 181), (76, 178), (54, 171), edge=None, shade=HALF)
+    p.shape(BROWN, (32, 124), (62, 140), (146, 145), (230, 140), (260, 124), (232, 150), (146, 155), (60, 150))
+    p.shape(RED, (26, 118), (32, 122), (44, 138), (66, 146), (146, 150), (226, 146), (248, 138), (260, 122), (266, 118), (263, 138), (246, 158),
+            (222, 165), (146, 168), (70, 165), (46, 158), (29, 138))
+    p.path(YELLOW, (31, 123), (44, 139), (66, 147), (146, 151), (226, 147), (248, 139), (261, 123))
+    p.lines(BROWN, (92, 141, 92, 148), (146, 143, 146, 150), (200, 141, 200, 148), thick=3)
     # The loon
     p.shape(BLACK, (356, 224), (344, 206), (350, 190), (378, 178), (430, 170), (500, 174), (556, 188), (596, 208), (560, 224), (440, 232),
             edge=SKY)
@@ -464,15 +643,16 @@ def logoff():
     return p
 
 
-PICTURES = {"login": login, "main": main, "games": games, "harbor": harbor, "mail": mail, "chat": chat, "logoff": logoff}
+PICTURES = {"login": login, "main": main, "games": games, "pier": pier,
+            "library": library, "swap": swap, "harbor": harbor,
+            "mail": mail, "chat": chat, "logoff": logoff}
 MAIN = [("N", "New messages"), ("J", "Jump to another board"), ("R", "Read this board"), ("P", "Post a message"),
-        ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS"),
-        ("T", "Files to download")]
-MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("X", "Apps & Games"), ("D", "Your settings"),
-              ("O", "Log off")]
+        ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS")]
+MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("D", "Your settings"), ("X", "Apps & Games"),
+              ("T", "Files to share")]
 MAIL = [("R", "Read your mail"), ("U", "Read unread mail only"), ("S", "Write to a member"), ("F", "Write to the sysop"),
         ("K", "Review mail you've sent"), ("Q", "Back to the main menu")]
-FILES = [("L", "List the files"), ("E", "Read more about a file"), ("D", "Download a file"), ("N", "See what's new"),
+FILES = [("L", "List the files"), ("E", "Read more about a file"), ("D", "Download a file"), ("U", "Share a file of yours"), ("N", "See what's new"),
          ("F", "Find words in descriptions"), ("Q", "Back to the main menu")]
 CHAT = [("J", "Join the group chat"), ("R", "IRC, with people outside too"), ("P", "Chat with one caller"),
         ("C", "Page the sysop"), ("I", "Message someone on another BBS"), ("F", "Look up someone on another BBS"),
@@ -487,6 +667,11 @@ def screen(name, row, text="", *buttons):
     return START + picture.text() + END + f"@GOTOXY:1,{row}@" + text + "@RESETPAUSE@"
 
 
+def library_screen(title, left, right):
+    """The list of stories and guides, which pages.py makes. The keys are numbers."""
+    return screen("library", 9, title + "@GOTOXY:1,21@", (left, {"y": 140, "step": 27}), (right, {"x": 328, "y": 140, "step": 27}))
+
+
 def screens(login_text, status, logoff_text, sections_text, ours_text):
     """{file name: contents}, for the text folder in mods/. The texts come from the other screens."""
     def title(words, right=""):
@@ -495,14 +680,15 @@ def screens(login_text, status, logoff_text, sections_text, ours_text):
     places = {"y": 106, "step": 25, "wide": 300}
     return {
         "answer.rip": "@RESETPAUSE@\n" + screen("login", 20, login_text),
-        "menu/main.rip": screen("main", 7, status + "@GOTOXY:1,23@", (MAIN, {"x": 10, **places}), (MAIN_RIGHT, {"x": 328, **places})),
+        "menu/main.rip": screen("main", 7, status + "@GOTOXY:1,23@", (MAIN, {"x": 10, **places}), (MAIN_RIGHT, {"x": 328, **places}),
+                                ([("O", "Log off")], {"x": 170, "y": 281, "wide": 300})),
         "menu/e-mail.rip": screen("mail", 1, title("Mail", "Between members of this BBS"), (MAIL, {})),
         "menu/chat.rip": screen("chat", 1, title("Chat"), (CHAT, {})),
-        "menu/transfer.rip": screen("games", 9, "{n}{4}{h}{w}" + f"  {'Files':<57}" + "{c}Free to download  {n}@GOTOXY:45,11@Big files are faster from a"
+        "menu/transfer.rip": screen("swap", 9, "{n}{4}{h}{w}" + f"  {'Files to share':<52}" + "{c}Free to take, no ratio  {n}@GOTOXY:45,11@Big files are faster from a"
                                     "@GOTOXY:45,12@web browser: bbs.mainelan.net,@GOTOXY:45,13@under Files.@GOTOXY:1,23@",
-                                    (FILES, {"y": 134, "step": 28})),
+                                    (FILES, {"y": 134, "step": 24})),
         "menu/logoff.rip": screen("logoff", 19, logoff_text),
-        "menu/xtrn_head.rip": screen("games", 9),
-        "menu/xtrn_sec_head.rip": screen("games", 9, sections_text),
+        "menu/xtrn_head.rip": screen("pier", 9),
+        "menu/xtrn_sec_head.rip": screen("pier", 9, sections_text),
         "menu/xtrnmainelan_head.rip": screen("harbor", 9, ours_text),
     }

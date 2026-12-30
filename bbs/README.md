@@ -98,11 +98,13 @@ These also run, and the firewall forwards them:
 | Instant messages | 18 |
 | Quote of the day | 17 |
 
-**R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Only the sysop can add files. Internet mail and FidoNet are off.
+**R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Internet mail and FidoNet are off.
 
 ## Files
 
-**T** on the main menu opens Files. Downloads are free, for guests too, and also work from the web page and by FTP. `FILES` in `configure.py` lists the categories. After adding one, run `configure.py --games` with the BBS stopped, then put its files in `/sbbs/data/dirs/` and the category's name in small letters. `jsexec addfiles.js CODE` lists them.
+**T** on the main menu opens Files to share. Downloads are free, for guests too, and also work from the web page and by FTP. `FILES` in `configure.py` lists the categories. After adding one, run `configure.py --games` with the BBS stopped, then put its files in `/sbbs/data/dirs/` and the category's name in small letters. `jsexec addfiles.js CODE` lists them.
+
+Members share files with **U**. `mods/share.js` puts each one in a waiting folder that only the sysop can open. A file can be up to 100 MB, and 50 can wait at once. Guests can't upload, and nobody can by FTP. ntfy says when one is waiting, and [the sysop guide](../docs/sysop.md) says how to approve it. Approved files go in From Members. The backup includes both folders.
 
 `ops/bbs_files.py` keeps the BBS Software category current. Every Sunday it looks for:
 

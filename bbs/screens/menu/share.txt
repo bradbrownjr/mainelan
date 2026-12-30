@@ -1,0 +1,11 @@
+@CLEAR@{n}{4}{h}{w}  Share a file                                                                {n}
+
+  Shareware, pictures, music you made, notes on an old radio: if someone
+  here could use it, leave it. You never have to give one to take one.
+
+  {h}{g}*{n}  The sysop looks at each file first. Then it goes in From Members,
+     with your name on it, for anyone to take.
+  {h}{g}*{n}  Each file can be up to 100 MB. A ZIP keeps several together.
+  {h}{g}*{n}  Share only what you're allowed to pass along.
+
+  Your terminal program sends the file, so have its upload command ready.

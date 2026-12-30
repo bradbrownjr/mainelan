@@ -1,0 +1,16 @@
+...................W.................kkrkk............................W........
+...W...............................kkrrrrrkk..........W........................
+.................................kkrrrrrrrrrkk.................W...............
+..........W...............W....kkrrrrrrrrrrrrrkk............................W..
+.....n.........rrr...........kkrrrwwwwwwwwwwwrrrkk.............................
+.....n........rrrrr........kkrrrrrwwwwwwwwwwwrrrrrkk...........................
+.....nnnn.......n..........kkrrrrrrrrrrrrrrrrrrrrrkk..wwwwww........nnnn.rrrrrr
+.....n..n.......n..........WWWWWWYYYYYYYYYYYYYWWWWWW..wGG..w..b.w...nnnn.rccccr
+..CCCCCCCCCCCCCCCCCCCCCC...WrrrrrrYbnYcYYnnnnYWrrrrr..wG...w.b.r.b..nnnn.rccccr
+..bbbbbbbbbbbbbbbbbbbbbb.g.rWrrrrrgbnrcYYnkwnYrWrrrr..w....w.nnnnn.rrrrrrrrrrrr
+g.bbbcbbcbbcbbcbbcbbcbbbgg.rrWrrrnnnnnnnnnnnnnrrWrrr.gwwwwwwgnnnnn.rrrrrrrrrrrr
+ggbbbcbbcbbcbbcbbcbbcbbbgggrrrWrrYWWWYYrrrYYYYrrrWrrgWWWWWWWWWWWWWgYrrrrrrrrrrr
+ggbbbcbbcbbcbbcbbcbbcbbbgggrrrrWrYWWWYYYnYYYYYrrrrWrggwgggggggggwggr....rr....r
+nnbbbcbbcbbcbbcbbcbbcbbbnnnrrrrrWnnnnnnnnnnnnnrrrrrWnnwnnnnnnnnnwnnr.ww.rr.ww.r
+nnnbbbbbbbbbbbbbbbbbbbbnnnnWWWWWWYgggggYwwwwwYWWWWWWnnwnnnnnnnnnwnnn....nn....n
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn

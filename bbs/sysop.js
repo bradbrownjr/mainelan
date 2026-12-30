@@ -24,6 +24,25 @@ function each_post(after, act) {
 	});
 }
 
+// The files members have shared that wait for a yes, oldest first
+function shared(act) {
+	var base = new FileBase("WAITING");
+	if (!base.open()) throw new Error("Couldn't open the waiting files");
+	try {
+		return act(base, base.get_list(FileBase.DETAIL.EXTENDED).sort(function (a, b) { return a.added - b.added; }));
+	} finally {
+		base.close();
+	}
+}
+
+// Members type these, so drop anything that could steer the sysop's terminal.
+function safe(text) { return String(text || "").replace(/[^\x20-\x7e]+/g, " "); }
+
+function find_shared(files, name) {
+	for (var i = 0; i < files.length; i++) if (files[i].name.toLowerCase() == String(name).toLowerCase()) return files[i];
+	throw new Error("No file named " + name + " is waiting");
+}
+
 function day(when) { return when ? strftime("%Y-%m-%d", when) : "never"; }
 
 function find_member(alias) {
@@ -81,9 +100,47 @@ var jobs = {
 		print("Deleted " + name + (option ? ". Posts removed: " + count + ". Private mail removed: " + letters + "." : ""));
 	},
 	// For the watcher: who and what is new since the last join time and post numbers it saved.
+	uploads: function () {
+		shared(function (base, files) {
+			files.forEach(function (f) {
+				print(format("%s  %s bytes  from %s  %s", safe(f.name), String(f.size), safe(f.from), day(f.added)));
+				if (f.desc) print("    " + safe(f.desc));
+				if (f.extdesc) f.extdesc.split(/\r?\n/).slice(0, 12).forEach(function (line) { print("    | " + safe(line)); });
+				if (f.sha1) print("    https://www.virustotal.com/gui/file/" + f.sha1);
+			});
+			if (!files.length) print("Nothing is waiting.");
+		});
+	},
+	approve: function (name) {
+		shared(function (base, files) {
+			var f = find_shared(files, name), to = new FileBase("MEMBERS");
+			if (!to.open()) throw new Error("Couldn't open From Members");
+			try {
+				var from_path = base.get_path(f.name), to_path = file_area.dir[Object.keys(file_area.dir).filter(function (code) {
+					return code.toUpperCase() == "MEMBERS"; })[0]].path + f.name;
+				if (to.get(f.name) || file_exists(to_path)) throw new Error("From Members already has " + f.name);
+				if (!file_rename(from_path, to_path)) throw new Error("Couldn't move " + f.name);
+				if (!to.add({ name: f.name, desc: f.desc, extdesc: f.extdesc, from: f.from, cost: f.size })) {
+					file_rename(to_path, from_path);
+					throw new Error("Couldn't list " + f.name + ". It's still waiting.");
+				}
+			} finally {
+				to.close();
+			}
+			if (!base.remove(f.name)) throw new Error("Shared " + f.name + ", but couldn't take it off the waiting list");
+			print("Shared " + f.name + " from " + safe(f.from));
+		});
+	},
+	reject: function (name) {
+		shared(function (base, files) {
+			var f = find_shared(files, name);
+			if (!base.remove(f.name, true)) throw new Error("Couldn't delete " + f.name);
+			print("Deleted " + f.name + " from " + safe(f.from));
+		});
+	},
 	// Leaves out the sysop. Goes by join time because Synchronet reuses the numbers of deleted members.
 	news: function (member, seen) {
-		var out = { member: Number(member), boards: {}, members: 0, posts: 0 }, after = JSON.parse(seen);
+		var out = { member: Number(member), boards: {}, members: 0, posts: 0, waiting: 0, shared: 0 }, after = JSON.parse(seen);
 		each_member(function (u) {
 			if (u.stats.firston_date <= Number(member)) return;
 			out.members++;
@@ -96,6 +153,10 @@ var jobs = {
 			base.close();
 		});
 		each_post(after, function (h) { if (String(h.from_ext) != "1") out.posts++; });
+		shared(function (base, files) {
+			out.waiting = files.length;
+			out.shared = files.length ? files[files.length - 1].added : 0; // When the newest came in
+		});
 		print(JSON.stringify(out));
 	}
 };

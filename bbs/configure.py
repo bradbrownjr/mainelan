@@ -23,7 +23,7 @@ BOARDS = [
     ("NOTICES", "Notices", "SYSOP"),
 ]
 # What callers can download, by folder in data/dirs. Only the sysop adds files. ops/bbs_files.py keeps BBS current.
-FILES = {"BBS": "BBS Software"}
+FILES = {"BBS": "BBS Software", "MEMBERS": "From Members"}
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
 # Other boards use ActiveUser-UDP to see who is here before sending an instant message. The other -UDP
 # versions stay off, since strangers can use them to flood people. Mail and BINKP need mail records and
@@ -181,15 +181,22 @@ def msgs_ini(parts):
 
 
 def file_ini(parts):
-    """Only the sysop adds files. Anyone can download them, and it costs nothing."""
+    """Anyone can download, and it costs nothing. What members share waits in a folder only the sysop can open.
+
+    mods/share.js puts files there and sysop.sh moves them to From Members. The folder can't be named UPLOADS, which
+    Synchronet treats differently.
+    """
     model = next(b for h, b in parts if name(h) == "dir:Main:BBS")
     kept = [(h, b) for h, b in parts if not name(h).startswith("dir:")]
     put(kept, "lib:Main", description="Files")
-    for code, title in FILES.items():
+    for code, title in {**FILES, "WAITING": "Waiting for the sysop"}.items():
+        held = code == "WAITING"
         row = [(f"[dir:Main:{code}]", list(model))]
         # DIR_* in sbbsdefs.h: check that the file is there, refuse duplicates, free in credits and time, read
         # descriptions inside archives, and don't tell the uploader about each download.
-        put(row, f"dir:Main:{code}", name=title, description=title, path=f"{code.lower()}/", upload_ars="SYSOP", settings="0x40839")
+        put(row, f"dir:Main:{code}", name=title, description=title, path=f"{code.lower()}/", settings="0x40839",
+            ars="SYSOP" if held else "", download_ars="SYSOP" if held else "", upload_ars="NOT GUEST" if held else "SYSOP",
+            max_files="50" if held else "500")
         kept += row
     return kept
 
@@ -391,6 +398,9 @@ def screens(base):
     shutil.copyfile(here / "mods" / "holiday.js", base / "mods" / "holiday.js")
     shutil.copytree(here / "art" / "sixel", base / "mods" / "text" / "sixel", dirs_exist_ok=True)
     shutil.copyfile(here / "mods" / "picture.js", base / "mods" / "picture.js")
+    shutil.copyfile(here / "mods" / "share.js", base / "mods" / "share.js")
+    for kind in (".msg", ".mon", ".asc"):  # Synchronet shows this when a caller presses U under Files.
+        (base / "mods" / "text" / "menu" / "upload").with_suffix(kind).write_bytes(b"@EXEC:share@")
     prompt = {"shell_prompt_begin": "{n}{h}{w}", "shell_prompt_middle": "{n}{c} - {h}",
               "shell_main_prompt_end": "{n}{c} - {h}{w}@SUB@{n}{c}: {n}",
               "shell_file_prompt_end": "{n}{c} - {h}{w}@DIR@{n}{c}: {n}"}
@@ -399,7 +409,8 @@ def screens(base):
                "To join, log off and type {h}{w}New{n} at the login prompt.\\r\\n\\r\\n"
                "Already a member? This one needs a terminal with ANSI color.\\r\\n\\r\\n{p}")
     (base / "ctrl" / "text.ini").write_text(
-        "CantRunThatProgram: " + color(refusal).replace("\x01", "\\x01") + "\n[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
+        # Without its text, Synchronet doesn't ask "Hang up after transfer?", where Enter meant yes.
+        "HangUpAfterXferQ=\nCantRunThatProgram: " + color(refusal).replace("\x01", "\\x01") + "\n[default.js]\n" + "".join(f"{key}={color(value)}\n" for key, value in prompt.items()))
 
 
 def pages(base):
@@ -407,16 +418,17 @@ def pages(base):
     here = Path(__file__).resolve().parent
     target = base / "mods" / "text" / "pages"
     target.mkdir(parents=True, exist_ok=True)
-    fresh = {file.name: file.read_bytes() for file in (here / "pages").glob("*.msg")}
-    if not fresh:
+    fresh = {file.name: file.read_bytes() for file in (here / "pages").iterdir()}
+    if "menu.msg" not in fresh:
         raise SystemExit("Run update.sh, which builds the pages first.")
-    menu = fresh.pop("menu.msg")
+    menus = {file: fresh.pop(file) for file in list(fresh) if file.startswith("menu.")}
     for old in target.glob("*.msg"):
         if old.name not in fresh:
             old.unlink()
     for file, data in fresh.items():
         (target / file).write_bytes(data)
-    (base / "mods" / "text" / "menu" / "pages.msg").write_bytes(menu)
+    for file, data in menus.items():
+        (base / "mods" / "text" / "menu" / file.replace("menu", "pages", 1)).write_bytes(data)
     shutil.copyfile(here / "mods" / "text_sec.js", base / "mods" / "text_sec.js")
 
 
@@ -527,6 +539,10 @@ def games_list(base):
     edit(base / "ctrl" / "file.ini", file_ini)
     edit(base / "ctrl" / "xtrn.ini",
          lambda p: by_name(members_only(muds(ours(adventures(xtrn_ini(p), base / "data/adventures/stories"))))))
+    for code in (*FILES, "WAITING"):
+        (base / "data" / "dirs" / code.lower()).mkdir(mode=0o700, exist_ok=True)
+    # The largest file the terminal's transfer program will take from a caller. It reads this from its own folder.
+    (base / "exec" / "sexyz.ini").write_text("MaxFileSize = 100M\n")
     print("Configured file.ini and xtrn.ini")
 
 

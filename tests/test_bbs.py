@@ -103,8 +103,15 @@ class Adventures(unittest.TestCase):
         stock = "min_dspace=1G\n[lib:Main]\n\tdescription=x\n[dir:Main:BBS]\n\tname=x\n\tsettings=0x8cd\n[dir:Main:SYSOP]\n\tname=Sysop\n"
         once = join(file_ini(split(stock)))
         self.assertEqual(once, join(file_ini(split(once))))
-        self.assertEqual(re.findall(r"\[dir:Main:(\w+)", once), list(FILES))
-        self.assertIn("upload_ars=SYSOP", once)
+        self.assertEqual(re.findall(r"\[dir:Main:(\w+)", once), [*FILES, "WAITING"])
+        *open_to_all, waiting = once.split("[dir:")[1:]
+        for part in open_to_all:
+            self.assertRegex(part, r"(?m)^\tars=$")
+            self.assertIn("upload_ars=SYSOP", part)
+        self.assertIn("\tars=SYSOP\n", waiting)  # Nobody else sees what is waiting.
+        self.assertIn("download_ars=SYSOP", waiting)
+        self.assertIn("upload_ars=NOT GUEST", waiting)
+        self.assertNotIn("name=UPLOADS", once.upper())
         self.assertIn("settings=0x40839", once)
 
     def test_guests_cannot_start_anything(self):

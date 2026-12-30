@@ -30,6 +30,15 @@ class WatchTests(unittest.TestCase):
         (_, text, _), = decide(state, [], {**news, "members": 1, "posts": 2})
         self.assertTrue(text.startswith("1 new member and 2 new posts."))
 
+    def test_tells_about_shared_files_once(self):
+        state, news = {}, {"member": 9, "boards": {}, "members": 0, "posts": 0, "waiting": 1, "shared": 100}
+        (_, text, _), = decide(state, [], news)
+        self.assertTrue(text.startswith("1 shared file is waiting"))
+        self.assertEqual(decide(state, [], news), [])
+        (_, text, _), = decide(state, [], {**news, "waiting": 2, "shared": 200})
+        self.assertTrue(text.startswith("2 shared files are waiting"))
+        self.assertEqual(decide(state, [], {**news, "waiting": 0, "shared": 0}), [])
+
     def test_tells_about_new_versions(self):
         state = {}
         programs = [["a/golf", "v1"], ["b/node", "v24.1", "v24."], ["c/gone", "v1"], ["d/bbs", "cc68fc5", "daily"],

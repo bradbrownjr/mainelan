@@ -21,7 +21,8 @@ DARKER = {"k": ".", "B": "b", "G": "g", "C": "c", "R": "r", "M": "m", "Y": "n", 
 def rows(name, caption=(-1, 0, "")):
     """Draw an art file in half blocks, using the color codes the screen files use.
 
-    The caption is a row, a column and the text to write there, in bright cyan.
+    The caption is a row, a column and the text to write there, in bright cyan unless two more letters give
+    the color of the text and of what's behind it. A space leaves the picture alone.
     """
     pixels = (HERE / "art" / f"{name}.txt").read_text(encoding="ascii").splitlines()
     out = []
@@ -29,8 +30,8 @@ def rows(name, caption=(-1, 0, "")):
         row, last = "", None
         for column, (top, bottom) in enumerate(zip(upper, lower, strict=True)):
             letter = column - caption[1]
-            if number == caption[0] and 0 <= letter < len(caption[2]):
-                char, front, back = caption[2][letter], "C", "."
+            if number == caption[0] and 0 <= letter < len(caption[2]) and caption[2][letter] != " ":
+                char, front, back = caption[2][letter], *(caption[3:] or "C.")
             elif top == bottom:
                 char, front, back = (" " if top == "." else "█"), top, "."
             elif bottom in BACK and top != ".":
@@ -94,10 +95,10 @@ def build(screens=HERE / "screens"):
         "menu/e-mail.c80.msg": beside(text("menu/e-mail"), "mail", 41, 2),
         "menu/chat.c80.msg": beside(text("menu/chat"), "chat", 43, 3),
         "menu/logoff.c80.msg": "@CLEAR@" + above("logoff", text("menu/logoff")),
-        "menu/xtrn_head.c80.msg": above("games", text("menu/xtrn_head")),  # Over the games in each section
-        "menu/xtrn_sec_head.c80.msg": above("games", text("menu/xtrn_sec_head")),  # Over the sections
+        "menu/xtrn_head.c80.msg": above("pier", text("menu/xtrn_head")),  # Over the games in each section
+        "menu/xtrn_sec_head.c80.msg": above("pier", text("menu/xtrn_sec_head")),  # Over the sections
         "menu/xtrnmainelan_head.c80.msg": above("harbor", text("menu/xtrnmainelan_head")),  # Over the games written here
-        "menu/transfer.c80.msg": "@CLEAR@" + above("games", opening("menu/transfer", "@CLEAR@")),
+        "menu/transfer.c80.msg": "@CLEAR@" + above("swap", opening("menu/transfer", "@CLEAR@"), caption=(2, 35, "SWAP SHOP", "b", "w")),
         **ripscrip.screens(login, status, text("menu/logoff").removeprefix("@CLEAR@"),
                            text("menu/xtrn_sec_head"), text("menu/xtrnmainelan_head")),
     }

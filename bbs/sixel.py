@@ -13,7 +13,7 @@ import ripscrip
 
 ART = Path(__file__).resolve().parent / "art"
 # The part of the 640 by 350 drawing to use: left, top, right, bottom. The menu text goes around it.
-PARTS = {"login": (0, 0, 640, 266), "main": (0, 0, 640, 84), "games": (0, 0, 640, 112), "harbor": (0, 0, 640, 112),
+PARTS = {"login": (0, 0, 640, 266), "main": (0, 0, 640, 84), **{name: (0, 0, 640, 112) for name in ("games", "pier", "library", "swap")}, "harbor": (0, 0, 640, 112),
          "mail": (328, 14, 640, 294),
          "chat": (328, 14, 640, 294), "logoff": (0, 0, 640, 252)}
 # Black, blue, green, cyan, red, purple, brown and gray, then the bright ones
@@ -36,7 +36,9 @@ def draw(commands):
     for command in commands:
         kind, rest = command[1], command[2:]
         if kind == "T":
-            pen.text(place(*spot), rest, fill=color, font=ImageFont.load_default(13 * FINE), anchor="lt")
+            font = ImageFont.load_default(13 * FINE)
+            x, y = place(*spot)  # RIPscrip's letters are 8 wide, so center these narrower ones in the same space.
+            pen.text((x + (len(rest) * 8 * FINE - pen.textlength(rest, font)) / 2, y), rest, fill=color, font=font, anchor="lt")
             continue
         values = [int(pair, 36) for pair in re.findall("..", rest)]
         points = [place(*pair) for pair in zip(values[::2], values[1::2])]

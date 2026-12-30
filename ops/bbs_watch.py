@@ -63,6 +63,10 @@ def decide(state, wrong, news):
                  ((news["members"], "member"), (news["posts"], "post")) if n]
         if parts and "member" in state:
             out.append(("BBS activity", " and ".join(parts) + ". See bbs/sysop.sh.", "normal"))
+        if (waiting := news.get("waiting", 0)) and news["shared"] > state.get("shared", 0):
+            out.append(("Files to look at", f"{waiting} shared file{' is' if waiting == 1 else 's are'} waiting for your OK. "
+                        "See bbs/sysop.sh uploads.", "normal"))
+            state["shared"] = news["shared"]
         state.update(member=news["member"], boards=news["boards"])
     return out
 

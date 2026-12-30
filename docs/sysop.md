@@ -30,6 +30,17 @@ bbs/sysop.sh delete-member "Their Name" --posts
 
 With `--posts`, everything they posted goes too, along with the private mail they sent. Without it, only the account goes. Neither can be undone except from a backup. A removed member can sign up again.
 
+## Files members share
+
+```sh
+bbs/sysop.sh uploads
+bbs/sysop.sh fetch radio.zip ~/Downloads
+bbs/sysop.sh approve radio.zip
+bbs/sysop.sh reject radio.zip
+```
+
+Members press **U** under Files. Nobody else can see a file until you approve it, which puts it in From Members with the member's name on it. `uploads` lists what is waiting, with a link that shows whether VirusTotal has seen the same file. A new file won't be there, which doesn't mean it's safe. `fetch` copies one to this computer to look at. `reject` deletes it for good, and the member isn't told.
+
 ## Stop new sign-ups
 
 ```sh
