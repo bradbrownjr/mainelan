@@ -11,5 +11,5 @@
 {n}{g}┌─ {h}{w}About MaineLAN{n}{g} ───────────────────┐  {n}{g}┌─ {h}{w}Apps, games and settings{n}{g} ─────────┐
 {n}{g}│ {h}{y}G{n}  @BAR:G@Our story, news and guides@BAR@      {g}│  {n}{g}│ {h}{y}X{n}  @BAR:X@Apps & Games@BAR@                    {g}│
 {n}{g}│ {h}{y}I{n}  @BAR:I@About this BBS@BAR@                  {g}│  {n}{g}│ {h}{y}D{n}  @BAR:D@Your settings@BAR@                   {g}│
-{n}{g}│                                    │  {n}{g}│ {h}{y}O{n}  @BAR:O@Log off@BAR@                         {g}│
+{n}{g}│ {h}{y}T{n}  @BAR:T@Files to download@BAR@               {g}│  {n}{g}│ {h}{y}O{n}  @BAR:O@Log off@BAR@                         {g}│
 {n}{g}└────────────────────────────────────┘  {n}{g}└────────────────────────────────────┘{n}@PON@@RESETPAUSE@

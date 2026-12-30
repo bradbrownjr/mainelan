@@ -1,0 +1,10 @@
+[Unit]
+Description=Keep the software files on the MaineLAN BBS current
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/mainelan/config
+ExecStart=/usr/bin/python3 -B %h/.local/lib/mainelan/bbs_files.py
+TimeoutStartSec=3h
+UMask=0077
+NoNewPrivileges=true

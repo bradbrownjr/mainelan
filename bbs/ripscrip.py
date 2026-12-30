@@ -466,11 +466,14 @@ def logoff():
 
 PICTURES = {"login": login, "main": main, "games": games, "harbor": harbor, "mail": mail, "chat": chat, "logoff": logoff}
 MAIN = [("N", "New messages"), ("J", "Jump to another board"), ("R", "Read this board"), ("P", "Post a message"),
-        ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS")]
+        ("F", "Find text in messages"), ("G", "Our story, news and guides"), ("I", "About this BBS"),
+        ("T", "Files to download")]
 MAIN_RIGHT = [("E", "Mail"), ("C", "Chat"), ("W", "Who's online"), ("U", "Members"), ("X", "Apps & Games"), ("D", "Your settings"),
               ("O", "Log off")]
 MAIL = [("R", "Read your mail"), ("U", "Read unread mail only"), ("S", "Write to a member"), ("F", "Write to the sysop"),
         ("K", "Review mail you've sent"), ("Q", "Back to the main menu")]
+FILES = [("L", "List the files"), ("E", "Read more about a file"), ("D", "Download a file"), ("N", "See what's new"),
+         ("F", "Find words in descriptions"), ("Q", "Back to the main menu")]
 CHAT = [("J", "Join the group chat"), ("R", "IRC, with people outside too"), ("P", "Chat with one caller"),
         ("C", "Page the sysop"), ("I", "Message someone on another BBS"), ("F", "Look up someone on another BBS"),
         ("D", "Let others page you: @PAGER@"), ("Q", "Back to the main menu")]
@@ -489,12 +492,15 @@ def screens(login_text, status, logoff_text, sections_text, ours_text):
     def title(words, right=""):
         return "@GOTOXY:1,1@{n}{4}{h}{w}" + f"  {words:<{75 - len(right)}}" + "{c}" + right + "  {n}@GOTOXY:1,23@"
 
-    places = {"y": 106, "step": 27, "wide": 300}
+    places = {"y": 106, "step": 25, "wide": 300}
     return {
         "answer.rip": "@RESETPAUSE@\n" + screen("login", 20, login_text),
         "menu/main.rip": screen("main", 7, status + "@GOTOXY:1,23@", (MAIN, {"x": 10, **places}), (MAIN_RIGHT, {"x": 328, **places})),
         "menu/e-mail.rip": screen("mail", 1, title("Mail", "Between members of this BBS"), (MAIL, {})),
         "menu/chat.rip": screen("chat", 1, title("Chat"), (CHAT, {})),
+        "menu/transfer.rip": screen("games", 9, "{n}{4}{h}{w}" + f"  {'Files':<57}" + "{c}Free to download  {n}@GOTOXY:45,11@Big files are faster from a"
+                                    "@GOTOXY:45,12@web browser: bbs.mainelan.net,@GOTOXY:45,13@under Files.@GOTOXY:1,23@",
+                                    (FILES, {"y": 134, "step": 28})),
         "menu/logoff.rip": screen("logoff", 19, logoff_text),
         "menu/xtrn_head.rip": screen("games", 9),
         "menu/xtrn_sec_head.rip": screen("games", 9, sections_text),

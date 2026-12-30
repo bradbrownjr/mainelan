@@ -1,6 +1,8 @@
 ## December 30, 2026
 
 - On holidays and Maine's commemorative days, a picture and a few words about the day now appear after login. They start with New Year's Eve.
+- New: Files, on the main menu. Get SyncTERM to call us with, or Synchronet to run a BBS of your own. Downloads are free, and guests can use them too.
+- The MaineLAN Games list now says what each game is about.
 
 ## December 29, 2026
 

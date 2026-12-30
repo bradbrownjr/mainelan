@@ -3,7 +3,7 @@
 
 Run as the sbbs user with the BBS stopped: python3 configure.py /sbbs
 With --screens it installs only the screens, pages and web files, and the BBS can stay up.
-With --games it only sets up the games list. The BBS reads that when it starts.
+With --games it only sets up the lists of games and files. The BBS reads those when it starts.
 Option names: wiki.synchro.net/config:sbbs.ini and the stock ctrl/*.ini files.
 """
 from pathlib import Path
@@ -22,6 +22,8 @@ BOARDS = [
     # Last, so new callers start on a board where they can post.
     ("NOTICES", "Notices", "SYSOP"),
 ]
+# What callers can download, by folder in data/dirs. Only the sysop adds files. ops/bbs_files.py keeps BBS current.
+FILES = {"BBS": "BBS Software"}
 # WS is the browser terminal. JSON is the local-only store TradeWars 2 uses.
 # Other boards use ActiveUser-UDP to see who is here before sending an instant message. The other -UDP
 # versions stay off, since strangers can use them to flood people. Mail and BINKP need mail records and
@@ -179,10 +181,17 @@ def msgs_ini(parts):
 
 
 def file_ini(parts):
-    # Only the sysop adds files. Anyone can download them.
-    for head, _ in parts:
-        if name(head).startswith("dir:"):
-            put(parts, name(head), upload_ars="SYSOP")
+    """Only the sysop adds files. Anyone can download them, and it costs nothing."""
+    model = next(b for h, b in parts if name(h) == "dir:Main:BBS")
+    kept = [(h, b) for h, b in parts if not name(h).startswith("dir:")]
+    put(kept, "lib:Main", description="Files")
+    for code, title in FILES.items():
+        row = [(f"[dir:Main:{code}]", list(model))]
+        # DIR_* in sbbsdefs.h: check that the file is there, refuse duplicates, free in credits and time, read
+        # descriptions inside archives, and don't tell the uploader about each download.
+        put(row, f"dir:Main:{code}", name=title, description=title, path=f"{code.lower()}/", upload_ars="SYSOP", settings="0x40839")
+        kept += row
+    return kept
 
 
 def adventures(parts, folder):
@@ -515,9 +524,10 @@ def guest(base):
 
 
 def games_list(base):
+    edit(base / "ctrl" / "file.ini", file_ini)
     edit(base / "ctrl" / "xtrn.ini",
          lambda p: by_name(members_only(muds(ours(adventures(xtrn_ini(p), base / "data/adventures/stories"))))))
-    print("Configured xtrn.ini")
+    print("Configured file.ini and xtrn.ini")
 
 
 def main(base, only=""):
@@ -534,7 +544,7 @@ def main(base, only=""):
     ctrl = base / "ctrl"
     lines(base)
     for file, change in (("main.ini", main_ini), ("sbbs.ini", sbbs_ini), ("services.ini", services_ini),
-                         ("msgs.ini", msgs_ini), ("file.ini", file_ini),
+                         ("msgs.ini", msgs_ini),
                          ("modopts.ini", modopts_ini), ("sockopts.ini", sockopts_ini),
                          ("ircd.ini", ircd_ini)):
         edit(ctrl / file, change)

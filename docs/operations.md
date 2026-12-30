@@ -58,7 +58,7 @@ To install or update the monitor, run `./ops/install-monitor.sh` after reviewing
 
 The mainelan-backup user timer runs `bbs/backup.sh` every night through `ops/bbs_nightly.sh`, then `ops/prune.py` clears out old BBS backups. [The sysop guide](sysop.md) says when and how many are kept. See the last run with `journalctl --user -u mainelan-backup`. Run `./ops/install-monitor.sh` again after changing those files, `bbs/backup.sh` or `bbs/idle.sh`. Service and settings backups are still made by hand.
 
-The mainelan-bbs user timer checks the BBS from inside its VM every five minutes and sends private messages to `NTFY_URL` in `~/.config/mainelan/config`. It sends counts of new members and posts, and says when the BBS stops answering. Once a day it also asks GitHub for new versions of what the BBS runs. It also reminds you once a month when a holiday is running out of dates. [The sysop guide](sysop.md) covers what to do. Run `./ops/install-monitor.sh` again after changing `ops/bbs_watch.py` or `bbs/sysop.js`.
+The mainelan-bbs user timer checks the BBS from inside its VM every five minutes and sends private messages to `NTFY_URL` in `~/.config/mainelan/config`. It sends counts of new members and posts, and says when the BBS stops answering. Once a day it also asks GitHub for new versions of what the BBS runs. It also reminds you once a month when a holiday is running out of dates. The mainelan-files timer updates the software people can download from the BBS every Sunday, as [bbs/README.md](../bbs/README.md) explains. [The sysop guide](sysop.md) covers what to do. Run `./ops/install-monitor.sh` again after changing `ops/bbs_watch.py`, `ops/bbs_files.py` or `bbs/sysop.js`.
 
 ```sh
 journalctl --user -u mainelan-bbs.service -n 10

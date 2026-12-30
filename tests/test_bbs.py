@@ -13,7 +13,7 @@ import art
 import holidays
 import simple_gifts
 import ripscrip
-from bbs.configure import MUDS, OURS, adventures, by_name, join, members_only, muds, ours, preview, split
+from bbs.configure import FILES, MUDS, OURS, adventures, by_name, file_ini, join, members_only, muds, ours, preview, split
 from bbs.pages import build
 from publications import stories
 
@@ -99,6 +99,14 @@ class Adventures(unittest.TestCase):
         self.assertLess(once.index("[sec:MAINELAN]"), once.index("[sec:OPERATOR]"))
         self.assertNotIn("MAINELAN", join(ours(split(self.INI))))
 
+    def test_file_categories(self):
+        stock = "min_dspace=1G\n[lib:Main]\n\tdescription=x\n[dir:Main:BBS]\n\tname=x\n\tsettings=0x8cd\n[dir:Main:SYSOP]\n\tname=Sysop\n"
+        once = join(file_ini(split(stock)))
+        self.assertEqual(once, join(file_ini(split(once))))
+        self.assertEqual(re.findall(r"\[dir:Main:(\w+)", once), list(FILES))
+        self.assertIn("upload_ars=SYSOP", once)
+        self.assertIn("settings=0x40839", once)
+
     def test_guests_cannot_start_anything(self):
         rules = {"A": "", "B": "\texecution_ars=\n", "C": "\texecution_ars=ANSI OR SYSOP\n", "D": "execution_ars=ANSI AND NOT GUEST\n"}
         once = join(members_only(split("".join(f"[prog:GAMES:{code}]\n{rule}" for code, rule in rules.items()))))
@@ -141,7 +149,7 @@ class Screens(unittest.TestCase):
 
     def test_screens_with_pictures_fit(self):
         shown = {name.removesuffix(".c80.msg"): text for name, text in art.build().items() if name.endswith(".msg")}
-        self.assertEqual(len(shown), 8)
+        self.assertEqual(len(shown), 9)
         for name, both in shown.items():
             source = ROOT / f"bbs/screens/{name}.txt"
             self.assertTrue(source.exists(), f"{name} needs a plain version")
@@ -214,7 +222,7 @@ class Screens(unittest.TestCase):
 
     def test_ripscrip_screens(self):
         shown = {name: text for name, text in art.build().items() if name.endswith(".rip")}
-        self.assertEqual(len(shown), 8)
+        self.assertEqual(len(shown), 9)
         for name, text in shown.items():
             text.encode("cp437")
             for line in text.splitlines():

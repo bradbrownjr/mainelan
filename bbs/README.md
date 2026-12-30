@@ -98,7 +98,19 @@ These also run, and the firewall forwards them:
 | Instant messages | 18 |
 | Quote of the day | 17 |
 
-**R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Only the sysop can upload files. Internet mail and FidoNet are off.
+**R** on the Chat menu joins `#MaineLAN` on the same IRC server that outside callers use. The group chat on **J** and Hotline's chat are separate. Only the sysop can add files. Internet mail and FidoNet are off.
+
+## Files
+
+**T** on the main menu opens Files. Downloads are free, for guests too, and also work from the web page and by FTP. `FILES` in `configure.py` lists the categories. After adding one, run `configure.py --games` with the BBS stopped, then put its files in `/sbbs/data/dirs/` and the category's name in small letters. `jsexec addfiles.js CODE` lists them.
+
+`ops/bbs_files.py` keeps the BBS Software category current. Every Sunday it looks for:
+
+- the newest SyncTERM builds that [syncterm.bbsdev.net](https://syncterm.bbsdev.net/) links to, and their source
+- the newest Synchronet release, for Windows and Linux
+- the Synchronet source this BBS runs, which changes after an upgrade
+
+It checks each file before replacing the old one and tells you through ntfy. SyncTERM and Synchronet publish no checksums for most of these, so it checks that the whole archive arrived and opens. The signed Mac version does have a checksum. Run it now with `./ops/bbs_files.sh`. The backup leaves these files out, so run that after a restore too.
 
 ## Updating
 

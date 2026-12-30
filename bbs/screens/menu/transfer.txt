@@ -1,0 +1,10 @@
+@CLEAR@@BARATTR:WH4@{n}{4}{h}{w}  Files                                                  {c}Free to download  {n}
+
+{h}{y}  L{n}  @BAR:L@List the files@BAR@
+{h}{y}  E{n}  @BAR:E@Read more about a file@BAR@
+{h}{y}  D{n}  @BAR:D@Download a file@BAR@
+{h}{y}  N{n}  @BAR:N@See what's new@BAR@
+{h}{y}  F{n}  @BAR:F@Find words in the descriptions@BAR@
+{h}{y}  Q{n}  @BAR:Q@Back to the main menu@BAR@
+
+  Big files are faster from a web browser: bbs.mainelan.net, under Files.

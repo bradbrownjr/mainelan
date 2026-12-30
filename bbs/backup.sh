@@ -16,6 +16,7 @@ ssh -oBatchMode=yes "$BBS_HOST" 'sudo bash -c "
     trap \"systemctl start sbbs\" EXIT
     systemctl stop sbbs
     tar -C / -czf - --exclude=sbbs/repo/.git --exclude=sbbs/repo/src --exclude=sbbs/repo/3rdp \
+        --exclude=sbbs/data/dirs/bbs \
         sbbs etc/systemd/system/sbbs.service
 "' | age -r "$recipient" -o "$tmp/archive.age"
 age -d -i "$key" "$tmp/archive.age" | tar -tzf - > "$tmp/list"
