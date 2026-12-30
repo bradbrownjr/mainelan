@@ -45,6 +45,31 @@ class PublishMenuTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 call("", "New", "https://new.example/", "Notes")
 
+    def test_bbs_menu_picks_from_the_lists(self):
+        shown = {"uploads": "old radio.zip  68467 bytes  from Pat  2026-12-30\n    from 5 bytes  from here\n    | x\n",
+                 "members": "Pat of  Maine              joined 2026-12-30  last on never  calls 1    posts 0\n",
+                 "posts": "retro       12  2026-12-30  Pat                  Hello\n",
+                 "blocked": "192.0.2.10\tt=2026-12-30\n2001:db8::1\nface to face\n"}
+
+        def ask(call, *answers):
+            """Answer the prompts, and give back what was sent to sysop.sh."""
+            sent = []
+            with patch("builtins.print"), patch("builtins.input", side_effect=answers), \
+                    patch.object(publish.subprocess, "run", lambda command, **_: publish.subprocess.CompletedProcess(command, 0, shown[command[1]], "")), \
+                    patch.object(publish, "run", lambda *command: sent.append(command[1:])):
+                call()
+            return sent
+
+        listed = ("uploads",)
+        self.assertEqual(ask(publish.shared_files, "1", "2", "y", ""), [listed, ("approve", "old radio.zip"), listed])
+        self.assertEqual(ask(publish.shared_files, "1", "3", "", ""), [listed, listed])
+        self.assertEqual(ask(publish.delete_member, "1", "y", "y"), [("delete-member", "Pat of  Maine", "--posts")])
+        self.assertEqual(ask(publish.delete_member, "1", "n", "n"), [])
+        self.assertEqual(ask(publish.delete_post, "1", "y"), [("delete-post", "retro", "12")])
+        self.assertEqual(ask(publish.unblock, "2"), [("unblock", "2001:db8::1")])
+        self.assertEqual(ask(publish.unblock, "3"), [])
+        self.assertEqual(ask(publish.sign_ups, "2"), [("signups", "off")])
+
     def test_computer_backup_restores_only_missing_files(self):
         with tempfile.TemporaryDirectory() as td, patch("builtins.print"):
             old, new = Path(td) / "old", Path(td) / "new"

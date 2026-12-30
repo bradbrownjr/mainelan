@@ -1,6 +1,6 @@
 # Looking after the BBS
 
-Run these from the MaineLAN checkout on the development machine. Callers can stay on the BBS.
+**Look after the BBS** in the `./publish.py` menu does everything on this page except backups, and lets you pick from lists. The commands below do the same from the MaineLAN checkout on the development machine. Callers can stay on the BBS.
 
 ## Hear about it
 

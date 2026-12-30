@@ -56,7 +56,7 @@ var jobs = {
 	members: function () {
 		var rows = [];
 		each_member(function (u) {
-			rows.unshift(format("%-26s joined %s  last on %s  calls %-4u posts %u", u.alias,
+			rows.unshift(format("%-26s joined %s  last on %s  calls %-4u posts %u", safe(u.alias),
 				day(u.stats.firston_date), day(u.stats.laston_date), u.stats.total_logons, u.stats.total_posts));
 		});
 		rows.forEach(function (row) { print(row); });
@@ -64,7 +64,7 @@ var jobs = {
 	posts: function () {
 		var rows = [];
 		each_post({}, function (h, base, board) {
-			rows.push([h.when_imported_time, format("%-9s %4u  %s  %-20.20s %s", board, h.number, day(h.when_imported_time), h.from, h.subject)]);
+			rows.push([h.when_imported_time, format("%-9s %4u  %s  %-20.20s %s", board, h.number, day(h.when_imported_time), safe(h.from), safe(h.subject))]);
 		});
 		rows.sort(function (a, b) { return b[0] - a[0]; });
 		rows.slice(0, 30).forEach(function (row) { print(row[1]); });

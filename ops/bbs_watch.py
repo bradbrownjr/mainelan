@@ -62,10 +62,10 @@ def decide(state, wrong, news):
         parts = [f"{n} new {word}{'' if n == 1 else 's'}" for n, word in
                  ((news["members"], "member"), (news["posts"], "post")) if n]
         if parts and "member" in state:
-            out.append(("BBS activity", " and ".join(parts) + ". See bbs/sysop.sh.", "normal"))
+            out.append(("BBS activity", " and ".join(parts) + ". See Look after the BBS in the mainelan menu.", "normal"))
         if (waiting := news.get("waiting", 0)) and news["shared"] > state.get("shared", 0):
             out.append(("Files to look at", f"{waiting} shared file{' is' if waiting == 1 else 's are'} waiting for your OK. "
-                        "See bbs/sysop.sh uploads.", "normal"))
+                        "See Look after the BBS in the mainelan menu.", "normal"))
             state["shared"] = news["shared"]
         state.update(member=news["member"], boards=news["boards"])
     return out

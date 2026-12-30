@@ -42,6 +42,7 @@ The NomadNet BBS on Reticulum is a different system: use `rns-apps`. For the web
 | Install or update a door | `bbs/doors.sh install NAME` |
 | Members and posts | `bbs/sysop.sh members`, `bbs/sysop.sh posts` |
 | Remove a post or member | `bbs/sysop.sh delete-post BOARD NUMBER`, `bbs/sysop.sh delete-member "NAME" [--posts]` |
+| Files members share | `bbs/sysop.sh uploads`, `fetch NAME`, `approve NAME`, `reject NAME` |
 | Sign-ups, blocked addresses | `bbs/sysop.sh signups on\|off`, `bbs/sysop.sh blocked`, `bbs/sysop.sh unblock ADDRESS` |
 | Send changed screens, pages or web files | `bbs/update.sh` |
 | Back up | `bbs/backup.sh` |

@@ -274,6 +274,91 @@ def bbs_settings():
         raise Stop("SCFG didn't open or closed early. Check that the BBS's VM is running.")
 
 
+def sysop(*arguments):
+    """Run a job from bbs/sysop.sh. It says what it did or what went wrong."""
+    print()
+    return run("bbs/sysop.sh", *arguments)
+
+
+def sysop_rows(job, pattern):
+    """A list from bbs/sysop.sh, as (line, what the pattern finds in it). Lines without a match belong to the one above."""
+    result = subprocess.run(["bbs/sysop.sh", job], cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise Stop((result.stdout + result.stderr).strip() or "The BBS didn't answer.")
+    return [(line, found) for line in result.stdout.splitlines() if (found := re.match(pattern, line))]
+
+
+def shared_files():
+    """Look at the files members have shared, one at a time."""
+    while True:
+        rows = sysop_rows("uploads", r"(\S.*?)  \d+ bytes  from ")
+        if not rows:
+            print("\nNo shared files are waiting.")
+            return
+        sysop("uploads")
+        picked = choose("Which file?", [line for line, _ in rows])
+        if picked is None:
+            return
+        name = rows[picked][1][1]
+        action = choose(name, ["Copy it here to look at", "Approve it, so everyone can take it", "Reject and delete it"])
+        if action == 0:
+            folder = Path.home() / "Downloads"
+            sysop("fetch", name, str(folder if folder.is_dir() else Path.home()))
+        elif action == 1 and confirm(f"Put {name} in From Members?"):
+            sysop("approve", name)
+        elif action == 2 and confirm(f"Delete {name} for good? The member isn't told."):
+            sysop("reject", name)
+
+
+def delete_member():
+    rows = sysop_rows("members", r"(\S.*?) +joined ")
+    picked = choose("Delete which member?", [line for line, _ in rows])
+    if picked is None:
+        return
+    name = rows[picked][1][1]
+    posts = confirm(f"Also delete everything {name} posted, and the private mail they sent?")
+    if confirm(f"Delete {name}{', with their posts and mail' if posts else ''}? Only a backup can bring this back."):
+        sysop("delete-member", name, *(["--posts"] if posts else []))
+
+
+def delete_post():
+    rows = sysop_rows("posts", r"(\S+) +(\d+)  ")
+    if not rows:
+        print("\nThere are no posts.")
+        return
+    picked = choose("Delete which post? These are the last 30.", [line for line, _ in rows])
+    if picked is not None and confirm("Delete this post? Only a backup can bring it back."):
+        sysop("delete-post", *rows[picked][1].groups())
+
+
+def sign_ups():
+    picked = choose("New sign-ups", ["Let new people join", "Stop new people joining"])
+    if picked is not None:
+        sysop("signups", ("on", "off")[picked])
+
+
+def unblock():
+    rows = sysop_rows("blocked", r"([0-9a-fA-F.:]*[.:][0-9a-fA-F.:]*)(?:\s|$)")
+    if not rows:
+        print("\nNobody is blocked.")
+        return
+    picked = choose("Unblock which address?", [line.expandtabs(4) for line, _ in rows])
+    if picked is not None:
+        sysop("unblock", rows[picked][1][1])
+
+
+BBS_MENU = [("Look at files members have shared", shared_files), ("See the members", lambda: sysop("members")),
+            ("See the last 30 posts", lambda: sysop("posts")), ("Delete a post", delete_post),
+            ("Delete a member", delete_member), ("Turn new sign-ups on or off", sign_ups),
+            ("Unblock an address", unblock), ("Change BBS settings", bbs_settings)]
+
+
+def look_after_bbs():
+    if not settings().get("BBS_HOST"):
+        raise Stop(f"Set BBS_HOST in {CONFIG}")
+    menu("Look after the BBS", BBS_MENU)
+
+
 def show_key():
     path = CONFIG.with_name("recovery.agekey")
     if not path.exists():
@@ -313,16 +398,16 @@ MENU = [("Write a new story", new_story), ("Edit a page or BBS screen", edit_pag
         ("Publish the gateway's own pages", gateway), ("See what's waiting to publish", waiting),
         ("Check the live pages", verify), ("Undo the last publish", undo),
         ("Back everything up", back_up), ("Show the recovery key", show_key),
-        ("Change BBS settings", bbs_settings)]
+        ("Look after the BBS", look_after_bbs)]
 
 
-def main():
+def menu(title, items):
     while True:
-        picked = choose("MaineLAN", [name for name, _ in MENU])
+        picked = choose(title, [name for name, _ in items])
         if picked is None:
             return
         try:
-            MENU[picked][1]()
+            items[picked][1]()
         except (Stop, ValueError) as problem:
             print(f"\n{problem}")
         except subprocess.CalledProcessError as error:
@@ -332,6 +417,6 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        menu("MaineLAN", MENU)
     except (KeyboardInterrupt, EOFError):
         print()
