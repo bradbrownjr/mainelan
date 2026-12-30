@@ -1,6 +1,6 @@
 ## December 30, 2026
 
-- Pictures now appear after login on some holidays, starting with New Year's Eve.
+- On holidays and Maine's commemorative days, a picture and a few words about the day now appear after login. They start with New Year's Eve.
 
 ## December 29, 2026
 

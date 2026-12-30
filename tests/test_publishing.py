@@ -27,6 +27,10 @@ class PublishingTests(unittest.TestCase):
             eep.build(base / "eepsite")
             gateway = json.loads((base / "gopher.json").read_text())["gateway"]
             self.assertNotIn("art", gateway)  # So the gateway shows its own map of Maine.
+            today = gateway["holidays"]
+            self.assertEqual(today["calendar"]["2027-3-15"], ["statehood"])
+            self.assertEqual(today["days"]["statehood"][0], "Statehood Day")
+            self.assertFalse({n for names in today["calendar"].values() for n in names} - set(today["days"]))
             maine, banner_art, lakehouse = ((gem.ROOT / f"identity/{name}.txt").read_text().rstrip()
                                             for name in ("maine", "banner", "lakehouse"))
             menu = [line.split("\t")[0][1:] for line in (base / "gopher/gophermap").read_text().splitlines()]

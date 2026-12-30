@@ -14,7 +14,7 @@ def bundle(revision, output):
         root.mkdir()
         with (root / "input.tar").open("wb") as stream:
             subprocess.run(["git", "archive", revision, "website", "identity", "publications.py",
-                            "eepsite", "gopher", "gemini"], stdout=stream, check=True)
+                            "eepsite", "gopher", "gemini", "bbs/holidays.py", "bbs/holidays.toml"], stdout=stream, check=True)
         subprocess.run(["tar", "-xf", "input.tar"], cwd=root, check=True)
         files = {}
         for edition in ("eepsite", "gemini", "gopher"):

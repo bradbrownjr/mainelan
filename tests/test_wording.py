@@ -24,11 +24,13 @@ class WordingTests(unittest.TestCase):
             eep.build(base / "eepsite")
             gem.build(base / "gemini")
             gopher.build(base / "gopher")
-            files = [ROOT / "README.md", ROOT / "bbs/whatsnew.md", *(ROOT / "website/content").rglob("*.md"),
+            files = [ROOT / "README.md", ROOT / "bbs/whatsnew.md", ROOT / "bbs/holidays.toml", *(ROOT / "website/content").rglob("*.md"),
                      *(ROOT / "website/layouts").rglob("*.html"),
                      *(p for p in base.rglob("*") if p.suffix in (".html", ".gmi", ".txt", ".json"))]
             for path in files:
                 text = path.read_text(encoding="utf-8")
+                if path.suffix == ".toml":  # Leave out the photos' file names.
+                    text = re.sub(r"(?m)^source = .*", "", text)
                 for pattern in (NEVER_WORDS, EMAIL):
                     found = pattern.search(text)
                     self.assertIsNone(found, f"{path}: {found and found.group(0)}")

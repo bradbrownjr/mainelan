@@ -1,0 +1,1029 @@
+# The days that get a screen after login. holidays.py explains the rules in "when".
+# quote is word for word from the Wikipedia article named, with [...] where words are left out.
+# source is the file on commons.wikimedia.org that the picture in art/holidays was made from.
+
+[mlk]
+title = "Martin Luther King Jr. Day"
+when = "3rd mon jan"
+brief = "Honors the civil rights leader."
+article = "Martin Luther King Jr. Day"
+quote = "Martin Luther King Jr. Day (officially Birthday of Martin Luther King, Jr., and often referred to shorthand as MLK Day) is a federal holiday in the United States observed on the third Monday of January each year."
+artist = "Yoichi Okamoto"
+license = "public domain"
+source = "Martin Luther King, Jr. and Lyndon Johnson (cropped).jpg"
+
+[presidents]
+title = "Presidents' Day"
+when = "3rd mon feb"
+brief = "Honors George Washington and the presidents since."
+article = "Presidents' Day"
+quote = "Presidents' Day, officially Washington's Birthday at the federal governmental level, is a holiday in the United States celebrated on the third Monday of February."
+shows = "Mount Rushmore"
+artist = "Thomas Wolf"
+license = "CC BY-SA 3.0"
+source = "Mount Rushmore detail view (100MP).jpg"
+
+[patriots]
+title = "Patriot's Day"
+when = "3rd mon apr"
+brief = "Marks the first battles of the Revolution. A holiday in Maine."
+article = "Patriots' Day"
+quote = "Patriots' Day (Patriot's Day in Maine) is an annual event, formalized as a legal holiday or a special observance day in eight U.S. states, commemorating the battles of Lexington, Concord, and Menotomy, the inaugural battles of the American Revolutionary War."
+shows = "the Lexington Minuteman"
+artist = "Henry Hudson Kitson"
+license = "public domain"
+source = "Minute Man Statue Lexington Massachusetts cropped.jpg"
+
+[memorial]
+title = "Memorial Day"
+when = "last mon may"
+brief = "Remembers those who died in military service."
+article = "Memorial Day"
+quote = "Memorial Day is a federal holiday in the United States for mourning the U.S. military personnel who died while serving in the U.S. Armed Forces. It is observed on the last Monday of May."
+artist = "Philip Stevens"
+license = "public domain"
+source = "Royal British Legion's Paper Poppy - white background.jpg"
+
+[juneteenth]
+title = "Juneteenth"
+when = "jun 19"
+brief = "Marks the end of slavery in the United States."
+article = "Juneteenth"
+quote = "Juneteenth, officially Juneteenth National Independence Day, is a federal holiday in the United States. It is celebrated annually on June 19 to commemorate the end of slavery in the United States."
+artist = "2C2KPhotography"
+license = "CC BY 4.0"
+source = "Galveston Juneteenth Parade and Celebration 6-19-25 - 103.jpg"
+
+[july4]
+title = "Independence Day"
+when = "jul 4"
+brief = "Marks the Declaration of Independence in 1776."
+article = "Independence Day (United States)"
+quote = "Independence Day, known colloquially as the Fourth of July, is a federal holiday in the United States which commemorates the adoption of the Declaration of Independence on July 4, 1776, establishing the United States of America."
+artist = "AskALotl"
+license = "CC0"
+source = "Front view of Statue of Liberty (cropped).jpg"
+
+[labor]
+title = "Labor Day"
+when = "1st mon sep"
+brief = "Honors American workers."
+article = "Labour Day"
+quote = "In 1882, Matthew Maguire, a machinist, first proposed a Labor Day holiday on the first Monday of September while serving as secretary of the Central Labor Union (CLU) of New York."
+artist = "CEphoto, Uwe Aranas"
+license = "CC BY-SA 3.0"
+source = "Cologne Germany Industrial-work-with-Personal-Protective-Equipment-04.jpg"
+
+[indigenous]
+title = "Indigenous Peoples' Day"
+when = "2nd mon oct"
+brief = "Honors the first peoples of this land, including the Wabanaki."
+article = "Indigenous Peoples' Day (United States)"
+quote = "Indigenous Peoples' Day is an official city and state holiday in various localities in the United States that celebrates and honors Indigenous American people (Native Americans) and commemorates their histories and cultures. It is celebrated on the second Monday in October."
+shows = "Penobscot ballplayer Louis Sockalexis"
+license = "public domain"
+source = "LouisSockalexis.jpg"
+
+[veterans]
+title = "Veterans Day"
+when = "nov 11"
+brief = "Honors all who served in the armed forces."
+article = "Veterans Day"
+quote = "Veterans Day (originally known as Armistice Day) is a federal holiday in the United States observed annually on November 11, for honoring military veterans of the United States Armed Forces."
+artist = "Joe Rosenthal"
+license = "public domain"
+source = "Raising the Flag on Iwo Jima, larger - edit1.jpg"
+
+[thanksgiving]
+title = "Thanksgiving"
+when = "4th thu nov"
+brief = "A day for family, food and giving thanks."
+article = "Thanksgiving (United States)"
+quote = "Thanksgiving is a federal holiday in the United States celebrated during fall on the fourth Thursday of November (which became the uniform date country-wide in 1941). The earliest Thanksgiving can occur is November 22; the latest is November 28."
+artist = "Paul Danese"
+license = "CC BY-SA 4.0"
+source = "20260428 tom wild turkey matthaei botanical gardens PD08952.jpg"
+
+[christmas]
+title = "Christmas"
+when = "dec 25"
+brief = "Celebrates the birth of Jesus."
+article = "Christmas"
+quote = "Christmas is a religious and cultural celebration commemorating the birth of Jesus Christ, observed primarily on December 25 among billions of people around the world. A liturgical feast central to Christianity, Christmas preparation begins on the First Sunday of Advent."
+artist = "William Warby"
+license = "CC BY 2.0"
+source = "A1 Christmas Tree photo.jpg"
+
+[groundhog]
+title = "Groundhog Day"
+when = "feb 2"
+brief = "If the groundhog sees its shadow, expect more winter."
+article = "Groundhog Day"
+quote = "Groundhog Day [...] is a tradition observed regionally in the United States and Canada on February 2 of every year."
+artist = "Cephas"
+license = "CC BY-SA 3.0"
+source = "Marmota monax UL 04.jpg"
+
+[valentines]
+title = "Valentine's Day"
+when = "feb 14"
+brief = "A day for love and friendship."
+article = "Valentine's Day"
+quote = "Valentine's Day, also called Saint Valentine's Day or the Feast of Saint Valentine, is celebrated annually on February 14."
+artist = "Stan Shebs"
+license = "CC BY-SA 3.0"
+source = "Rosa rubiginosa 1.jpg"
+
+[stpatrick]
+title = "St. Patrick's Day"
+when = "mar 17"
+brief = "Honors Ireland's patron saint. Also Maine Irish Heritage Day."
+article = "Saint Patrick's Day"
+quote = "Saint Patrick's Day [...] is a religious and cultural holiday held on 17 March, the traditional death date of Saint Patrick (c. 385 – c. 461), the foremost patron saint of Ireland."
+artist = "George McFinnigan"
+license = "CC BY 3.0"
+source = "Irish clover.svg"
+
+[easter]
+title = "Easter"
+when = "easter"
+brief = "Celebrates the resurrection of Jesus."
+article = "Easter"
+quote = "Easter [...] is a Christian celebration and cultural holiday commemorating the resurrection of Jesus from the dead"
+artist = "Ikonact"
+license = "CC BY-SA 3.0"
+source = "Bg-easter-eggs.jpg"
+
+[mothers]
+title = "Mother's Day"
+when = "2nd sun may"
+brief = "A day to thank mothers."
+article = "Mother's Day (United States)"
+quote = "Mother's Day recognizes mothers, motherhood and maternal bonds in general, as well as their positive contributions to their families and society."
+artist = "Kusabana Shashinkan"
+license = "CC BY-SA 3.0"
+source = "W carnation4051.jpg"
+
+[fathers]
+title = "Father's Day"
+when = "3rd sun jun"
+brief = "A day to thank fathers."
+article = "Father's Day (United States)"
+quote = "Father's Day is an annual holiday honoring people's fathers and celebrating fatherhood, paternal bonds, and the influence of fathers in society. It was first proposed by Sonora Smart Dodd of Spokane, Washington, in 1909."
+artist = "Affärside"
+license = "CC BY-SA 4.0"
+source = "Memphis tie 1A.JPG"
+
+[halloween]
+title = "Halloween"
+when = "oct 31"
+brief = "Costumes, candy and jack-o'-lanterns."
+article = "Halloween"
+quote = "Halloween, also known as All Hallows' Eve or All Saints' Eve, is a celebration observed in many countries on 31 October, the eve of Western Christianity's feast of All Hallows' Day."
+artist = "Man vyi"
+license = "public domain"
+source = "Balle-à-leunettes 10.jpg"
+
+[hanukkah]
+title = "Hanukkah begins tonight"
+when = [2026-12-04, 2027-12-24, 2028-12-12, 2029-12-01, 2030-12-20, 2031-12-09]
+brief = "The eight-day Jewish festival of lights begins at sundown."
+article = "Hanukkah"
+quote = "It commemorates the rededication of the Jerusalem Temple and its altar by the Maccabees in 164 BCE, during their revolt against the Seleucid Empire."
+artist = "The Jewish Museum New York"
+license = "CC BY-SA 3.0"
+source = "Hanukkah Lamp - Lemberg F 5119.jpg"
+
+[statehood]
+title = "Statehood Day"
+when = "mar 15"
+brief = "Maine became a state on this day in 1820."
+article = "Maine"
+quote = "On March 15, 1820, under the Missouri Compromise, Maine was admitted to the Union as the 23rd state."
+shows = "the state flag"
+artist = "Enzwell"
+license = "CC BY-SA 4.0"
+source = "Flag of the State of Maine.svg"
+
+[maple]
+title = "Maine Maple Sunday"
+when = "4th sun mar"
+brief = "Sugarhouses around the state open their doors."
+article = "Maple syrup"
+quote = "Maple syrup is a sweet syrup made from the sap of maple trees. In cold climates these trees store starch in their trunks and roots before winter; the starch is then converted to sugar that rises in the sap in late winter and early spring."
+artist = "Jared C. Benedict"
+license = "CC BY-SA 3.0"
+source = "Sugar house.jpg"
+
+[stjean]
+title = "Saint-Jean-Baptiste Day"
+when = "jun 24"
+brief = "Honors the Franco-Americans who helped build Maine."
+article = "Saint-Jean-Baptiste Day"
+quote = "Saint-Jean-Baptiste Day [...] also known in English as St John the Baptist Day, is a holiday celebrated on June 24 in the Canadian province of Quebec."
+shows = "the flag of Quebec"
+artist = "René Chaloult"
+license = "public domain"
+source = "Flag of Quebec.svg"
+
+[rbhall]
+title = "R. B. Hall Day"
+when = "last sat jun"
+brief = "Honors Maine's march composer."
+article = "Robert Browne Hall"
+quote = "A principal American composer of marching music, he was born in Bowdoinham, Maine and seldom left his native state during his lifetime, dying in Portland."
+shows = "a cornet"
+artist = "Yamaha Corporation"
+license = "CC BY-SA 4.0"
+source = "Yamaha Cornet YCR-6330II crop.png"
+
+[greenwood]
+title = "Chester Greenwood Day"
+when = "dec 21"
+brief = "Honors the Farmington man who invented earmuffs."
+article = "Chester Greenwood"
+quote = "Chester Greenwood (December 4, 1858 – July 5, 1937) was an American engineer and inventor, known for inventing the earmuffs in 1873. He reportedly came up with the idea while ice skating and asked his grandmother to sew tufts of fur between loops of wire."
+artist = "Trevor McBride"
+license = "public domain"
+source = "494th Fighter Squadron homecoming 151008-F-ER377-203.jpg"
+
+[firstbbs]
+title = "The first BBS"
+when = "feb 16"
+brief = "The first bulletin board system went online in 1978."
+article = "CBBS"
+quote = "In January 1978, Chicago was hit by the Great Blizzard of 1978, which dumped record amounts of snow throughout the Midwest."
+shows = "an acoustic modem"
+artist = "G. Edward Johnson"
+license = "public domain"
+source = "Acoustic coupler 20041015 175456 1.jpg"
+
+[hamradio]
+title = "World Amateur Radio Day"
+when = "apr 18"
+brief = "Marks the founding of the International Amateur Radio Union."
+article = "International Amateur Radio Union"
+quote = "A constitution for the IARU was adopted on April 17, and the formation of the International Amateur Radio Union was ratified on April 18, 1925."
+artist = "Emil Neuerer, DJ4PI"
+license = "CC BY-SA 3.0"
+source = "Amateurfunkstation.jpg"
+
+[anniversary]
+title = "MaineLAN BBS anniversary"
+when = "dec 24"
+brief = "@JS:age@ old today. This BBS opened on Christmas Eve, 2026."
+article = "Bulletin board system"
+quote = "A bulletin board system (BBS), also called a computer bulletin board service (CBBS), is a computer server running software that allows users to connect to the system using a terminal or a terminal emulator."
+since = 2027
+shows = "a DEC VT100 terminal"
+artist = "Jason Scott"
+license = "CC BY 2.0"
+source = "DEC VT100 terminal.jpg"
+
+[king]
+title = "Governor William King Day"
+when = "mar 16"
+brief = "Honors Maine's first governor."
+article = "William King (Maine governor)"
+quote = "William King (February 9, 1768 – June 17, 1852) was an American merchant, shipbuilder, army officer, and statesman from Bath, Maine. A proponent of statehood for Maine, he became its first governor when it separated from Massachusetts in 1820."
+artist = "Gilbert Stuart"
+license = "public domain"
+source = "Portrait of William King, First Governor of Maine 1820-1821.jpg"
+
+[muskie]
+title = "Edmund S. Muskie Day"
+when = "mar 28"
+brief = "Honors the governor, senator and Secretary of State from Rumford."
+article = "Edmund Muskie"
+quote = "He promoted the 1960s environmental movement which led to the passage of the Clean Air Act of 1970 and the Clean Water Act of 1972."
+artist = "Louis Fabian Bachrach, Jr"
+license = "public domain"
+source = "EdmundMuskie-GovMaine (cropped).jpg"
+
+[samantha]
+title = "Samantha Smith Day"
+when = "1st mon jun"
+brief = "Honors the Manchester girl who wrote to Moscow for peace."
+article = "Samantha Smith"
+quote = "In 1982, Smith wrote a letter to the newly appointed General Secretary of the Communist Party of the Soviet Union, Yuri Andropov, and received a personal reply with an invitation to visit the Soviet Union, which she accepted."
+artist = "Yuryi Abramochkin"
+license = "CC BY-SA 3.0"
+source = "U.S. girl Samantha Smith in Artek cropped.jpg"
+
+[jwjohnson]
+title = "James Weldon Johnson Day"
+when = "jun 17"
+brief = "Honors the writer and civil rights leader. He died in Wiscasset."
+article = "James Weldon Johnson"
+quote = "He wrote the lyrics for \"Lift Every Voice and Sing\", which later became known as the Black National Anthem, the music being written by his younger brother, composer J. Rosamond Johnson."
+artist = "Library of Congress"
+license = "public domain"
+source = "(Portrait of James Weldon Johnson) (LOC) - Flickr - The Library of Congress.jpg"
+
+[wyeth]
+title = "Wyeth Day"
+when = "jul 12"
+brief = "Honors Andrew Wyeth and his family of painters."
+article = "Andrew Wyeth"
+quote = "In his art, Wyeth's favorite subjects were the land and people around him, both in his hometown of Chadds Ford, Pennsylvania, and at his summer home in Cushing, Maine."
+license = "public domain"
+source = "Andrew Wyeth.jpg"
+
+[knox]
+title = "Major-General Henry Knox Day"
+when = "jul 25"
+brief = "Honors the Revolutionary War general who settled in Thomaston."
+article = "Henry Knox"
+quote = "Knox, born in Boston, became a senior general of the Continental Army during the Revolutionary War, serving as chief of artillery in all of George Washington's campaigns."
+artist = "Charles Peale Polk"
+license = "public domain"
+source = "Charles Peale Polk - Henry Knox - NPG.73.11 - National Portrait Gallery.jpg"
+
+[mcgilvery]
+title = "Colonel Freeman McGilvery Day"
+when = "1st sat sep"
+brief = "Honors a Maine artillery officer at Gettysburg."
+article = "Freeman McGilvery"
+quote = "He gained fame at the Battle of Gettysburg for taking the initiative to piece together a line of guns that greatly contributed to the Union victory."
+artist = "Mathew Brady"
+license = "public domain"
+source = "Captain Freeman Mcgilvery (cropped).jpg"
+
+[mcsmith]
+title = "Margaret Chase Smith Day"
+when = "dec 14"
+brief = "Honors Maine's senator from Skowhegan."
+article = "Margaret Chase Smith"
+quote = "She was the first woman to serve in both houses of the United States Congress. A Republican, she was among the first to criticize the tactics of Joseph McCarthy in her 1950 speech \"Declaration of Conscience\"."
+artist = "U.S. Senate Historical Office"
+license = "public domain"
+source = "Margaret Chase Smith.jpg"
+
+[alewife]
+title = "Maine Alewife Day"
+when = "before 2 last mon may"
+brief = "Celebrates the fish that run up Maine's rivers each spring."
+article = "Alewife (fish)"
+quote = "They are the preferred bait for the spring lobster fishery in Maine, and are eaten by humans, usually smoked."
+artist = "Uwe Kils"
+license = "CC BY-SA 3.0"
+source = "Alosa pseudoharengus.jpg"
+
+[merchantmarine]
+title = "Maine Merchant Marine Day"
+when = "may 22"
+brief = "Honors the mariners who carried supplies in wartime."
+article = "United States Merchant Marine"
+quote = "The United States Merchant Marine refers collectively to U.S.-flagged commercial vessels, both privately and federally owned, and the civilian mariners who crew them."
+shows = "SS Jeremiah O'Brien, built in South Portland"
+artist = "Didier Duforest"
+license = "CC BY-SA 4.0"
+source = "Jeremiah O.Brien 2022-c.jpg"
+
+[sailors]
+title = "Sailors' Memorial Day"
+when = "2nd sun jun"
+brief = "Honors Mainers lost at sea."
+article = "Gloucester Fisherman's Memorial"
+quote = "Gloucester Fisherman's Memorial (also known as: Man at the Wheel or Fishermen's Memorial Cenotaph) is a historic memorial cenotaph sculpture on South Stacy Boulevard, near entrance of Stacy Esplanade in Gloucester, Massachusetts, erected in 1925."
+artist = "BakedintheHole"
+license = "CC BY 4.0"
+source = "GloucFishMem.jpg"
+
+[lighthouse]
+title = "Maine Lighthouse Week"
+when = "week 3 jun"
+brief = "Honors the lighthouses in Maine's history."
+article = "Portland Head Light"
+quote = "Completed in 1791, it was the first lighthouse built by the U.S. government and is the oldest lighthouse in Maine."
+artist = "Chuck Homler"
+license = "CC BY-SA 4.0"
+source = "Portland Head Light - Cape Elizabeth - Maine - USA.jpg"
+
+[fishing]
+title = "Commercial Fishing Remembrance Day"
+when = "jul 21"
+brief = "Remembers those who died fishing, lobstering or clamming."
+article = "Lobster fishing"
+quote = "Lobster fishing is considered a hazardous occupation by NIOSH. Lobster fishermen who become entangled in their trap line are at risk of drowning if they are pulled overboard."
+artist = "NOAA"
+license = "public domain"
+source = "Nur01521 - Flickr - NOAA Photo Library.jpg"
+
+[landowner]
+title = "Landowner Recognition Day"
+when = "3rd sat sep"
+brief = "Thanks landowners who let others use their land."
+article = "North Maine Woods"
+quote = "The thinly populated region is overseen by a combination of private individual and private industrial owners and state government agencies, and is divided into 155 unincorporated townships within the NMW management area."
+artist = "Paxson Woelber"
+license = "CC BY-SA 4.0"
+source = "Hiking to the Ice Lakes. San Juan National Forest, Colorado.jpg"
+
+[darksky]
+title = "Dark Sky Week"
+when = "week 2 may, week 2 sep"
+brief = "Celebrates Maine's dark night skies."
+article = "Light pollution"
+quote = "Lights on tall structures can disorient migrating birds."
+shows = "the northern lights"
+artist = "U.S. Air Force"
+license = "public domain"
+source = "Aurora borealis over Eielson Air Force Base, Alaska.jpg"
+
+[arbor]
+title = "Arbor Week"
+when = "week 3 may"
+brief = "A week for planting trees."
+article = "Arbor Day"
+quote = "Arbor Day was founded in 1872 by J. Sterling Morton in Nebraska City, Nebraska."
+shows = "eastern white pine, the state tree"
+artist = "US Fish & Wildlife Service"
+license = "public domain"
+source = "Pinus strobus trees.jpg"
+
+[garden]
+title = "Garden Week"
+when = "week 1 jun"
+brief = "A week for gardens, just as Maine's lupines bloom."
+article = "Garden"
+quote = "A garden is a planned space, usually outdoors, set aside for the cultivation, display, and enjoyment of plants and other forms of nature."
+artist = "Cheongweei Gan"
+license = "CC BY 4.0"
+source = "Lupinus polyphyllus 526960203.jpg"
+
+[cleanwater]
+title = "Maine Clean Water Week"
+when = "week 1 jun"
+brief = "A week for clean lakes, rivers and coast."
+article = "Androscoggin River"
+quote = "The Androscoggin was once heavily polluted by a variety of textile mills, paper mills, and other industries located along its banks, and helped inspire the Clean Water Act."
+shows = "a loon"
+artist = "John Picken"
+license = "CC BY 2.0"
+source = "Gavia immer -Minocqua, Wisconsin, USA -swimming-8.jpg"
+
+[litter]
+title = "Community Litter Cleanup Day"
+when = "1st sat may"
+brief = "A day to pick up along Maine's roads."
+article = "Litter"
+quote = "Litter consists of waste products that have been discarded at an unsuitable location."
+artist = "Hyeonyoung Lee 21"
+license = "CC BY-SA 4.0"
+source = "Waste container in Japan.jpg"
+
+[fieldstream]
+title = "Youth Field and Stream Day"
+when = "2nd sat sep"
+brief = "Gets young people outdoors."
+article = "Outdoor recreation"
+quote = "Outdoor recreation or outdoor activity refers to recreation done outside, most commonly in natural settings."
+artist = "Motorrad-67"
+license = "free use"
+source = "Morris-canoe-600.jpg"
+
+[nativeheritage]
+title = "Native American Heritage and Culture Day"
+when = "mar 20"
+brief = "Honors the culture and history of Maine's tribes."
+article = "Wabanaki Confederacy"
+quote = "The Wabanaki Confederacy [...] is a North American First Nations and Native American confederation of five principal Eastern Algonquian nations: the Abenaki, Mi'kmaq, Wolastoqiyik, Passamaquoddy (Peskotomuhkati), and Penobscot."
+shows = "birch bark"
+artist = "Sheila Sund"
+license = "CC BY 2.0"
+source = "Peeling birch.jpg"
+
+[nativevets]
+title = "Native American Veterans Day"
+when = "jun 21"
+brief = "Honors Native Americans who served in the armed forces."
+article = "Charles Norman Shay"
+quote = "Along with a Bronze Star and Silver Star, Shay was also awarded the Legion d'Honneur, making him the first Native American in Maine with the distinction of French chevalier."
+shows = "Charles Norman Shay, Penobscot D-Day medic"
+artist = "Cpl. Kevin Payne"
+license = "public domain"
+source = "Charles Shay (2018) (cropped).jpg"
+
+[culture]
+title = "Maine Cultural Heritage Week"
+when = "week of mar 15"
+brief = "Celebrates Maine's arts, crafts and traditions."
+article = "Winslow Homer"
+quote = "In 1883, Homer moved to Prouts Neck, Maine (in Scarborough), and lived at his family's estate in the remodeled carriage house seventy-five feet from the ocean."
+shows = "Breezing Up, by Winslow Homer"
+artist = "Winslow Homer"
+license = "public domain"
+source = "Winslow Homer - Breezing Up (A Fair Wind) - Google Art Project.jpg"
+
+[poetry]
+title = "Poetry Day"
+when = "oct 15"
+brief = "Celebrates Maine's poets."
+article = "Henry Wadsworth Longfellow"
+quote = "Longfellow was born on February 27, 1807, to Stephen Longfellow and Zilpah (Wadsworth) Longfellow in Portland, Maine, then a district of Massachusetts."
+artist = "Julia Margaret Cameron"
+license = "public domain"
+source = "Henry Wadsworth Longfellow, photographed by Julia Margaret Cameron in 1868.jpg"
+
+[formerpow]
+title = "Former Prisoner of War Recognition Day"
+when = "apr 9"
+brief = "Honors Americans held prisoner in wartime."
+article = "Prisoner of war"
+quote = "A prisoner of war (POW) is a person held captive by a belligerent power during or immediately after an armed conflict."
+shows = "the Prisoner of War Medal"
+artist = "Virginia Reyes"
+license = "public domain"
+source = "POWM.jpg"
+
+[vietnam]
+title = "Vietnam War Veterans Day"
+when = "mar 29"
+brief = "Honors those who served in the Vietnam War."
+article = "Vietnam Veterans Memorial"
+quote = "The Vietnam Veterans Memorial, commonly called the Vietnam Memorial, is a U.S. national memorial in Washington, D.C., honoring service members of the United States Armed Forces who served in the Vietnam War."
+shows = "a Huey helicopter"
+artist = "Airwolfhound"
+license = "CC BY-SA 2.0"
+source = "UH1 Huey - Fly Navy 2017 (26938005897).jpg"
+
+[korea]
+title = "Korean War Veteran Recognition Day"
+when = "jul 27"
+brief = "Honors those who served in the Korean War."
+article = "Korean War Veterans Memorial"
+quote = "It memorializes those who served in the Korean War (1950–1953). The national memorial was dedicated in 1995."
+artist = "Cpl. Peter McDonald"
+license = "public domain"
+source = "Chosin.jpg"
+
+[coldwar]
+title = "Cold War Victory Day"
+when = "may 1"
+brief = "Marks the end of the Cold War."
+article = "Cold War"
+quote = "The Cold War was a period of international geopolitical rivalry between the United States and the Soviet Union and their respective allies, the capitalist Western Bloc and communist Eastern Bloc."
+shows = "the Berlin Wall"
+artist = "Noir"
+license = "CC BY-SA 3.0"
+source = "Berlinermauer.jpg"
+
+[powmia]
+title = "POW/MIA Recognition Day"
+when = "3rd fri sep"
+brief = "Remembers prisoners of war and those still missing."
+article = "National POW/MIA Recognition Day"
+quote = "It honors those who were prisoners of war (POWs) and those who are still missing in action (MIA)."
+license = "public domain"
+source = "United States POW-MIA flag.svg"
+
+[destroyer]
+title = "Destroyer Escort Day"
+when = "3rd sat jun"
+brief = "Honors the Mainers who served on destroyer escorts."
+article = "Destroyer escort"
+quote = "Destroyer escort (DE) was the United States Navy mid-20th-century classification for a 20-knot (37 km/h; 23 mph) warship designed with the endurance necessary to escort mid-ocean convoys of merchant marine ships."
+shows = "USS Slater"
+artist = "Ussslater.dehm"
+license = "CC BY-SA 4.0"
+source = "USS SLATER DE-766 during WWII.jpg"
+
+[firstresponders]
+title = "First Responders Day"
+when = "sep 11"
+brief = "Honors the people who come when you call for help."
+article = "First responder"
+quote = "A first responder is a person with specialized training who is among the first to respond and provide assistance or incident resolution at the scene of an emergency."
+shows = "the Tribute in Light, New York"
+artist = "King of Hearts"
+license = "CC BY-SA 4.0"
+source = "Lower Manhattan from Jersey City September 2020 HDR panorama.jpg"
+
+[firefighters]
+title = "Firefighter's Recognition Day"
+when = "1st sat oct"
+brief = "Honors firefighters."
+article = "Firefighter"
+quote = "A firefighter [...] is a first responder trained in public safety and emergency response such as firefighting, primarily to control and extinguish fires"
+artist = "Ben Schumin"
+license = "CC BY-SA 2.5"
+source = "Downtown Charlottesville fire hydrant.jpg"
+
+[veteransweek]
+title = "Veterans' Week"
+when = "week of nov 11"
+brief = "Schools and towns honor veterans all week."
+article = "Togus, Maine"
+quote = "It was the first veterans facility developed by the United States government."
+shows = "a Purple Heart"
+artist = "USAF"
+license = "public domain"
+source = "Purple Heart Medal.png"
+
+[heroes]
+title = "Maine Week of Heroes"
+when = "week of sep 11"
+brief = "Honors Mainers who risk their lives for others."
+article = "Joshua Chamberlain"
+quote = "He is best known for his gallantry at the Battle of Gettysburg, leading a bayonet charge, for which he was awarded the Medal of Honor."
+shows = "Joshua Chamberlain"
+artist = "Mathew Brady"
+license = "public domain"
+source = "Joshua Chamberlain - Brady-Handy.jpg"
+
+[vetsarts]
+title = "Veterans in the Arts and Humanities Day"
+when = "nov 1"
+brief = "Honors veterans who are artists, writers and performers."
+article = "War artist"
+quote = "A war artist is an artist either commissioned by a government or publication, or self-motivated, to document first-hand experience of war in any form of illustrative or depictive record."
+artist = "Mlaoxve"
+license = "public domain"
+source = "Oil painting palette.jpg"
+
+[equalpay]
+title = "Equal Pay Day"
+when = "1st tue apr"
+brief = "Draws attention to the pay gap between women and men."
+article = "Equal Pay Day"
+quote = "This date symbolizes how far into the year the median woman must work (in addition to their earnings last year) in order to have earned what the median man had earned the entire previous year."
+artist = "J. Howard Miller"
+license = "public domain"
+source = "We Can Do It! NARA 535413 - Restoration 2.jpg"
+
+[children]
+title = "Children's Day"
+when = "last fri sep"
+brief = "A day for children."
+article = "Children's Day"
+quote = "Children's Day is a commemorative date celebrated annually in honour of children, whose date of observance varies by country."
+artist = "Jon Sullivan"
+license = "public domain"
+source = "Kitesflying.jpg"
+
+[reunion]
+title = "Family Reunion Day"
+when = "after 2 1st sat aug"
+brief = "A day for getting the whole family together."
+article = "Family reunion"
+quote = "A family reunion is an occasion when many members of an extended family congregate. Sometimes reunions are held regularly, for example on the same date of every year. A typical family reunion will assemble for a meal, some recreation and discussion."
+artist = "Jeremy Noble"
+license = "CC BY 2.0"
+source = "Picnic basket 01.jpg"
+
+[seniors]
+title = "Maine Seniors Day"
+when = "2nd sat sep"
+brief = "Honors Maine's older residents."
+article = "Old age"
+quote = "People of old age are called old people, old-timers, the elderly, elders, senior citizens, seniors, or older adults."
+artist = "Dominik Matus"
+license = "CC BY-SA 3.0"
+source = "Moravská galerie 02 - Thonet-Mundus křeslo.jpg"
+
+[smallbusiness]
+title = "Maine Small Business Week"
+when = "week 3 may"
+brief = "A week to shop and support small businesses."
+article = "Small business"
+quote = "Small businesses are types of corporations, partnerships, or sole proprietorships which have a small number of employees or less annual revenue than a regular-sized business or corporation."
+artist = "Biser Todorov"
+license = "CC BY 4.0"
+source = "Old National Cash Register.jpg"
+
+[businesswomen]
+title = "Maine Business Women's Week"
+when = "week 3 oct"
+brief = "Honors Maine's women in business."
+article = "Women in business"
+quote = "The phrase women in business refers to female businesspeople who hold positions, particularly leadership in the fields of commerce, business, and entrepreneurship. It advocates for their increased participation in business."
+shows = "Madam C. J. Walker"
+artist = "Addison N. Scurlock"
+license = "public domain"
+source = "Madam C. J. Walker by Addison N. Scurlock.jpg"
+
+[deaf]
+title = "Deaf Culture Week"
+when = "week last sep"
+brief = "Celebrates Deaf history, language and culture."
+article = "Deaf culture"
+quote = "Deaf culture encompasses the social beliefs, behaviors, arts, traditions, history, values, and institutions of communities that are shaped by shared experiences of deafness and in which sign languages are the main means of communication."
+shows = "\"I love you\" in American Sign Language"
+artist = "Rodasmith"
+license = "CC BY-SA 4.0"
+source = "ASL ILY@Side-PalmForward.jpg"
+
+[aviation]
+title = "Aviation and Aerospace Education Week"
+when = "week 3 apr"
+brief = "A week for learning about flight and space."
+article = "Aviation"
+quote = "Aviation includes the activities surrounding mechanical flight and the aircraft industry."
+shows = "Amelia Earhart"
+artist = "Underwood & Underwood"
+license = "public domain"
+source = "Amelia Earhart standing under nose of her Lockheed Model 10-E Electra, small (cropped).jpg"
+
+[giving]
+title = "Community Giving Week"
+when = "week 3 nov"
+brief = "A week for giving and volunteering."
+article = "Volunteering"
+quote = "Volunteering is an optional and freely chosen act of an individual or group giving their time and labor, often for community service."
+artist = "Rufino"
+license = "CC BY-SA 2.0"
+source = "Hermandad - friendship.jpg"
+
+[missing]
+title = "Missing Persons Day"
+when = "may 25"
+brief = "Remembers missing people and their families."
+article = "Missing person"
+quote = "A missing person is a person who has disappeared and whose status as alive or dead cannot be confirmed as their location and condition are unknown."
+artist = "LA2"
+license = "CC BY-SA 3.0"
+source = "LA2 Skultuna kontorsljusstake.jpg"
+
+[organdonor]
+title = "Organ Donor Awareness Day"
+when = "dec 3"
+brief = "Encourages people to sign up as organ donors."
+article = "Organ donation"
+quote = "Organ donation is defined as the process when a person authorizes an organ of their own to be removed and transplanted to another person, legally"
+artist = "Sylvietr"
+license = "CC BY-SA 4.0"
+source = "Riban SIDA a.jpg"
+
+[lungcancer]
+title = "Lung Cancer Awareness Day"
+when = "nov 1"
+brief = "Raises awareness of lung cancer."
+article = "Lung cancer"
+quote = "Lung cancer is a malignant tumor that originates in the tissues of the lungs. Lung cancer is caused by genetic damage to the DNA of cells in the airways, often caused by cigarette smoking or inhaling damaging chemicals."
+artist = "Patrick J. Lynch"
+license = "CC BY 2.5"
+source = "Lungs diagram detailed.svg"
+
+[cancer]
+title = "Cancer Awareness Week"
+when = "days nov 1 7"
+brief = "Raises awareness of cancer."
+article = "Cancer"
+quote = "Cancer is a group of diseases involving uncontrolled cell growth typically resulting in tumors with the potential to invade or spread to other parts of the body."
+shows = "a daffodil"
+artist = "BerndH"
+license = "CC BY-SA 3.0"
+source = "Narcissus pseudonarcissus flower 300303.jpg"
+
+[lyme]
+title = "Lyme Disease Awareness Month"
+when = "month may"
+brief = "Check for ticks. They're out in Maine this month."
+article = "Lyme disease"
+quote = "Lyme disease, also known as Lyme borreliosis, is a tick-borne disease caused by species of Borrelia bacteria, transmitted by blood-feeding ticks in the genus Ixodes. It is the most common disease spread by ticks in the Northern Hemisphere."
+shows = "a deer tick"
+artist = "Scott Bauer"
+license = "public domain"
+source = "Adult deer tick.jpg"
+
+[psp]
+title = "Progressive Supranuclear Palsy Month"
+when = "month may"
+brief = "Raises awareness of a rare brain disease."
+article = "Progressive supranuclear palsy"
+quote = "Progressive supranuclear palsy (PSP) is a late-onset neurodegenerative disease involving the gradual deterioration and death of specific volumes of the brain, linked to 4-repeat tau pathology."
+shows = "a human brain"
+artist = "Jensflorian"
+license = "CC BY-SA 4.0"
+source = "Brain autopsy lateral view.jpg"
+
+[pancreatic]
+title = "Pancreatic Cancer Awareness Month"
+when = "month nov"
+brief = "Raises awareness of pancreatic cancer."
+article = "Pancreatic cancer"
+quote = "Pancreatic cancer is any cancer with a primary location in the pancreas, a glandular organ lying behind the stomach."
+artist = "Osnat Ravid Amir"
+license = "CC BY-SA 4.0"
+source = "PansyScan (cropped).jpg"
+
+[childhoodcancer]
+title = "Childhood Cancer Awareness Month"
+when = "month mar"
+brief = "Raises awareness of cancer in children."
+article = "Childhood cancer"
+quote = "Childhood cancer, also known as pediatric cancer, encompasses a diverse group of malignancies arising during infancy, childhood, or adolescence."
+artist = "Smithsonian Museum of Natural History"
+license = "CC BY-SA 2.0"
+source = "Teddy bear early 1900s - Smithsonian Museum of Natural History.jpg"
+
+[alcohol]
+title = "Alcohol Awareness Week"
+when = "week 1 dec"
+brief = "Raises awareness of alcohol misuse."
+article = "Alcoholism"
+quote = "Alcoholism is the continued drinking of alcohol despite the user being unable to manage the problems it causes."
+artist = "Bex Walton"
+license = "CC BY 2.0"
+source = "Latte and dark coffee.jpg"
+
+[safehomes]
+title = "Safe Homes Awareness Month"
+when = "month sep"
+brief = "A month for making homes safer."
+article = "Home safety"
+quote = "Home safety is the awareness of risks and potential dangers in and around a home that may cause bodily harm, injury, or even death to those living there."
+artist = "Tumi-1983"
+license = "CC BY-SA 3.0"
+source = "Smoke detector.JPG"
+
+[legislator]
+title = "Invite Your Maine Legislator to School Month"
+when = "month jan"
+brief = "Invites lawmakers to visit Maine classrooms."
+article = "Maine Legislature"
+quote = "It is a bicameral body composed of the lower house Maine House of Representatives and the upper house Maine Senate. The legislature convenes at the State House in Augusta, where it has met since 1832."
+shows = "the Maine State House"
+artist = "Quintin Soloviev"
+license = "CC BY 4.0"
+source = "Maine State House exterior view (cropped).jpg"
+
+[history]
+title = "American History Month"
+when = "month feb"
+brief = "A month for American history."
+article = "History of the United States"
+quote = "The history of the United States spans tens of thousands of years of Indigenous civilization; their descendants include but may not be limited to 575 federally recognized tribes."
+artist = "Mushki Brichta"
+license = "CC BY-SA 4.0"
+source = "קלף, נוצה ודיו.jpg"
+
+[remember]
+title = "A Day to Remember"
+when = "jan 6"
+brief = "Honors democracy's resilience on January 6, 2021."
+article = "January 6 United States Capitol attack"
+quote = "On January 6, 2021, the United States Capitol in Washington, D.C., was attacked by a mob of supporters of President Donald Trump."
+shows = "the United States Capitol"
+artist = "Martin Falbisoner"
+license = "CC BY-SA 3.0"
+source = "US Capitol east side.JPG"
+
+[needham]
+title = "Maine Needham Day"
+when = "last sat sep"
+brief = "Celebrates Maine's own chocolate, coconut and potato candy."
+article = "Cuisine of New England"
+quote = "Maine is the place of origin for the needham, a dessert bar made from chocolate, coconut, and potato."
+shows = "a coconut candy bar"
+artist = "Evan-Amos"
+license = "public domain"
+source = "Bounty-Split.jpg"
+
+[lunar]
+title = "Lunar New Year"
+when = [2027-02-06, 2028-01-26, 2029-02-13, 2030-02-03, 2031-01-23]
+brief = "A new year begins in China, Korea, Vietnam and beyond."
+article = "Lunar New Year"
+quote = "Lunar New Year marks the beginning of a new year according to lunar calendars or, informally but commonly, to lunisolar calendars."
+artist = "Caseman"
+license = "public domain"
+source = "Chinese draak.jpg"
+
+[ramadan]
+title = "Ramadan begins"
+when = [2027-02-08, 2028-01-28, 2029-01-16, 2030-01-05, 2030-12-26, 2031-12-16]
+brief = "The Muslim month of daytime fasting begins."
+article = "Ramadan"
+quote = "Ramadan is the ninth month of the Islamic calendar. It is observed by Muslims worldwide as a month of fasting (sawm), communal prayer (salah), reflection, study of the Quran, charity, and strengthening community ties."
+artist = "Vladikuzasnij"
+license = "CC BY-SA 4.0"
+source = "Islam symbol.svg"
+
+[ashwednesday]
+title = "Ash Wednesday"
+when = "easter -46"
+brief = "Lent begins."
+article = "Ash Wednesday"
+quote = "Ash Wednesday is a holy day of prayer and fasting in many Western Christian denominations. It is preceded by Shrove Tuesday and marks the first day of Lent: the seven weeks of prayer, fasting, and almsgiving before the arrival of Easter."
+artist = "Oxh973"
+license = "public domain"
+source = "Crossofashes.jpg"
+
+[fitr]
+title = "Eid al-Fitr"
+when = [2027-03-09, 2028-02-26, 2029-02-14, 2030-02-04, 2031-01-24]
+brief = "Muslims celebrate the end of Ramadan's fast."
+article = "Eid al-Fitr"
+quote = "Eid al-Fitr is celebrated by Muslims worldwide because it marks the end of the month-long dawn-to-dusk fasting (sawm) of Ramadan."
+shows = "the Blue Mosque, Istanbul"
+artist = "Pedro Szekely"
+license = "CC BY-SA 2.0"
+source = "Istanbul (34223582516) (cropped).jpg"
+
+[goodfriday]
+title = "Good Friday"
+when = "easter -2"
+brief = "Remembers the crucifixion of Jesus."
+article = "Good Friday"
+quote = "Good Friday [...] is a solemn Christian holy day commemorating the crucifixion of Jesus and his death at Calvary (Golgotha)"
+artist = "Jim Evans"
+license = "CC BY-SA 4.0"
+source = "Sagemont Church Cross -- Houston.jpg"
+
+[passover]
+title = "Passover begins tonight"
+when = [2027-04-21, 2028-04-10, 2029-03-30, 2030-04-17, 2031-04-07]
+brief = "The Jewish festival of freedom begins at sundown."
+article = "Passover"
+quote = "It celebrates the Exodus of the Israelites from slavery in Egypt."
+shows = "a Seder plate"
+artist = "RCB"
+license = "CC BY 2.0"
+source = "Gastronomie juive en Égypte (cropped).jpg"
+
+[orthodox]
+title = "Orthodox Easter"
+when = "orthodox"
+brief = "Easter by the older church calendar."
+article = "Easter"
+quote = "Eastern Orthodox Christians use the same rule but base their 21 March according to the Julian calendar."
+shows = "Saint Basil's Cathedral, Moscow"
+artist = "Tsy1980"
+license = "CC BY-SA 4.0"
+source = "Saint Basil's Cathedral in Moscow.jpg"
+
+[adha]
+title = "Eid al-Adha"
+when = [2027-05-16, 2028-05-05, 2029-04-24, 2030-04-13, 2031-04-02]
+brief = "The Muslim feast of sacrifice."
+article = "Eid al-Adha"
+quote = "In Islamic tradition, it honours the willingness of Abraham to sacrifice his son as an act of obedience to God's command."
+shows = "the Kaaba, Mecca"
+artist = "Richard Mortel"
+license = "CC BY 2.0"
+source = "The Ka'ba, Great Mosque of Mecca, Saudi Arabia (4).jpg"
+
+[vesak]
+title = "Vesak"
+when = [2027-05-20, 2028-05-08, 2029-05-27]
+brief = "Honors the life of the Buddha."
+article = "Vesak"
+quote = "It commemorates the birth, enlightenment, and death of the Buddha, which are all said to have happened on the same date."
+artist = "Phra Maha Thewaprapat"
+license = "CC BY-SA 3.0"
+source = "Buddha in Sarnath Museum (Dhammajak Mutra).jpg"
+
+[rosh]
+title = "Rosh Hashanah"
+when = [2027-10-02, 2028-09-21, 2029-09-10, 2030-09-28, 2031-09-18]
+brief = "The Jewish New Year."
+article = "Rosh Hashanah"
+quote = "The best-known ritual of Rosh Hashanah is the blowing of the shofar, a musical instrument made from an animal horn."
+shows = "a shofar"
+artist = "Zachi Evenor"
+license = "CC BY 2.0"
+source = "Shofar-16-Zachi-Evenor.jpg"
+
+[kippur]
+title = "Yom Kippur"
+when = [2027-10-11, 2028-09-30, 2029-09-19, 2030-10-07, 2031-09-27]
+brief = "The Jewish day of atonement."
+article = "Yom Kippur"
+quote = "Yom Kippur [...] is the holiest day of the year in Judaism."
+artist = "Zscout370"
+license = "public domain"
+source = "Star of David.svg"
+
+[diwali]
+title = "Diwali"
+when = [2027-10-29, 2028-10-17, 2029-11-05, 2030-10-26, 2031-11-14]
+brief = "The festival of lights for Hindus, Sikhs and Jains."
+article = "Diwali"
+quote = "the Hindu festival of lights, with variations celebrated in other Indian religions such as Jainism and Sikhism."
+artist = "Siddarth Varanasi"
+license = "CC BY 2.0"
+source = "Diya set in a rangoli.jpg"
+
+[newyearseve]
+title = "New Year's Eve"
+when = "dec 31"
+brief = "Happy New Year's Eve! See you in @JS:next@."
+article = "New Year's Eve"
+quote = "[...] New Year's Eve is celebrated with dancing, eating, drinking, and watching or lighting fireworks."
+wide = true
+
+[newyear]
+title = "New Year's Day"
+when = "jan 1"
+brief = "Happy New Year! Welcome to @JS:year@."
+article = "New Year's Day"
+quote = "In the Gregorian calendar, New Year's Day is the first day of the calendar year, 1 January."
+wide = true
+
+[birthday]
+title = "Happy Birthday!"
+when = "apr 26"
+brief = "Happy Birthday, Roen and Agent Sniffles!"
+wide = true

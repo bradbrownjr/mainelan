@@ -369,10 +369,16 @@ def screens(base):
     for kind in (".msg", ".mon", ".asc"):
         (base / "mods" / "text" / "menu" / "random_mainelan").with_suffix(kind).write_bytes(b"@EXEC:holiday@")
     here = Path(__file__).resolve().parent
+    import holidays
     pictures = base / "mods" / "text" / "holidays"
     pictures.mkdir(parents=True, exist_ok=True)
-    for file in (here / "art" / "holidays").glob("*.txt"):
-        (pictures / f"{file.stem}.msg").write_bytes(encode("\n".join(art.rows(f"holidays/{file.stem}")) + "\n"))
+    fresh = {name: encode(text) for name, text in holidays.build().items()}
+    for old in pictures.iterdir():
+        if old.name not in fresh:
+            old.unlink()
+    for name, data in fresh.items():
+        (pictures / name).write_bytes(data)
+    (pictures / "calendar.json").write_text(holidays.calendar_json())
     shutil.copyfile(here / "mods" / "holiday.js", base / "mods" / "holiday.js")
     shutil.copytree(here / "art" / "sixel", base / "mods" / "text" / "sixel", dirs_exist_ok=True)
     shutil.copyfile(here / "mods" / "picture.js", base / "mods" / "picture.js")

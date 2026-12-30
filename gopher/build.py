@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from bbs import holidays
 from gemini.build import GUIDES, render, source
 from publications import stories
 
@@ -71,7 +72,7 @@ def build(out):
                 for stamp, slug, title, body in stories()}
     mirror = {"host": HOST, "name": "MaineLAN", "items": items,
               # The gateway draws its own map of Maine unless "art" is set.
-              "gateway": {"welcome": welcome, "articles": articles}}
+              "gateway": {"welcome": welcome, "articles": articles, "holidays": holidays.names()}}
     with out.with_suffix(".json").open("x", encoding="ascii") as stream:
         json.dump(mirror, stream, indent=2)
 

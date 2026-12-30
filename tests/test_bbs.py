@@ -1,9 +1,7 @@
 """Check that the BBS screens and pages fit any 80-column terminal."""
+from datetime import date, timedelta
 from pathlib import Path
-import json
 import re
-import shutil
-import subprocess
 import tempfile
 import unittest
 
@@ -12,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bbs"))
 
 import art
+import holidays
 import simple_gifts
 import ripscrip
 from bbs.configure import MUDS, adventures, by_name, join, members_only, muds, ours, preview, split
@@ -157,30 +156,53 @@ class Screens(unittest.TestCase):
                 self.assertEqual(re.findall(r"@BAR:(\w)@", text), re.findall(r"@BAR:(\w)@", source.read_text(encoding="utf-8")))
             self.assertIn("▀", both)
 
-    @unittest.skipUnless(shutil.which("node"), "needs Node.js")
-    def test_holidays(self):
-        """Run holiday.js for every day of 30 years, and check that each day it shows has a picture that fits."""
-        script = (ROOT / "bbs/mods/holiday.js").read_text(encoding="utf-8")
-        days = script[script.index("function holidays"):script.index("(function () {")]
-        run = days + """
-            var shown = {};
-            for (var day = new Date(2026, 11, 30, 12); day.getFullYear() < 2057; day.setDate(day.getDate() + 1))
-                holidays(day).forEach(function (h) {
-                    var date = [day.getFullYear(), day.getMonth() + 1, day.getDate()].join("-");
-                    (shown[h.name] = shown[h.name] || {})[date] = h.greeting;
-                });
-            console.log(JSON.stringify(shown));"""
-        shown = json.loads(subprocess.run(["node", "-e", run], capture_output=True, text=True, check=True).stdout)
-        self.assertEqual(set(shown), {file.stem for file in (ROOT / "bbs/art/holidays").glob("*.txt")})
-        self.assertEqual(shown["newyearseve"]["2026-12-31"], "Happy New Year's Eve! See you in 2027.")
-        self.assertEqual(shown["newyear"]["2027-1-1"], "Happy New Year! Welcome to 2027.")
-        self.assertEqual(len(shown["birthday"]), 30)
-        self.assertIn("2027-4-26", shown["birthday"])
-        for name, dates in shown.items():
-            lines = plain("\n".join(art.rows(f"holidays/{name}"))).splitlines()
-            self.assertLessEqual(len(lines), 19, name)  # Leaves room for the greeting and the pause
-            self.assertEqual({len(line) for line in lines}, {79}, name)
-            self.assertTrue(all(len(greeting) < 79 for greeting in dates.values()), name)
+    def test_holiday_screens(self):
+        days = holidays.load()
+        for name, text in holidays.build(days).items():
+            text.encode("cp437")
+            text = re.sub(r"@JS:(year|next)@", "2027", text).replace("@JS:age@", "10 years")
+            if name.endswith(".rip"):
+                rows = [int(row) for row in re.findall(r"@GOTOXY:\d+,(\d+)@", text)]
+                self.assertLessEqual(max(rows), 23, name)
+                for line in text.splitlines():
+                    self.assertFalse("!|" in line[1:], f"{name}: a command has to start its line")
+                continue
+            lines = plain(text).splitlines()
+            self.assertLessEqual(len(lines), 22, name)  # The prompt goes under it
+            for line in lines:
+                self.assertLess(len(line), 80, f"{name}: {line}")
+        for name, day in days.items():
+            if day.get("wide"):
+                continue
+            self.assertTrue(day["quote"] and day["article"], name)
+            self.assertRegex(day["license"], r"^(public domain|free use|CC0|CC BY(-SA)? \d\.\d.*)$", name)
+            self.assertTrue(day["source"] and ("artist" in day or not day["license"].startswith("CC BY")), f"{name}: name the artist")
+            for folder, size in (("blocks", (44, 44)), ("rip", (77, 88))):
+                rows = holidays.pixels(folder, name)
+                self.assertEqual((len(rows), {len(row) for row in rows}), (size[0], {size[1]}), name)
+
+    def test_holiday_dates(self):
+        days = holidays.load()
+        year = {name: day for day, names in holidays.schedule(days, 2027).items() for name in names}
+        for name, when in {"mlk": (1, 18), "patriots": (4, 19), "memorial": (5, 31), "labor": (9, 6), "indigenous": (10, 11),
+                           "thanksgiving": (11, 25),  # courts.maine.gov/courts/schedules/holidays.html
+                           "easter": (3, 28), "orthodox": (5, 2), "ashwednesday": (2, 10), "goodfriday": (3, 26), "maple": (3, 28),
+                           "alewife": (5, 29), "reunion": (8, 9), "rbhall": (6, 26), "birthday": (4, 26)}.items():
+            self.assertEqual((year[name].month, year[name].day), when, name)
+        # Dark Sky Week begins on Mother's Day in 2027, and Arbor Week on Eid al-Adha, so they move.
+        self.assertEqual((year["mothers"].day, year["arbor"].day), (9, 17))
+        self.assertIn("darksky", holidays.schedule(days, 2027)[date(2027, 5, 10)])
+        self.assertNotIn("anniversary", [n for names in holidays.schedule(days, 2026).values() for n in names])
+        for number in range(2026, 2047):  # Every rule works every year, and no week or month shares a day it can avoid.
+            shown = {n for names in holidays.schedule(days, number).values() for n in names}
+            dated = {n for n, day in days.items() if isinstance(day["when"], list) or day.get("since", 0) > number}
+            self.assertEqual(set(days) - dated - shown, set(), number)
+
+    def test_holiday_calendars_are_current(self):
+        """Some religious days come from published calendars. Add more years to holidays.toml when this fails."""
+        for name, day in holidays.load().items():
+            if isinstance(day["when"], list):
+                self.assertGreater(max(day["when"]), date.today() + timedelta(365), name)
 
     def test_ripscrip_screens(self):
         shown = {name: text for name, text in art.build().items() if name.endswith(".rip")}

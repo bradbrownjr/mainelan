@@ -15,7 +15,7 @@ case "${1:-publish}" in
         git archive "$rev:website" | python3 ops/remote.py "${1:-publish}" "$rev"
         ;;
     --all|--check-all)
-        sources=(website identity publications.py eepsite gemini gopher ops)
+        sources=(website identity publications.py eepsite gemini gopher ops bbs/holidays.py bbs/holidays.toml)
         git diff --quiet HEAD -- "${sources[@]}" && [[ -z $(git ls-files --others --exclude-standard "${sources[@]}") ]] ||
             { echo "Commit public sources and tools first." >&2; exit 1; }
         rev=$(git rev-parse HEAD)
