@@ -6,6 +6,8 @@
 - The main menu is rearranged. Your settings moved to People, and Log off is at the bottom.
 - New pictures: the pier at Old Orchard Beach, the Maine State Library and a town swap shop. The canoe on the way out looks like a canoe now.
 - The MaineLAN Games list now says what each game is about.
+- Updated Synchronet and ANetPRISM (1.2.1). ANetPRISM takes a gamepad in the newest SyncTERM, and its boards no longer get stuck with no moves left.
+- Fixed downloads that could fail at the end of the file on a slow connection.
 
 ## December 29, 2026
 

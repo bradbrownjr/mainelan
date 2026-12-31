@@ -5,7 +5,7 @@
 set -euo pipefail
 export DEBIAN_FRONTEND=noninteractive
 # The December 29, 2026 daily build of v3.22a. upgrade.sh moves a running BBS to the commit named here.
-COMMIT=0280e40253df1d3880ac45feea101fd90b17bcbc
+COMMIT=0fe1fa21a7294ef1213c3424b50e25611e02f0e8
 
 apt-get update
 apt-get install -y build-essential cmake perl zip unzip wget curl gpg git gdb libarchive-dev \
