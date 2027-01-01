@@ -71,7 +71,9 @@ footer a { display: inline-block; padding: 6px 0 }
   nav { font-size: 15px }
   .brand img { width: 36px; height: 36px }
   article { margin: 28px 0 }
-  .row { gap: 8px }
+  .row { flex-wrap: wrap; gap: 4px 8px }
+  .row small { order: 1; width: 100%; white-space: normal }
+  .row span { margin-left: auto }
 }
 .checks { margin: 2em 0; display: grid; grid-template-columns: 1fr auto; border-bottom: var(--rule) }
 .checks > * { margin: 0; border-top: 1px solid #092f4355; padding: 14px 0 }

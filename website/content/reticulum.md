@@ -2,11 +2,25 @@
 title: Reticulum & NomadNet
 linkTitle: Reticulum
 weight: 3
-kicker: Connection guide
-status: Setup guide
-description: Connect to MaineLAN over Reticulum and open the community directory in NomadNet or MeshChat.
+kicker: What it is and how to join
+status: Messages and pages, with or without the Internet
+description: What Reticulum and NomadNet are, and how to connect to MaineLAN.
 ---
-Reticulum carries messages and pages between devices. MaineLAN Gateway gives your device a route into that network. To read pages, use [NomadNet](https://github.com/markqvist/NomadNet) or [MeshChat](https://github.com/liamcottle/reticulum-meshchat).
+[Reticulum](https://reticulum.network/) is a way to build a network that doesn’t depend on the Internet. It can run over LoRa radios, WiFi or an ordinary Internet connection. People use it to send messages and read pages.
+
+Traffic between devices is encrypted. Your address comes from a key made on your own device, so there is no account to sign up for.
+
+## What the names mean
+
+- **Reticulum** is the network that carries everything.
+- **[NomadNet](https://github.com/markqvist/NomadNet)** is a text program for messages and pages. A computer that hosts pages is called a node.
+- **[MeshChat](https://github.com/liamcottle/reticulum-meshchat)** sends messages and opens pages from a browser window, and adds files and voice calls.
+- **[LXMF](https://github.com/markqvist/LXMF)** is the message format both programs use, so their users can write to each other.
+- **MaineLAN Gateway** is our way in. It has message boards and a directory of other nodes.
+
+You only need NomadNet or MeshChat to begin. The steps below connect over the Internet, so you don’t need a radio.
+
+The developers call NomadNet and LXMF beta software, and say LXMF hasn’t had an outside security audit.
 
 ## 1. Add MaineLAN to Reticulum
 

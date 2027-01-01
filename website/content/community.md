@@ -3,12 +3,18 @@ title: Community & BBS
 linkTitle: Community
 weight: 1
 kicker: Get involved
-status: BBS, boards and bulletins
+status: Message boards, chat and games
 description: Find community sites, read a bulletin, join a conversation or call the MaineLAN BBS.
 ---
+## What is a BBS?
+
+A bulletin board system, or BBS, is a computer people call to leave messages, chat, share files and play games. The first public one opened in 1978, and callers dialed in by modem. You reach ours over the Internet. It runs [Synchronet](https://www.synchro.net/).
+
+The screens are text, with pictures drawn from colored characters called ANSI art. Door games are games the BBS runs for its callers, and in many of them you play against each other. Ours include Legend of the Red Dragon, Trade Wars 2 and Zork.
+
 ## Call the BBS
 
-The MaineLAN BBS has message boards, chat and door games such as Legend of the Red Dragon, Trade Wars 2 and Zork. Someone using a web browser can reply to a neighbor reading the same thread in an ANSI terminal.
+Everyone reaches the same boards, from a web browser or a terminal program.
 
 - On the Web, open [the BBS](https://bbs.mainelan.net/) and press Connect.
 - From a terminal, run `ssh -p 1978 bbs.mainelan.net`.
